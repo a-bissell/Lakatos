@@ -32,7 +32,13 @@ def main():
                    for name in ('__init__', 'language', 'grammar', 'search', 'normal',
                                 'fingerprints', 'macros'))
     inquiry = sys.argv[1:2] == ['--inquiry']
-    if inquiry:
+    represent = sys.argv[1:2] == ['--represent']
+    if represent:
+        sources = {os.path.join(root, 'lakatos', '__init__.py')}
+        sources.update(os.path.join(root, 'lakatos', 'discovery', name + '.py')
+                       for name in ('__init__', 'representations', 'coordinate_model',
+                                    'representation_search'))
+    elif inquiry:
         import random  # preload dependencies before the audit hook
         sources.update(os.path.join(root, 'lakatos', name + '.py')
                        for name in ('protocols', 'refuter', 'repair'))
@@ -54,12 +60,14 @@ def main():
             raise ImportError('learner dependency denied: ' + args[0])
 
     sys.addaudithook(audit)
-    if inquiry:
+    if represent:
+        from lakatos.discovery.representation_search import REGISTRY as inventory, main as learn
+    elif inquiry:
         from lakatos.discovery.inquiry import REGISTRY as inventory, main as learn
     else:
         from lakatos.discovery.search import PRIMITIVES as inventory, main as learn
     loading = False
-    if sys.argv[2 if inquiry else 1:] == ['--inventory']:
+    if sys.argv[2 if (inquiry or represent) else 1:] == ['--inventory']:
         print(json.dumps(inventory, sort_keys=True))
         return
     print(json.dumps(dict(event='isolation', modules=sorted(

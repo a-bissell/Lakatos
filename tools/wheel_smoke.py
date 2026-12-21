@@ -38,6 +38,7 @@ from lakatos.discovery.language import Relation, evaluate, parse
 from lakatos.discovery.search import Limits, discover
 from lakatos.discovery.macros import verify_promotion
 from lakatos.discovery.inquiry import inquire
+from lakatos.discovery.representation_search import search
 assert pathlib.Path(sys.argv[1]) not in map(pathlib.Path, sys.path)
 assert pathlib.Path(sys.prefix) in pathlib.Path(lakatos.__file__).parents
 assert importlib.util.find_spec('sympy') is None
@@ -57,6 +58,12 @@ limits = dict(cost=7, depth=6, candidates=100, queries=8, steps=1000,
 trace = inquire(batch, limits, 'agenda', 17)
 assert trace[-1]['event'] == 'complete' and trace[-1]['stats']['queries'] == 8
 assert all(e['scope'] == 'sampled' for e in trace if e['event'] == 'promotion')
+tokens = list('abcdefghi')
+limits = dict(cost=32, depth=8, steps=4096, candidates=10000, queries=100,
+              max_literal=3, max_offset=2, max_iterations=32, max_horizon=32)
+results = search([dict(before=tokens, after=tokens[::-1])], limits)
+assert results[-1]['event'] == 'complete' and results[-1]['stats']['queries'] == len(tokens)
+assert results[-1]['question'] is None
 """, str(ROOT))
         report = run('-m', 'lakatos')
         print(report)
