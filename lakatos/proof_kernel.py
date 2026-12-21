@@ -89,5 +89,7 @@ _unit_kernel()
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        raise SystemExit('ledgers require assertions enabled')
     print('lakatos/proof_kernel.py unit checks: PASS (bad certs / false '
           'identities / wrong infeasibility all rejected, generic symbols)')

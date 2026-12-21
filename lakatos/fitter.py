@@ -224,8 +224,10 @@ _unit_generic_fit()
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        raise SystemExit('ledgers require assertions enabled')
     print('lakatos/fitter.py unit checks: PASS (exact fit, refusal, model tree '
-          '— over a generic non-card basis)')
+          '— over a generic basis)')
     basis = FeatureBasis(('p', 'q'), lambda pt: {'p': pt['p'], 'q': pt['q']})
     pts = [{'p': p, 'q': q} for p in range(4) for q in range(4)]
     t = fit_tree(basis, pts, [max(pt['p'], pt['q']) for pt in pts], min_side=4)

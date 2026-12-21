@@ -1,0 +1,14 @@
+﻿base 2518052 9.55
+pair digit-equal tuple (lens=radix) | cycle-left  [N = b^m] SURVIVOR ROBUST_CONJECTURE, envelope {'m': 9, 'b': 7, 'rounds': 17}, scope exhaustive; provenance record required before any novelty claim
+pair digit-equal tuple (lens=radix) | cycle-left  [any N] REFUTED killed at (9, 2, 1), witness ((((0, 1),), (0, 1)), [8, 6, 4, 2, 0, 7, 5, 3, 1])
+weighted 2518052 9.6
+pair digit-equal tuple (lens=radix) | cycle-left  [N = b^m] SURVIVOR ROBUST_CONJECTURE, envelope {'m': 9, 'b': 7, 'rounds': 17}, scope exhaustive; provenance record required before any novelty claim
+pair digit-equal tuple (lens=radix) | cycle-left  [any N] REFUTED killed at (9, 2, 1), witness ((((0, 1),), (0, 1)), [8, 6, 4, 2, 0, 7, 5, 3, 1])
+modular 2518052 9.51
+pair digit-equal tuple (lens=radix) | cycle-left  [N = b^m] SURVIVOR ROBUST_CONJECTURE, envelope {'m': 9, 'b': 7, 'rounds': 17}, scope exhaustive; provenance record required before any novelty claim
+pair digit-equal tuple (lens=radix) | cycle-left  [any N] REFUTED killed at (9, 2, 1), witness ((((0, 1),), (0, 1)), [8, 6, 4, 2, 0, 7, 5, 3, 1])
+triples-oracle 5804 0.35
+triple distinct tuple (lens=radix) | cycle-left  [N = b^m] SUPPRESSED LibraryInvariant: base-3 pair agreement sets ((0, 1), (0, 2), (1, 2)) determine the quantity on all 17550 ordered triples at N=27; transport 'cycle-left' commutes with simultaneous rotation (103 classes) [sample scope: exhaustive]
+triple distinct tuple (lens=radix) | cycle-left  [any N] REFUTED killed at (9, 2, 1), witness ((((0, 1),), (0, 1, 2)), [8, 6, 4, 2, 0, 7, 5, 3, 1])
+pair digit-equal tuple (lens=radix) | cycle-left  [N = b^m] SUPPRESSED LibraryInvariant: base-3 pair agreement sets ((0, 1),) determine the quantity on all 702 ordered pairs at N=27; transport 'cycle-left' commutes with simultaneous rotation (7 classes) [sample scope: exhaustive]
+pair digit-equal tuple (lens=radix) | cycle-left  [any N] REFUTED killed at (9, 2, 1), witness ((((0, 1),), (0, 1)), [8, 6, 4, 2, 0, 7, 5, 3, 1])

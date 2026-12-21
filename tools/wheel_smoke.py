@@ -1,0 +1,56 @@
+"""Build from a temporary source copy and test outside the checkout."""
+from pathlib import Path
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import venv
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp).resolve()
+        if ROOT in work.parents or ROOT == work:
+            raise SystemExit('Use a temporary directory outside the repository')
+        src = work / 'src'
+        shutil.copytree(ROOT / 'lakatos', src / 'lakatos',
+                        ignore=shutil.ignore_patterns('__pycache__'))
+        for name in ('README.md', 'pyproject.toml'):
+            shutil.copyfile(ROOT / name, src / name)
+        subprocess.run([sys.executable, '-m', 'pip', 'wheel', '--no-deps', str(src)],
+                       cwd=work, check=True)
+        wheel, = work.glob('lakatos-*.whl')
+        venv.create(work / 'env', with_pip=True)
+        py = work / 'env' / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
+
+        def run(*args):
+            return subprocess.check_output([str(py), '-I', '-X', 'utf8', *args],
+                                           cwd=work, encoding='utf8')
+
+        print(run('-m', 'pip', 'install', '--no-index', str(wheel)))
+        run('-c', """
+import importlib.util, sys, pathlib, lakatos
+from lakatos import *
+assert pathlib.Path(sys.argv[1]) not in map(pathlib.Path, sys.path)
+assert pathlib.Path(sys.prefix) in pathlib.Path(lakatos.__file__).parents
+assert importlib.util.find_spec('sympy') is None
+assert importlib.util.find_spec('domains') is None
+""", str(ROOT))
+        report = run('-m', 'lakatos')
+        print(report)
+        if ('LAKATOS LEDGERS PASS' not in report or report.count('SKIP') != 1
+                or 'lakatos.proof_kernel  SKIP (sympy not installed' not in report
+                or 'FAIL' in report):
+            raise SystemExit('Unexpected plain wheel ledger')
+        module = run('-m', 'lakatos', 'refuter')
+        print(module)
+        if 'lakatos/refuter.py unit checks: PASS' not in module or 'FAIL' in module:
+            raise SystemExit('Missing refuter verdict')
+        print('WHEEL PASS')
+
+
+if __name__ == '__main__':
+    main()

@@ -88,7 +88,8 @@ class Candidate:
     written into the log so a false declaration is auditable."""
     def __init__(self, name, N, kind, round_perms=None, sample_choices=None,
                  shuffle=None, invariant_k=None, sample_scope='partial',
-                 quantity=None, arity=2, transport='fixed', radix=None):
+                 quantity=None, arity=2, transport='fixed', radix=None,
+                 invariant_rounds=1):
         self.name, self.N, self.kind = name, N, kind
         self.round_perms = round_perms          # choices -> list[tuple]
         self.sample_choices = sample_choices or []
@@ -100,6 +101,8 @@ class Candidate:
         # claim asserts per round, and the op radix (pile count) at N
         self.quantity, self.arity = quantity, arity
         self.transport, self.radix = transport, radix
+        # The claimed transport applies once per block of this many rounds.
+        self.invariant_rounds = invariant_rounds
 
 
 def _collect_round_perms(cand):
@@ -297,8 +300,8 @@ def _agreement_set(p, q, b, m):
                      if (p // b ** i) % b == (q // b ** i) % b)
 
 
-def _rot(A, m):
-    return frozenset((i - 1) % m for i in A)
+def _rot(A, m, rounds=1):
+    return frozenset((i - rounds) % m for i in A)
 
 
 _TRANSPORTS = {
@@ -310,51 +313,45 @@ _TRANSPORTS = {
 
 
 def _match_library_invariant(cand):
-    """Extensional: is the candidate's claimed conserved/transported
-    quantity a CONSEQUENCE of the committed two-card agreement theorem
-    ([[two-card-conservation-theorem]]: with N = b^m and any gather order,
-    A(p', q') = rot(A(p, q)), rot(i) = (i-1) mod m)? Exact iff, on every
-    ordered pair at the reference packet, the quantity is a function f of
-    the agreement set AND the claimed transport commutes: T(f(A)) =
-    f(rot(A)). A quantity that is not a function of A gets no opinion —
-    absence of a match is never evidence of novelty."""
-    if cand.kind != 'invariant' or cand.quantity is None or cand.arity != 2:
+    """Factor through all labeled pair agreement sets at the reference N.
+    The pair theorem moves every component simultaneously. A consequence
+    must be constant on each class and commute with that action.
+    """
+    from itertools import combinations, permutations
+
+    if cand.kind != 'invariant' or cand.quantity is None or cand.arity not in (2, 3):
         return None
     b, N = cand.radix, cand.N
+    rounds = cand.invariant_rounds
+    if type(rounds) is not int or rounds < 1:
+        return None
+    if not isinstance(b, int) or b < 2 or N < cand.arity:
+        return None
     m = 0
     while b ** m < N:
         m += 1
-    if b ** m != N:
-        return None                          # theorem needs even piles
     T = _TRANSPORTS.get(cand.transport)
-    if T is None:
+    if b ** m != N or T is None:
         return None
-    f, n_pairs = {}, 0
-    for p in range(N):
-        for q in range(N):
-            if p == q:
-                continue
-            n_pairs += 1
-            A = _agreement_set(p, q, b, m)
-            v = cand.quantity((p, q))
-            if f.setdefault(A, v) != v:
-                return None                  # not a function of A
-    # transport must agree with the theorem's rotation on every class
-    for A, v in f.items():
-        rv = f.get(_rot(A, m))
-        if rv is None:
+    pairs = tuple(combinations(range(cand.arity), 2))
+    classes = {}
+    for count, ps in enumerate(permutations(range(N), cand.arity), 1):
+        key = tuple(_agreement_set(ps[i], ps[j], b, m) for i, j in pairs)
+        value = cand.quantity(ps)
+        if classes.setdefault(key, value) != value:
             return None
-        try:
-            tv = T(v) if isinstance(v, tuple) else v
-        except TypeError:
+    for key, value in classes.items():
+        moved = tuple(_rot(A, m, rounds) for A in key)
+        if cand.transport != 'fixed' and not isinstance(value, tuple):
             return None
-        if tv != rv:
+        if moved not in classes or classes[moved] != T(value):
             return None
+    label = 'pairs' if cand.arity == 2 else 'triples'
     return {'family': 'LibraryInvariant', 'confidence': 'exact',
-            'witness': f"quantity is a function of the base-{b} agreement "
-                       f"set on all {n_pairs} ordered pairs at N={N}, and "
-                       f"transport '{cand.transport}' commutes with the "
-                       f"theorem's one-step rotation ({len(f)} classes)"}
+            'witness': f"base-{b} pair agreement sets {pairs} determine the "
+                       f"quantity on all {count} ordered {label} at N={N}; "
+                       f"transport '{cand.transport}' commutes with simultaneous "
+                       f"rotation by {rounds} round(s) ({len(classes)} classes)"}
 
 
 _INV_RECOGNIZERS = (_match_library_invariant,)

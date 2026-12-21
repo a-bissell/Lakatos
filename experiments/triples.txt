@@ -1,0 +1,12 @@
+﻿triples=False {'enumerated': 205, 'constant': 0, 'failed': 201, 'duplicate': 1, 'implied': [('pair digit-equal count (lens=radix) | fixed', 'pair digit-equal tuple (lens=radix) | cycle-left'), ('pair digit-equal sum-mod (lens=radix) | fixed', 'pair digit-equal count (lens=radix) | fixed')], 'kept': 1} cases=2518052 seconds=9.29
+pair digit-equal tuple (lens=radix) | cycle-left  [N = b^m] SURVIVOR ROBUST_CONJECTURE, envelope {'m': 9, 'b': 7, 'rounds': 17}, scope exhaustive; provenance record required before any novelty claim
+pair digit-equal tuple (lens=radix) | cycle-left  [any N] REFUTED killed at (9, 2, 1), witness ((((0, 1),), (0, 1)), [8, 6, 4, 2, 0, 7, 5, 3, 1])
+triples=True {'enumerated': 240, 'constant': 0, 'failed': 232, 'duplicate': 2, 'implied': [('triple distinct count (lens=radix) | fixed', 'triple distinct tuple (lens=radix) | cycle-left'), ('triple distinct sorted (lens=radix) | fixed', 'triple distinct tuple (lens=radix) | cycle-left'), ('pair digit-equal count (lens=radix) | fixed', 'pair digit-equal tuple (lens=radix) | cycle-left'), ('pair digit-equal sum-mod (lens=radix) | fixed', 'pair digit-equal count (lens=radix) | fixed')], 'kept': 2} cases=4113440 seconds=14.31
+triple distinct tuple (lens=radix) | cycle-left  [N = b^m] SURVIVOR ROBUST_CONJECTURE, envelope {'m': 6, 'b': 6, 'rounds': 13}, scope exhaustive; provenance record required before any novelty claim
+triple distinct tuple (lens=radix) | cycle-left  [any N] REFUTED killed at (9, 2, 1), witness ((((0, 1),), (0, 1, 2)), [8, 6, 4, 2, 0, 7, 5, 3, 1])
+pair digit-equal tuple (lens=radix) | cycle-left  [N = b^m] SURVIVOR ROBUST_CONJECTURE, envelope {'m': 9, 'b': 7, 'rounds': 17}, scope exhaustive; provenance record required before any novelty claim
+pair digit-equal tuple (lens=radix) | cycle-left  [any N] REFUTED killed at (9, 2, 1), witness ((((0, 1),), (0, 1)), [8, 6, 4, 2, 0, 7, 5, 3, 1])
+(2, 4, 2) 13440
+(3, 3, 1) 105300
+(4, 2, 1) 80640
+TRIPLE ACCEPTANCE PASS

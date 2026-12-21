@@ -57,7 +57,9 @@ for vec in product(range(3), repeat=5):
 print(f"fixed relative-placement vectors at r=5 reach "
       f"{len(fixed_vector)}/52 targets start-independently")
 
-if len(fixed_vector) == 52:
+if len(fixed_vector) != 52:
+    raise SystemExit('missing fixed-vector targets')
+else:
     print("=> DISCOVERY: t15's adaptive strategy trees are UNNECESSARY —")
     print("   a fixed 5-vector exists per target. Verifying that trick:")
 
@@ -75,7 +77,7 @@ if len(fixed_vector) == 52:
     print(f"   FIXED-VECTOR ACAAN (52 cards, 3 uneven piles, 5 deals): "
           f"{'PASS' if ok else 'FAIL'} over {len(domain)} cases")
     if not ok:
-        print(f"   fails e.g. {counter[:3]}")
+        raise SystemExit(f"fixed-vector failure: {counter[:3]}")
 
 # ---- candidates built from the REAL procedures ------------------------------
 
@@ -162,8 +164,13 @@ expectations = {
         "must NOT match — injectivity proof: no fixed ordering sequence "
         "can collapse distinct pairs to one outcome",
 }
-for cand in (t3_real, t15_real, t17_real):
+for cand, expected, family in (
+        (t3_real, 'MATCHED', 'Gergonne'),
+        (t15_real, 'MATCHED', 'LibraryTargeting'),
+        (t17_real, 'NOT_MATCHED', None)):
     v = classify(cand, log)
+    if v['verdict'] != expected or v.get('family') != family:
+        raise SystemExit(f"{cand.name}: expected {expected} {family}, got {v}")
     extra = v.get('family') or v.get('reason') or v.get('note', '')
     print(f"  {cand.name:<38} -> {v['verdict']:<12} {extra}")
     print(f"      ledger: {expectations[cand.name]}")

@@ -284,6 +284,8 @@ _unit_engine()
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        raise SystemExit('ledgers require assertions enabled')
     print('lakatos/engine.py unit checks: PASS (dispositions, budget-atomic '
           'skip; conjecture_spec path, no domain plug needed; survivor rung '
           'follows the declared scope)')

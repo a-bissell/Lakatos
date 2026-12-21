@@ -4,10 +4,10 @@
     python3 check_all.py            fast tier: every ledger that runs in
                                     seconds (engine, former, generator, the
                                     audits, the invariant-search ledger, the
-                                    lakatos package, the cards wiring, the
+                                    lakatos package, both domain adapters, the
                                     harness, all 26 tricks)
-    python3 check_all.py --slow     + the slow tier: whole-library battery
-                                    (~2 min) and the three proof scripts
+    python3 check_all.py --slow     + triple comparison, whole-library battery,
+                                    campaigns, discovery and proof scripts
     python3 check_all.py --only t2  run the checks whose name matches
     python3 check_all.py -j 1       run sequentially (default: parallel)
 
@@ -37,7 +37,7 @@ TRICKS = os.path.join(ROOT, 'tricks')
 PY = sys.executable
 
 
-def C(name, argv, must, cwd=ROOT, forbid=None, slow=False):
+def C(name, argv, must, cwd=ROOT, forbid=r'\bFAIL(?:ED)?\b', slow=False):
     return dict(name=name, argv=argv, must=must, cwd=cwd,
                 forbid=forbid, slow=slow)
 
@@ -45,11 +45,14 @@ def C(name, argv, must, cwd=ROOT, forbid=None, slow=False):
 CHECKS = [
     C('lakatos package ledgers',
       [PY, '-W', 'error::RuntimeWarning', '-m', 'lakatos'],
-      r'LAKATOS LEDGERS PASS'),
+      r'LAKATOS LEDGERS PASS', forbid=r'\b(?:FAIL(?:ED)?|SKIP)\b'),
     C('lakatos module ledgers (dotted -m form, warning-free)',
       [PY, '-W', 'error::RuntimeWarning', '-m', 'lakatos.oracle'],
       r'unit checks: PASS'),
     C('domains/cards wiring', [PY, '-m', 'domains.cards'], r'wiring: PASS'),
+    C('domains/graphs discovery and transfer',
+      [PY, '-W', 'error::RuntimeWarning', '-m', 'domains.graphs'],
+      r'GRAPH DOMAIN PASS'),
     C('deck_sim harness', [PY, 'deck_sim.py'], r'-> PASS'),
     C('engine dry run (12 acceptance rows)', [PY, 'engine.py'],
       r'ENGINE DRY-RUN PASS'),
@@ -59,11 +62,53 @@ CHECKS = [
     C('invariant search acceptance (theorem #2 blind)',
       [PY, 'invariants_acceptance.py'], r'INVARIANT SEARCH ACCEPTANCE PASS'),
     C('oracle audit', [PY, 'oracle_audit.py'], r'FIXED-VECTOR ACAAN.*PASS'),
+    C('invariant consequences and aggregate pilots',
+      [PY, 'consequence_acceptance.py'], r'CONSEQUENCE ACCEPTANCE PASS'),
+    C('multi-round invariant discovery', [PY, 'multiround_acceptance.py'],
+      r'MULTIROUND ACCEPTANCE PASS'),
+    C('restricted gather permutations', [PY, 'restricted_acceptance.py'],
+      r'RESTRICTED ACCEPTANCE PASS'),
+    C('gather restriction repair and replay', [PY, 'repair_acceptance.py'],
+      r'GATHER REPAIR REPLAY PASS'),
+    C('repair vocabulary limit', [PY, 'reset_repair.py'],
+      r'RESET REPAIR REPLAY PASS'),
+    C('automatic vocabulary expansion', [PY, 'expansion_acceptance.py'],
+      r'VOCABULARY EXPANSION PASS'),
+    C('cross-radix transfer', [PY, 'transfer_acceptance.py'],
+      r'CROSS-RADIX TRANSFER PASS'),
+    C('minimum distinguishing experiment', [PY, 'selection_acceptance.py'],
+      r'EXPERIMENT SELECTION PASS'),
     C('library-known audit', [PY, 'library_known_audit.py'],
       r'ACCEPTANCE PASS'),
     C('provenance audit', [PY, 'provenance_audit.py'],
       r'PROVENANCE AUDIT PASS'),
+    C('single-edge recurrence corollary', [PY, 'clique_corollary.py'],
+      r'CLIQUE COROLLARY PASS'),
+    C('clique theorem selection', [PY, 'clique_selection.py'],
+      r'CLIQUE SELECTION PASS'),
+    C('autonomous triple theorem composition', [PY, 'triple_composition.py'],
+      r'TRIPLE COMPOSITION PASS'),
+    C('parity constrained profile frontier', [PY, 'profile_frontier.py'],
+      r'PROFILE FRONTIER PASS'),
+    C('uneven pile depth frontier', [PY, 'card_frontier.py'],
+      r'CARD FRONTIER PASS'),
+    C('switch frontier and cut synthesis', [PY, 'switch_frontier.py'],
+      r'SWITCH FRONTIER PASS', slow=True),
+    C('switch manuscript audit', [PY, '-S', 'paper/verify.py'],
+      r'MANUSCRIPT AUDIT PASS'),
     # slow tier
+    C('general clique bound and signed constructions', [PY, 'proof_clique.py'],
+      r'CLIQUE CERTIFICATE PASS', slow=True),
+    C('clique discovery replay', [PY, 'clique_discovery.py'],
+      r'CLIQUE DISCOVERY PASS', slow=True),
+    C('held-out clique validation', [PY, 'clique_validation.py'],
+      r'CLIQUE VALIDATION REPLAY PASS', slow=True),
+    C('controlled campaign replay', [PY, 'campaign.py'],
+      r'CAMPAIGN REPLAY PASS', slow=True),
+    C('independent campaign checks', [PY, 'campaign_review.py'],
+      r'CAMPAIGN REVIEW PASS', slow=True),
+    C('three-card invariant comparison', [PY, 'triple_acceptance.py'],
+      r'TRIPLE ACCEPTANCE PASS', slow=True),
     C('refuter battery (whole library)', [PY, 'refuter_battery.py'],
       r'BATTERY PASS', slow=True),
     C('proof #1 general-b law (C1-C10)', [PY, 'proof.py'],
@@ -81,7 +126,10 @@ _TRICK_MUST = {
     't21': r'FOUR-PILE LAW VERIFIED',
     't22': r'GENERAL-b LAW VERIFIED',
 }
-_TRICK_FORBID = {k: r'REFUTED' for k in _TRICK_MUST}
+# The frontier rows can contain "law FAIL" and "(predicted FAIL)".
+# Any other failed row still invalidates the aggregate verdict.
+_TRICK_FORBID = {k: r'REFUTED|(?<!law )(?<!predicted )\bFAIL(?:ED)?\b'
+                 for k in _TRICK_MUST}
 
 
 def _trick_key(fn):
@@ -96,21 +144,31 @@ for fn in sorted(_TRICK_FILES, key=lambda f: int(f[1:].split('_')[0])):
                     cwd=TRICKS, forbid=_TRICK_FORBID.get(k, r'\bFAIL(ED)?\b')))
 
 
-def run(check):
+def output(data):
+    return data.decode('utf8', 'replace') if isinstance(data, bytes) else data or ''
+
+
+def run(check, timeout=1800):
     t0 = time.monotonic()
-    try:
-        p = subprocess.run(check['argv'], cwd=check['cwd'], text=True,
-                           capture_output=True, timeout=1800)
-        out, rc = p.stdout + p.stderr, p.returncode
-    except subprocess.TimeoutExpired as e:
-        out, rc = (e.stdout or '') + '\n[TIMEOUT]', -1
     why = None
-    if rc != 0:
-        why = f'exit {rc}'
-    elif not re.search(check['must'], out, re.M):
-        why = f'no verdict matching /{check["must"]}/'
-    elif check['forbid'] and re.search(check['forbid'], out, re.M):
-        why = f'forbidden marker /{check["forbid"]}/'
+    try:
+        p = subprocess.run(check['argv'], cwd=check['cwd'], capture_output=True,
+                           env=dict(os.environ, PYTHONUTF8='1'), timeout=timeout)
+        stdout = output(p.stdout)
+        out = stdout + '\n' + output(p.stderr)
+        if p.returncode:
+            why = f'exit {p.returncode}'
+        elif re.search(r'\bFAIL(?:ED)?\b', output(p.stderr)):
+            why = 'forbidden marker on stderr'
+        elif not re.search(check['must'], stdout, re.M):
+            why = f'no verdict matching /{check["must"]}/'
+        elif check['forbid'] and re.search(check['forbid'], out, re.M):
+            why = f'forbidden marker /{check["forbid"]}/'
+    except subprocess.TimeoutExpired as e:
+        out = output(e.stdout) + '\n' + output(e.stderr) + '\n[TIMEOUT]'
+        why = f'timeout after {timeout}s'
+    except OSError as e:
+        out, why = str(e), 'launch failed'
     return dict(check, ok=why is None, why=why, out=out,
                 secs=time.monotonic() - t0)
 
@@ -125,8 +183,16 @@ def main():
                     help='parallel workers (default %(default)s)')
     args = ap.parse_args()
 
+    if not __debug__:
+        ap.error('ledgers require assertions enabled')
+    if args.jobs < 1:
+        ap.error('jobs must be positive')
+    try:
+        pattern = re.compile(args.only or '')
+    except re.error as exc:
+        ap.error(f'invalid selector: {exc}')
     sel = [c for c in CHECKS if (args.slow or not c['slow'])
-           and (not args.only or re.search(args.only, c['name']))]
+           and pattern.search(c['name'])]
     if not sel:
         print('no checks selected'); return 2
     print(f'check_all: {len(sel)} checks, {args.jobs} workers'

@@ -1,0 +1,6 @@
+name = "lakatos"
+defaultTargets = ["Penalty"]
+
+[[lean_lib]]
+name = "Penalty"
+roots = ["Penalty", "Certificate", "Sound", "Physical", "Information", "Policy", "Audit"]

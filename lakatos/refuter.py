@@ -228,6 +228,8 @@ _unit_refuter()
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        raise SystemExit('ledgers require assertions enabled')
     print('lakatos/refuter.py unit checks: PASS (ROBUST / REFUTED / CONJECTURE '
           'grading; a timid battery cannot launder a robust stamp; sampling '
           'pin: undeclared tests top out at ROBUST_SAMPLED)')

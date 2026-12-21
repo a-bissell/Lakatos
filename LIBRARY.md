@@ -345,8 +345,8 @@ canonical_form: two-card radix conservation (even piles)
 notes: consequence — arbitrary double targeting with even piles is
   impossible at ANY depth. Positive use: targets whose pattern matches the
   (observed) start pattern ARE reachable; an adaptive-target double trick
-  on even piles remains open (queue). No trace of this two-card question
-  found in the Gergonne literature.
+  on even piles remains open (queue). See [the shuffle-group comparison](LITERATURE.md)
+  for known-start sufficiency at depths at least the digit width.
 
 ### double-reveal-uneven
 kind: trick + method
@@ -364,8 +364,8 @@ verified: 2026-08-27 session 4, verify() ok TWICE over 2652 ordered pairs
   (top reveal and bottom reveal)
 canonical_form: adaptive-strategy-targeting(pair state, uneven piles)
 canonical note: NOVEL COMMIT (session 4, #1): first multi-spectator entry;
-  strongest novelty candidate in the library (no literature trace found
-  for shared-gather two-card targeting or its obstruction).
+  Gergonne already proposed shared tracking in 1813–14. The 52-card
+  observation cost remains unmatched in the [specialist review](experiments/magic-literature.md).
 notes: VIOLATES the 12-step performability cap (8 deals + 8 pickups = 16)
   and needs machine-sized strategy trees — committed as existence result
   and method, like [[uneven-pile-adaptive-targeting]]. Open: minimal
@@ -527,7 +527,8 @@ verified: 2026-08-27 session 9, verify() ok for 24 (N, r) configs,
   N = 8..52 spanning all residues mod 4
 canonical_form: Gergonne-dynamics closed form (any N, 4 piles)
 notes: FULL-DECK ACAAN IN FOUR DEALS (8 physical steps, down from 10) —
-  the strongest performable form of the family. Suggests the general-b
+  a historically established effect. The [Hugard table comparison](experiments/magic-literature.md)
+  verifies all targets after translating conventions. Suggests the general-b
   conjecture: for any pile count b, z <- -bz + (2a-(b-1))N + correction,
   validity b^(r-1) >= N. Open: prove/refute general b; exact necessary
   r-frontier per (b, residue).
@@ -831,9 +832,10 @@ notes: the impossibility quantifier ("no strategy exists") is exactly
   irregularity that corr(a) repairs for one tracked card is the same
   irregularity that dissolves this conservation law for two (D7's
   witness), which is why the uneven 52-card double reveal (t16 part
-  B) exists. Per PROVENANCE.md (two-card-shared-gather, NOT-FOUND),
-  this is the library's strongest new-result candidate — now its
-  best-established entry.
+  B) exists. The power-deck obstruction is a corollary of the product
+  action in Medvedoff and Morrison (1987) with a convention check for
+  reversed packets. Pérez Buendía's Dos cartas also gives the 27-card,
+  three-round placement criterion. See [LITERATURE.md](LITERATURE.md).
 
 ### largest-first-acaan
 kind: trick + invariant — STATUS: THEOREM at birth (theorem #3; the
@@ -907,9 +909,9 @@ notes: headline verdicts. KNOWN: the Mongean position law (session 14's
   fixed-point convergence; the uneven-N corr(a) targeting laws and the
   b^(r-1) >= N boundary were not found. Same verdict for the
   reversed-rest pickup laws (even-N slice charted, uneven-N not found).
-  NOT-FOUND: the two-card shared-gather problem (conservation
-  obstruction + double reveals) — still the library's strongest
-  new-result candidates. A 2025 arXiv survey (Card Dealing Math, 2509.11395) now
+  The 2026-12-21 review supersedes the original two-card assessment.
+  The power-deck law is KNOWN-FAMILY. The specific uneven double
+  reveals remain NOT-FOUND. A 2025 arXiv survey (Card Dealing Math, 2509.11395) now
   charts the under-down genre including audience-controlled counts, so
   t13's genre is KNOWN-FAMILY. Known limit: web search only — magic
   literature databases and paywalled journals not consulted; records

@@ -1,0 +1,29 @@
+﻿width 2 {'total': 380, 'constant': 54, 'fixed': 7, 'rejected': 312} hits 7
+2 pair digit-equal tuple (lens=radix) LibraryInvariant LibraryInvariant
+2 pair digit-equal weighted (lens=radix) LibraryInvariant LibraryInvariant
+2 pair digit-equal weighted-profile (lens=radix) LibraryInvariant LibraryInvariant
+2 pair digit-equal steps-mod-3 (lens=radix) LibraryInvariant LibraryInvariant
+2 pair digit-equal steps-mod-5 (lens=radix) LibraryInvariant LibraryInvariant
+2 pair digit-equal stride-2 (lens=radix) LibraryInvariant LibraryInvariant
+2 pair digit-equal stride-3 (lens=radix) LibraryInvariant LibraryInvariant
+0.012s
+width 3 {'total': 380, 'constant': 0, 'fixed': 6, 'rejected': 366} hits 8
+3 pair digit-equal tuple (lens=radix) LibraryInvariant LibraryInvariant
+3 pair digit-equal weighted (lens=radix) LibraryInvariant LibraryInvariant
+3 pair digit-equal weighted-profile (lens=radix) LibraryInvariant LibraryInvariant
+3 pair digit-equal steps-mod-2 (lens=radix) LibraryInvariant LibraryInvariant
+3 pair digit-equal steps-mod-3 (lens=radix) LibraryInvariant LibraryInvariant
+3 pair digit-equal steps-mod-5 (lens=radix) LibraryInvariant LibraryInvariant
+3 pair digit-equal stride-2 (lens=radix) LibraryInvariant LibraryInvariant
+3 pair digit-equal stride-3 (lens=radix) LibraryInvariant LibraryInvariant
+0.102s
+width 4 {'total': 380, 'constant': 0, 'fixed': 6, 'rejected': 366} hits 8
+4 pair digit-equal tuple (lens=radix) LibraryInvariant LibraryInvariant
+4 pair digit-equal weighted (lens=radix) LibraryInvariant LibraryInvariant
+4 pair digit-equal weighted-profile (lens=radix) LibraryInvariant LibraryInvariant
+4 pair digit-equal steps-mod-2 (lens=radix) LibraryInvariant LibraryInvariant
+4 pair digit-equal steps-mod-3 (lens=radix) LibraryInvariant LibraryInvariant
+4 pair digit-equal steps-mod-5 (lens=radix) LibraryInvariant LibraryInvariant
+2 pair digit-equal stride-2 (lens=radix) LibraryInvariant LibraryInvariant
+4 pair digit-equal stride-3 (lens=radix) LibraryInvariant LibraryInvariant
+1.013s

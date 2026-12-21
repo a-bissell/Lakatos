@@ -1,5 +1,9 @@
 # FRAMEWORK.md — the lakatos/domains split
 
+The [Phase 4 transfer report](experiments/graphs.md) records the completed
+second-domain test. The extraction notes below retain their historical
+module names and migration sequence.
+
 *A design sketch for extracting the Lakatos discovery engine from the card
 domain. The thesis: the engine that turns "search" into an honest theorem-hunt
 is domain-agnostic; cards are a testbed chosen because self-working procedures

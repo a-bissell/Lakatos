@@ -232,6 +232,8 @@ _unit_protocols()
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        raise SystemExit('ledgers require assertions enabled')
     print('lakatos/protocols.py unit checks: PASS (spec validators reject '
           'missing keys / non-callables; plug pairing enforced; Decider '
           'protocol structurally checkable; scope: undeclared = sampled, '

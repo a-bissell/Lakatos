@@ -24,7 +24,8 @@ def run_all():
             importlib.import_module(f'lakatos.{name}')
             status = 'PASS'
         except ImportError as e:
-            if name == 'proof_kernel' and 'sympy' in str(e):
+            if (name == 'proof_kernel' and isinstance(e, ModuleNotFoundError)
+                    and e.name == 'sympy'):
                 status = 'SKIP (sympy not installed: pip install lakatos[proof])'
             else:
                 status, ok = f'FAIL {e!r}', False
@@ -37,6 +38,8 @@ def run_all():
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        sys.exit('ledgers require assertions enabled')
     if len(sys.argv) > 1:
         for name in sys.argv[1:]:
             runpy.run_module(f'lakatos.{name}', run_name='__main__')

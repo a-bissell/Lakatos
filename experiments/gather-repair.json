@@ -1,0 +1,3930 @@
+{
+  "orders": [
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      0,
+      1,
+      3,
+      2
+    ],
+    [
+      0,
+      2,
+      1,
+      3
+    ],
+    [
+      0,
+      2,
+      3,
+      1
+    ],
+    [
+      0,
+      3,
+      1,
+      2
+    ],
+    [
+      0,
+      3,
+      2,
+      1
+    ],
+    [
+      1,
+      0,
+      2,
+      3
+    ],
+    [
+      1,
+      0,
+      3,
+      2
+    ],
+    [
+      1,
+      2,
+      0,
+      3
+    ],
+    [
+      1,
+      2,
+      3,
+      0
+    ],
+    [
+      1,
+      3,
+      0,
+      2
+    ],
+    [
+      1,
+      3,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      1,
+      3
+    ],
+    [
+      2,
+      0,
+      3,
+      1
+    ],
+    [
+      2,
+      1,
+      0,
+      3
+    ],
+    [
+      2,
+      1,
+      3,
+      0
+    ],
+    [
+      2,
+      3,
+      0,
+      1
+    ],
+    [
+      2,
+      3,
+      1,
+      0
+    ],
+    [
+      3,
+      0,
+      1,
+      2
+    ],
+    [
+      3,
+      0,
+      2,
+      1
+    ],
+    [
+      3,
+      1,
+      0,
+      2
+    ],
+    [
+      3,
+      1,
+      2,
+      0
+    ],
+    [
+      3,
+      2,
+      0,
+      1
+    ],
+    [
+      3,
+      2,
+      1,
+      0
+    ]
+  ],
+  "training_cards": 16,
+  "results": [
+    {
+      "control": {
+        "name": "card digits sum-mod (lens=2)",
+        "budget": 12,
+        "history": [
+          {
+            "step": 0,
+            "choices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ],
+            "description": [
+              1,
+              8
+            ],
+            "alternatives": 30,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 19,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 1,
+            "witness": {
+              "order": [
+                0,
+                1,
+                3,
+                2
+              ],
+              "positions": [
+                2
+              ],
+              "before": 1,
+              "after": 0
+            }
+          },
+          {
+            "step": 1,
+            "choices": [
+              0,
+              3,
+              4,
+              7,
+              8,
+              11,
+              12,
+              15,
+              16,
+              19,
+              20,
+              23
+            ],
+            "description": [
+              3,
+              7
+            ],
+            "alternatives": 24,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 18,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 3,
+            "witness": {
+              "order": [
+                0,
+                2,
+                3,
+                1
+              ],
+              "positions": [
+                1
+              ],
+              "before": 1,
+              "after": 0
+            }
+          },
+          {
+            "step": 2,
+            "choices": [
+              0,
+              2,
+              7,
+              10,
+              13,
+              16,
+              21,
+              23
+            ],
+            "description": [
+              2,
+              7
+            ],
+            "alternatives": 22,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 33,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 7,
+            "witness": {
+              "order": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "positions": [
+                0
+              ],
+              "before": 0,
+              "after": 1
+            }
+          },
+          {
+            "step": 3,
+            "choices": [
+              0,
+              2,
+              6,
+              8,
+              12,
+              14
+            ],
+            "description": [
+              2,
+              6
+            ],
+            "alternatives": 3,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 33,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 6,
+            "witness": {
+              "order": [
+                1,
+                0,
+                2,
+                3
+              ],
+              "positions": [
+                0
+              ],
+              "before": 0,
+              "after": 1
+            }
+          },
+          {
+            "step": 4,
+            "choices": [
+              0,
+              2,
+              21,
+              23
+            ],
+            "description": [
+              2,
+              21
+            ],
+            "alternatives": 2,
+            "status": "CONJECTURE",
+            "scope": "exhaustive",
+            "cases": 64
+          }
+        ],
+        "stop": "SURVIVED",
+        "selected": [
+          0,
+          2,
+          21,
+          23
+        ]
+      },
+      "learned": {
+        "name": "card digits sum-mod (lens=2)",
+        "budget": 12,
+        "history": [
+          {
+            "step": 0,
+            "choices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ],
+            "description": [
+              1,
+              8
+            ],
+            "alternatives": 30,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 19,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 1,
+            "witness": {
+              "order": [
+                0,
+                1,
+                3,
+                2
+              ],
+              "positions": [
+                2
+              ],
+              "before": 1,
+              "after": 0
+            },
+            "replay_cases": 22,
+            "additional_failures": [
+              {
+                "choice": 4,
+                "witness": {
+                  "order": [
+                    0,
+                    3,
+                    1,
+                    2
+                  ],
+                  "positions": [
+                    2
+                  ],
+                  "before": 1,
+                  "after": 0
+                }
+              },
+              {
+                "choice": 7,
+                "witness": {
+                  "order": [
+                    1,
+                    0,
+                    3,
+                    2
+                  ],
+                  "positions": [
+                    2
+                  ],
+                  "before": 1,
+                  "after": 0
+                }
+              },
+              {
+                "choice": 10,
+                "witness": {
+                  "order": [
+                    1,
+                    3,
+                    0,
+                    2
+                  ],
+                  "positions": [
+                    2
+                  ],
+                  "before": 1,
+                  "after": 0
+                }
+              },
+              {
+                "choice": 12,
+                "witness": {
+                  "order": [
+                    2,
+                    0,
+                    1,
+                    3
+                  ],
+                  "positions": [
+                    2
+                  ],
+                  "before": 1,
+                  "after": 0
+                }
+              },
+              {
+                "choice": 13,
+                "witness": {
+                  "order": [
+                    2,
+                    0,
+                    3,
+                    1
+                  ],
+                  "positions": [
+                    2
+                  ],
+                  "before": 1,
+                  "after": 0
+                }
+              },
+              {
+                "choice": 14,
+                "witness": {
+                  "order": [
+                    2,
+                    1,
+                    0,
+                    3
+                  ],
+                  "positions": [
+                    2
+                  ],
+                  "before": 1,
+                  "after": 0
+                }
+              },
+              {
+                "choice": 15,
+                "witness": {
+                  "order": [
+                    2,
+                    1,
+                    3,
+                    0
+                  ],
+                  "positions": [
+                    2
+                  ],
+                  "before": 1,
+                  "after": 0
+                }
+              },
+              {
+                "choice": 16,
+                "witness": {
+                  "order": [
+                    2,
+                    3,
+                    0,
+                    1
+                  ],
+                  "positions": [
+                    2
+                  ],
+                  "before": 1,
+                  "after": 0
+                }
+              },
+              {
+                "choice": 17,
+                "witness": {
+                  "order": [
+                    2,
+                    3,
+                    1,
+                    0
+                  ],
+                  "positions": [
+                    2
+                  ],
+                  "before": 1,
+                  "after": 0
+                }
+              },
+              {
+                "choice": 18,
+                "witness": {
+                  "order": [
+                    3,
+                    0,
+                    1,
+                    2
+                  ],
+                  "positions": [
+                    2
+                  ],
+                  "before": 1,
+                  "after": 0
+                }
+              },
+              {
+                "choice": 20,
+                "witness": {
+                  "order": [
+                    3,
+                    1,
+                    0,
+                    2
+                  ],
+                  "positions": [
+                    2
+                  ],
+                  "before": 1,
+                  "after": 0
+                }
+              }
+            ]
+          },
+          {
+            "step": 1,
+            "choices": [
+              0,
+              5,
+              6,
+              11,
+              19,
+              21
+            ],
+            "description": [
+              5,
+              6
+            ],
+            "alternatives": 9,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 18,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 5,
+            "witness": {
+              "order": [
+                0,
+                3,
+                2,
+                1
+              ],
+              "positions": [
+                1
+              ],
+              "before": 1,
+              "after": 0
+            },
+            "replay_cases": 10,
+            "additional_failures": [
+              {
+                "choice": 3,
+                "witness": {
+                  "order": [
+                    0,
+                    2,
+                    3,
+                    1
+                  ],
+                  "positions": [
+                    1
+                  ],
+                  "before": 1,
+                  "after": 0
+                }
+              },
+              {
+                "choice": 6,
+                "witness": {
+                  "order": [
+                    1,
+                    0,
+                    2,
+                    3
+                  ],
+                  "positions": [
+                    1
+                  ],
+                  "before": 1,
+                  "after": 0
+                }
+              },
+              {
+                "choice": 8,
+                "witness": {
+                  "order": [
+                    1,
+                    2,
+                    0,
+                    3
+                  ],
+                  "positions": [
+                    1
+                  ],
+                  "before": 1,
+                  "after": 0
+                }
+              },
+              {
+                "choice": 9,
+                "witness": {
+                  "order": [
+                    1,
+                    2,
+                    3,
+                    0
+                  ],
+                  "positions": [
+                    1
+                  ],
+                  "before": 1,
+                  "after": 0
+                }
+              },
+              {
+                "choice": 11,
+                "witness": {
+                  "order": [
+                    1,
+                    3,
+                    2,
+                    0
+                  ],
+                  "positions": [
+                    1
+                  ],
+                  "before": 1,
+                  "after": 0
+                }
+              },
+              {
+                "choice": 19,
+                "witness": {
+                  "order": [
+                    3,
+                    0,
+                    2,
+                    1
+                  ],
+                  "positions": [
+                    1
+                  ],
+                  "before": 1,
+                  "after": 0
+                }
+              },
+              {
+                "choice": 22,
+                "witness": {
+                  "order": [
+                    3,
+                    2,
+                    0,
+                    1
+                  ],
+                  "positions": [
+                    1
+                  ],
+                  "before": 1,
+                  "after": 0
+                }
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "choices": [
+              0,
+              2,
+              21,
+              23
+            ],
+            "description": [
+              2,
+              21
+            ],
+            "alternatives": 5,
+            "status": "CONJECTURE",
+            "scope": "exhaustive",
+            "cases": 64
+          }
+        ],
+        "stop": "SURVIVED",
+        "selected": [
+          0,
+          2,
+          21,
+          23
+        ]
+      },
+      "independent": {
+        "status": "ROBUST_CONJECTURE",
+        "scope": "exhaustive",
+        "tests": [
+          {
+            "cards": 16,
+            "cases": 96,
+            "excluded": [
+              {
+                "choice": 1,
+                "positions": [
+                  2
+                ],
+                "before": 1,
+                "after": 0
+              },
+              {
+                "choice": 3,
+                "positions": [
+                  1
+                ],
+                "before": 1,
+                "after": 0
+              },
+              {
+                "choice": 4,
+                "positions": [
+                  2
+                ],
+                "before": 1,
+                "after": 0
+              },
+              {
+                "choice": 5,
+                "positions": [
+                  1
+                ],
+                "before": 1,
+                "after": 0
+              },
+              {
+                "choice": 6,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              },
+              {
+                "choice": 7,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              },
+              {
+                "choice": 8,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              },
+              {
+                "choice": 9,
+                "positions": [
+                  1
+                ],
+                "before": 1,
+                "after": 0
+              },
+              {
+                "choice": 10,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              },
+              {
+                "choice": 11,
+                "positions": [
+                  1
+                ],
+                "before": 1,
+                "after": 0
+              },
+              {
+                "choice": 12,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              },
+              {
+                "choice": 13,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              },
+              {
+                "choice": 14,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              },
+              {
+                "choice": 15,
+                "positions": [
+                  2
+                ],
+                "before": 1,
+                "after": 0
+              },
+              {
+                "choice": 16,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              },
+              {
+                "choice": 17,
+                "positions": [
+                  2
+                ],
+                "before": 1,
+                "after": 0
+              },
+              {
+                "choice": 18,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              },
+              {
+                "choice": 19,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              },
+              {
+                "choice": 20,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              },
+              {
+                "choice": 22,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              }
+            ]
+          },
+          {
+            "cards": 64,
+            "cases": 288,
+            "excluded": [
+              {
+                "choice": 1,
+                "positions": [
+                  2
+                ],
+                "before": 1,
+                "after": 0
+              },
+              {
+                "choice": 3,
+                "positions": [
+                  1
+                ],
+                "before": 1,
+                "after": 0
+              },
+              {
+                "choice": 4,
+                "positions": [
+                  2
+                ],
+                "before": 1,
+                "after": 0
+              },
+              {
+                "choice": 5,
+                "positions": [
+                  1
+                ],
+                "before": 1,
+                "after": 0
+              },
+              {
+                "choice": 6,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              },
+              {
+                "choice": 7,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              },
+              {
+                "choice": 8,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              },
+              {
+                "choice": 9,
+                "positions": [
+                  1
+                ],
+                "before": 1,
+                "after": 0
+              },
+              {
+                "choice": 10,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              },
+              {
+                "choice": 11,
+                "positions": [
+                  1
+                ],
+                "before": 1,
+                "after": 0
+              },
+              {
+                "choice": 12,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              },
+              {
+                "choice": 13,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              },
+              {
+                "choice": 14,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              },
+              {
+                "choice": 15,
+                "positions": [
+                  2
+                ],
+                "before": 1,
+                "after": 0
+              },
+              {
+                "choice": 16,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              },
+              {
+                "choice": 17,
+                "positions": [
+                  2
+                ],
+                "before": 1,
+                "after": 0
+              },
+              {
+                "choice": 18,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              },
+              {
+                "choice": 19,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              },
+              {
+                "choice": 20,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              },
+              {
+                "choice": 22,
+                "positions": [
+                  0
+                ],
+                "before": 0,
+                "after": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "control": {
+        "name": "pair digit-gap count (lens=radix)",
+        "budget": 12,
+        "history": [
+          {
+            "step": 0,
+            "choices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ],
+            "description": [
+              1,
+              8
+            ],
+            "alternatives": 30,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 242,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 1,
+            "witness": {
+              "order": [
+                0,
+                1,
+                3,
+                2
+              ],
+              "positions": [
+                0,
+                2
+              ],
+              "before": 2,
+              "after": 3
+            }
+          },
+          {
+            "step": 1,
+            "choices": [
+              0,
+              3,
+              4,
+              7,
+              8,
+              11,
+              12,
+              15,
+              16,
+              19,
+              20,
+              23
+            ],
+            "description": [
+              3,
+              7
+            ],
+            "alternatives": 24,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 241,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 3,
+            "witness": {
+              "order": [
+                0,
+                2,
+                3,
+                1
+              ],
+              "positions": [
+                0,
+                1
+              ],
+              "before": 1,
+              "after": 3
+            }
+          },
+          {
+            "step": 2,
+            "choices": [
+              0,
+              2,
+              7,
+              10,
+              13,
+              16,
+              21,
+              23
+            ],
+            "description": [
+              2,
+              7
+            ],
+            "alternatives": 22,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 241,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 2,
+            "witness": {
+              "order": [
+                0,
+                2,
+                1,
+                3
+              ],
+              "positions": [
+                0,
+                1
+              ],
+              "before": 1,
+              "after": 2
+            }
+          },
+          {
+            "step": 3,
+            "choices": [
+              0,
+              5,
+              7,
+              9,
+              14,
+              16,
+              18,
+              23
+            ],
+            "description": [
+              5,
+              7
+            ],
+            "alternatives": 18,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 241,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 5,
+            "witness": {
+              "order": [
+                0,
+                3,
+                2,
+                1
+              ],
+              "positions": [
+                0,
+                1
+              ],
+              "before": 1,
+              "after": 3
+            }
+          },
+          {
+            "step": 4,
+            "choices": [
+              0,
+              7,
+              17,
+              22
+            ],
+            "description": [
+              17
+            ],
+            "alternatives": 14,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 243,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 7,
+            "witness": {
+              "order": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "positions": [
+                0,
+                3
+              ],
+              "before": 3,
+              "after": 1
+            }
+          },
+          {
+            "step": 5,
+            "choices": [
+              0,
+              9,
+              16,
+              18
+            ],
+            "description": [
+              9
+            ],
+            "alternatives": 11,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 241,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 9,
+            "witness": {
+              "order": [
+                1,
+                2,
+                3,
+                0
+              ],
+              "positions": [
+                0,
+                1
+              ],
+              "before": 1,
+              "after": 3
+            }
+          },
+          {
+            "step": 6,
+            "choices": [
+              0,
+              10,
+              13,
+              23
+            ],
+            "description": [
+              10
+            ],
+            "alternatives": 10,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 241,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 10,
+            "witness": {
+              "order": [
+                1,
+                3,
+                0,
+                2
+              ],
+              "positions": [
+                0,
+                1
+              ],
+              "before": 1,
+              "after": 2
+            }
+          },
+          {
+            "step": 7,
+            "choices": [
+              0,
+              8,
+              12
+            ],
+            "description": [
+              8
+            ],
+            "alternatives": 9,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 241,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 8,
+            "witness": {
+              "order": [
+                1,
+                2,
+                0,
+                3
+              ],
+              "positions": [
+                0,
+                1
+              ],
+              "before": 1,
+              "after": 2
+            }
+          },
+          {
+            "step": 8,
+            "choices": [
+              0,
+              11,
+              19
+            ],
+            "description": [
+              11
+            ],
+            "alternatives": 8,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 241,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 11,
+            "witness": {
+              "order": [
+                1,
+                3,
+                2,
+                0
+              ],
+              "positions": [
+                0,
+                1
+              ],
+              "before": 1,
+              "after": 3
+            }
+          },
+          {
+            "step": 9,
+            "choices": [
+              0,
+              15,
+              20
+            ],
+            "description": [
+              15
+            ],
+            "alternatives": 7,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 241,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 15,
+            "witness": {
+              "order": [
+                2,
+                1,
+                3,
+                0
+              ],
+              "positions": [
+                0,
+                1
+              ],
+              "before": 1,
+              "after": 2
+            }
+          },
+          {
+            "step": 10,
+            "choices": [
+              0,
+              6
+            ],
+            "description": [
+              6
+            ],
+            "alternatives": 6,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 242,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 6,
+            "witness": {
+              "order": [
+                1,
+                0,
+                2,
+                3
+              ],
+              "positions": [
+                0,
+                2
+              ],
+              "before": 2,
+              "after": 1
+            }
+          },
+          {
+            "step": 11,
+            "choices": [
+              0,
+              14
+            ],
+            "description": [
+              14
+            ],
+            "alternatives": 5,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 243,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 14,
+            "witness": {
+              "order": [
+                2,
+                1,
+                0,
+                3
+              ],
+              "positions": [
+                0,
+                3
+              ],
+              "before": 3,
+              "after": 1
+            }
+          },
+          {
+            "step": 12,
+            "choices": [
+              0,
+              16
+            ],
+            "description": [
+              16
+            ],
+            "alternatives": 4,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 243,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 16,
+            "witness": {
+              "order": [
+                2,
+                3,
+                0,
+                1
+              ],
+              "positions": [
+                0,
+                3
+              ],
+              "before": 3,
+              "after": 1
+            }
+          }
+        ],
+        "stop": "BUDGET_EXHAUSTED"
+      },
+      "learned": {
+        "name": "pair digit-gap count (lens=radix)",
+        "budget": 12,
+        "history": [
+          {
+            "step": 0,
+            "choices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ],
+            "description": [
+              1,
+              8
+            ],
+            "alternatives": 30,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 242,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 1,
+            "witness": {
+              "order": [
+                0,
+                1,
+                3,
+                2
+              ],
+              "positions": [
+                0,
+                2
+              ],
+              "before": 2,
+              "after": 3
+            },
+            "replay_cases": 22,
+            "additional_failures": [
+              {
+                "choice": 2,
+                "witness": {
+                  "order": [
+                    0,
+                    2,
+                    1,
+                    3
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 3,
+                "witness": {
+                  "order": [
+                    0,
+                    2,
+                    3,
+                    1
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 4,
+                "witness": {
+                  "order": [
+                    0,
+                    3,
+                    1,
+                    2
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 3
+                }
+              },
+              {
+                "choice": 6,
+                "witness": {
+                  "order": [
+                    1,
+                    0,
+                    2,
+                    3
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 8,
+                "witness": {
+                  "order": [
+                    1,
+                    2,
+                    0,
+                    3
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 10,
+                "witness": {
+                  "order": [
+                    1,
+                    3,
+                    0,
+                    2
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 11,
+                "witness": {
+                  "order": [
+                    1,
+                    3,
+                    2,
+                    0
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 12,
+                "witness": {
+                  "order": [
+                    2,
+                    0,
+                    1,
+                    3
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 13,
+                "witness": {
+                  "order": [
+                    2,
+                    0,
+                    3,
+                    1
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 15,
+                "witness": {
+                  "order": [
+                    2,
+                    1,
+                    3,
+                    0
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 3
+                }
+              },
+              {
+                "choice": 17,
+                "witness": {
+                  "order": [
+                    2,
+                    3,
+                    1,
+                    0
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 3
+                }
+              },
+              {
+                "choice": 19,
+                "witness": {
+                  "order": [
+                    3,
+                    0,
+                    2,
+                    1
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 20,
+                "witness": {
+                  "order": [
+                    3,
+                    1,
+                    0,
+                    2
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 21,
+                "witness": {
+                  "order": [
+                    3,
+                    1,
+                    2,
+                    0
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 22,
+                "witness": {
+                  "order": [
+                    3,
+                    2,
+                    0,
+                    1
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              }
+            ]
+          },
+          {
+            "step": 1,
+            "choices": [
+              0,
+              5,
+              7,
+              9,
+              14,
+              16,
+              18,
+              23
+            ],
+            "description": [
+              5,
+              7
+            ],
+            "alternatives": 10,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 241,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 5,
+            "witness": {
+              "order": [
+                0,
+                3,
+                2,
+                1
+              ],
+              "positions": [
+                0,
+                1
+              ],
+              "before": 1,
+              "after": 3
+            },
+            "replay_cases": 6,
+            "additional_failures": [
+              {
+                "choice": 9,
+                "witness": {
+                  "order": [
+                    1,
+                    2,
+                    3,
+                    0
+                  ],
+                  "positions": [
+                    0,
+                    1
+                  ],
+                  "before": 1,
+                  "after": 3
+                }
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "choices": [
+              0,
+              7,
+              16,
+              23
+            ],
+            "description": [
+              7,
+              16
+            ],
+            "alternatives": 6,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 243,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 7,
+            "witness": {
+              "order": [
+                1,
+                0,
+                3,
+                2
+              ],
+              "positions": [
+                0,
+                3
+              ],
+              "before": 3,
+              "after": 1
+            },
+            "replay_cases": 4,
+            "additional_failures": [
+              {
+                "choice": 14,
+                "witness": {
+                  "order": [
+                    2,
+                    1,
+                    0,
+                    3
+                  ],
+                  "positions": [
+                    0,
+                    3
+                  ],
+                  "before": 3,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 16,
+                "witness": {
+                  "order": [
+                    2,
+                    3,
+                    0,
+                    1
+                  ],
+                  "positions": [
+                    0,
+                    3
+                  ],
+                  "before": 3,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 18,
+                "witness": {
+                  "order": [
+                    3,
+                    0,
+                    1,
+                    2
+                  ],
+                  "positions": [
+                    0,
+                    3
+                  ],
+                  "before": 3,
+                  "after": 1
+                }
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "choices": [
+              0,
+              23
+            ],
+            "description": [
+              23
+            ],
+            "alternatives": 2,
+            "status": "CONJECTURE",
+            "scope": "exhaustive",
+            "cases": 480
+          }
+        ],
+        "stop": "SURVIVED",
+        "selected": [
+          0,
+          23
+        ]
+      },
+      "independent": {
+        "status": "ROBUST_CONJECTURE",
+        "scope": "exhaustive",
+        "tests": [
+          {
+            "cards": 16,
+            "cases": 516,
+            "excluded": [
+              {
+                "choice": 1,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 3
+              },
+              {
+                "choice": 2,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 3,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 3
+              },
+              {
+                "choice": 4,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 5,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 3
+              },
+              {
+                "choice": 6,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              },
+              {
+                "choice": 7,
+                "positions": [
+                  0,
+                  3
+                ],
+                "before": 3,
+                "after": 1
+              },
+              {
+                "choice": 8,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 9,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 3
+              },
+              {
+                "choice": 10,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 11,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 3
+              },
+              {
+                "choice": 12,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              },
+              {
+                "choice": 13,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 14,
+                "positions": [
+                  0,
+                  3
+                ],
+                "before": 3,
+                "after": 1
+              },
+              {
+                "choice": 15,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 16,
+                "positions": [
+                  0,
+                  3
+                ],
+                "before": 3,
+                "after": 1
+              },
+              {
+                "choice": 17,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 3
+              },
+              {
+                "choice": 18,
+                "positions": [
+                  0,
+                  3
+                ],
+                "before": 3,
+                "after": 1
+              },
+              {
+                "choice": 19,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 20,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              },
+              {
+                "choice": 21,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 22,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              }
+            ]
+          },
+          {
+            "cards": 64,
+            "cases": 8100,
+            "excluded": [
+              {
+                "choice": 1,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 3
+              },
+              {
+                "choice": 2,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 3,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 3
+              },
+              {
+                "choice": 4,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 5,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 3
+              },
+              {
+                "choice": 6,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              },
+              {
+                "choice": 7,
+                "positions": [
+                  0,
+                  3
+                ],
+                "before": 3,
+                "after": 1
+              },
+              {
+                "choice": 8,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 9,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 3
+              },
+              {
+                "choice": 10,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 11,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 3
+              },
+              {
+                "choice": 12,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              },
+              {
+                "choice": 13,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 14,
+                "positions": [
+                  0,
+                  3
+                ],
+                "before": 3,
+                "after": 1
+              },
+              {
+                "choice": 15,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 16,
+                "positions": [
+                  0,
+                  3
+                ],
+                "before": 3,
+                "after": 1
+              },
+              {
+                "choice": 17,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 3
+              },
+              {
+                "choice": 18,
+                "positions": [
+                  0,
+                  3
+                ],
+                "before": 3,
+                "after": 1
+              },
+              {
+                "choice": 19,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 20,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              },
+              {
+                "choice": 21,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 22,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "control": {
+        "name": "pair digit-circular count (lens=radix)",
+        "budget": 12,
+        "history": [
+          {
+            "step": 0,
+            "choices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ],
+            "description": [
+              1,
+              8
+            ],
+            "alternatives": 30,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 242,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 1,
+            "witness": {
+              "order": [
+                0,
+                1,
+                3,
+                2
+              ],
+              "positions": [
+                0,
+                2
+              ],
+              "before": 2,
+              "after": 1
+            }
+          },
+          {
+            "step": 1,
+            "choices": [
+              0,
+              3,
+              4,
+              7,
+              8,
+              11,
+              12,
+              15,
+              16,
+              19,
+              20,
+              23
+            ],
+            "description": [
+              3,
+              7
+            ],
+            "alternatives": 24,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 242,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 3,
+            "witness": {
+              "order": [
+                0,
+                2,
+                3,
+                1
+              ],
+              "positions": [
+                0,
+                2
+              ],
+              "before": 2,
+              "after": 1
+            }
+          },
+          {
+            "step": 2,
+            "choices": [
+              0,
+              2,
+              7,
+              10,
+              13,
+              16,
+              21,
+              23
+            ],
+            "description": [
+              2,
+              7
+            ],
+            "alternatives": 22,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 241,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 2,
+            "witness": {
+              "order": [
+                0,
+                2,
+                1,
+                3
+              ],
+              "positions": [
+                0,
+                1
+              ],
+              "before": 1,
+              "after": 2
+            }
+          },
+          {
+            "step": 3,
+            "choices": [
+              0,
+              5,
+              7,
+              9,
+              14,
+              16,
+              18,
+              23
+            ],
+            "description": [
+              5,
+              7
+            ],
+            "alternatives": 18,
+            "status": "CONJECTURE",
+            "scope": "exhaustive",
+            "cases": 1920
+          }
+        ],
+        "stop": "SURVIVED",
+        "selected": [
+          0,
+          5,
+          7,
+          9,
+          14,
+          16,
+          18,
+          23
+        ]
+      },
+      "learned": {
+        "name": "pair digit-circular count (lens=radix)",
+        "budget": 12,
+        "history": [
+          {
+            "step": 0,
+            "choices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ],
+            "description": [
+              1,
+              8
+            ],
+            "alternatives": 30,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 242,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 1,
+            "witness": {
+              "order": [
+                0,
+                1,
+                3,
+                2
+              ],
+              "positions": [
+                0,
+                2
+              ],
+              "before": 2,
+              "after": 1
+            },
+            "replay_cases": 22,
+            "additional_failures": [
+              {
+                "choice": 2,
+                "witness": {
+                  "order": [
+                    0,
+                    2,
+                    1,
+                    3
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 3,
+                "witness": {
+                  "order": [
+                    0,
+                    2,
+                    3,
+                    1
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 4,
+                "witness": {
+                  "order": [
+                    0,
+                    3,
+                    1,
+                    2
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 6,
+                "witness": {
+                  "order": [
+                    1,
+                    0,
+                    2,
+                    3
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 8,
+                "witness": {
+                  "order": [
+                    1,
+                    2,
+                    0,
+                    3
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 10,
+                "witness": {
+                  "order": [
+                    1,
+                    3,
+                    0,
+                    2
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 11,
+                "witness": {
+                  "order": [
+                    1,
+                    3,
+                    2,
+                    0
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 12,
+                "witness": {
+                  "order": [
+                    2,
+                    0,
+                    1,
+                    3
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 13,
+                "witness": {
+                  "order": [
+                    2,
+                    0,
+                    3,
+                    1
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 15,
+                "witness": {
+                  "order": [
+                    2,
+                    1,
+                    3,
+                    0
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 17,
+                "witness": {
+                  "order": [
+                    2,
+                    3,
+                    1,
+                    0
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 19,
+                "witness": {
+                  "order": [
+                    3,
+                    0,
+                    2,
+                    1
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 20,
+                "witness": {
+                  "order": [
+                    3,
+                    1,
+                    0,
+                    2
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 21,
+                "witness": {
+                  "order": [
+                    3,
+                    1,
+                    2,
+                    0
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              },
+              {
+                "choice": 22,
+                "witness": {
+                  "order": [
+                    3,
+                    2,
+                    0,
+                    1
+                  ],
+                  "positions": [
+                    0,
+                    2
+                  ],
+                  "before": 2,
+                  "after": 1
+                }
+              }
+            ]
+          },
+          {
+            "step": 1,
+            "choices": [
+              0,
+              5,
+              7,
+              9,
+              14,
+              16,
+              18,
+              23
+            ],
+            "description": [
+              5,
+              7
+            ],
+            "alternatives": 10,
+            "status": "CONJECTURE",
+            "scope": "exhaustive",
+            "cases": 1920
+          }
+        ],
+        "stop": "SURVIVED",
+        "selected": [
+          0,
+          5,
+          7,
+          9,
+          14,
+          16,
+          18,
+          23
+        ]
+      },
+      "independent": {
+        "status": "ROBUST_CONJECTURE",
+        "scope": "exhaustive",
+        "tests": [
+          {
+            "cards": 16,
+            "cases": 1944,
+            "excluded": [
+              {
+                "choice": 1,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              },
+              {
+                "choice": 2,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 3,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              },
+              {
+                "choice": 4,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 6,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              },
+              {
+                "choice": 8,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 10,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 11,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              },
+              {
+                "choice": 12,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              },
+              {
+                "choice": 13,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 15,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 17,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              },
+              {
+                "choice": 19,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 20,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              },
+              {
+                "choice": 21,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 22,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              }
+            ]
+          },
+          {
+            "cards": 64,
+            "cases": 32280,
+            "excluded": [
+              {
+                "choice": 1,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              },
+              {
+                "choice": 2,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 3,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              },
+              {
+                "choice": 4,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 6,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              },
+              {
+                "choice": 8,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 10,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 11,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              },
+              {
+                "choice": 12,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              },
+              {
+                "choice": 13,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 15,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 17,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              },
+              {
+                "choice": 19,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 20,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              },
+              {
+                "choice": 21,
+                "positions": [
+                  0,
+                  1
+                ],
+                "before": 1,
+                "after": 2
+              },
+              {
+                "choice": 22,
+                "positions": [
+                  0,
+                  2
+                ],
+                "before": 2,
+                "after": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "control": {
+        "name": "triple orientation sum",
+        "budget": 12,
+        "history": [
+          {
+            "step": 0,
+            "choices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ],
+            "description": [
+              1,
+              8
+            ],
+            "alternatives": 30,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 3361,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 1,
+            "witness": {
+              "order": [
+                0,
+                1,
+                3,
+                2
+              ],
+              "positions": [
+                0,
+                1,
+                2
+              ],
+              "before": 1,
+              "after": -1
+            }
+          },
+          {
+            "step": 1,
+            "choices": [
+              0,
+              3,
+              4,
+              7,
+              8,
+              11,
+              12,
+              15,
+              16,
+              19,
+              20,
+              23
+            ],
+            "description": [
+              3,
+              7
+            ],
+            "alternatives": 24,
+            "status": "CONJECTURE",
+            "scope": "exhaustive",
+            "cases": 40320
+          }
+        ],
+        "stop": "SURVIVED",
+        "selected": [
+          0,
+          3,
+          4,
+          7,
+          8,
+          11,
+          12,
+          15,
+          16,
+          19,
+          20,
+          23
+        ]
+      },
+      "learned": {
+        "name": "triple orientation sum",
+        "budget": 12,
+        "history": [
+          {
+            "step": 0,
+            "choices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ],
+            "description": [
+              1,
+              8
+            ],
+            "alternatives": 30,
+            "status": "REFUTED",
+            "scope": "exhaustive",
+            "cases": 3361,
+            "failure": "CHOICE_COUNTEREXAMPLE",
+            "excluded": 1,
+            "witness": {
+              "order": [
+                0,
+                1,
+                3,
+                2
+              ],
+              "positions": [
+                0,
+                1,
+                2
+              ],
+              "before": 1,
+              "after": -1
+            },
+            "replay_cases": 22,
+            "additional_failures": [
+              {
+                "choice": 2,
+                "witness": {
+                  "order": [
+                    0,
+                    2,
+                    1,
+                    3
+                  ],
+                  "positions": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "before": 1,
+                  "after": -1
+                }
+              },
+              {
+                "choice": 5,
+                "witness": {
+                  "order": [
+                    0,
+                    3,
+                    2,
+                    1
+                  ],
+                  "positions": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "before": 1,
+                  "after": -1
+                }
+              },
+              {
+                "choice": 6,
+                "witness": {
+                  "order": [
+                    1,
+                    0,
+                    2,
+                    3
+                  ],
+                  "positions": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "before": 1,
+                  "after": -1
+                }
+              },
+              {
+                "choice": 9,
+                "witness": {
+                  "order": [
+                    1,
+                    2,
+                    3,
+                    0
+                  ],
+                  "positions": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "before": 1,
+                  "after": -1
+                }
+              },
+              {
+                "choice": 10,
+                "witness": {
+                  "order": [
+                    1,
+                    3,
+                    0,
+                    2
+                  ],
+                  "positions": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "before": 1,
+                  "after": -1
+                }
+              },
+              {
+                "choice": 13,
+                "witness": {
+                  "order": [
+                    2,
+                    0,
+                    3,
+                    1
+                  ],
+                  "positions": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "before": 1,
+                  "after": -1
+                }
+              },
+              {
+                "choice": 14,
+                "witness": {
+                  "order": [
+                    2,
+                    1,
+                    0,
+                    3
+                  ],
+                  "positions": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "before": 1,
+                  "after": -1
+                }
+              },
+              {
+                "choice": 17,
+                "witness": {
+                  "order": [
+                    2,
+                    3,
+                    1,
+                    0
+                  ],
+                  "positions": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "before": 1,
+                  "after": -1
+                }
+              },
+              {
+                "choice": 18,
+                "witness": {
+                  "order": [
+                    3,
+                    0,
+                    1,
+                    2
+                  ],
+                  "positions": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "before": 1,
+                  "after": -1
+                }
+              },
+              {
+                "choice": 21,
+                "witness": {
+                  "order": [
+                    3,
+                    1,
+                    2,
+                    0
+                  ],
+                  "positions": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "before": 1,
+                  "after": -1
+                }
+              },
+              {
+                "choice": 22,
+                "witness": {
+                  "order": [
+                    3,
+                    2,
+                    0,
+                    1
+                  ],
+                  "positions": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "before": 1,
+                  "after": -1
+                }
+              }
+            ]
+          },
+          {
+            "step": 1,
+            "choices": [
+              0,
+              3,
+              4,
+              7,
+              8,
+              11,
+              12,
+              15,
+              16,
+              19,
+              20,
+              23
+            ],
+            "description": [
+              3,
+              7
+            ],
+            "alternatives": 10,
+            "status": "CONJECTURE",
+            "scope": "exhaustive",
+            "cases": 40320
+          }
+        ],
+        "stop": "SURVIVED",
+        "selected": [
+          0,
+          3,
+          4,
+          7,
+          8,
+          11,
+          12,
+          15,
+          16,
+          19,
+          20,
+          23
+        ]
+      },
+      "independent": {
+        "status": "ROBUST_CONJECTURE",
+        "scope": "exhaustive",
+        "tests": [
+          {
+            "cards": 16,
+            "cases": 40332,
+            "excluded": [
+              {
+                "choice": 1,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              },
+              {
+                "choice": 2,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              },
+              {
+                "choice": 5,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              },
+              {
+                "choice": 6,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              },
+              {
+                "choice": 9,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              },
+              {
+                "choice": 10,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              },
+              {
+                "choice": 13,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              },
+              {
+                "choice": 14,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              },
+              {
+                "choice": 17,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              },
+              {
+                "choice": 18,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              },
+              {
+                "choice": 21,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              },
+              {
+                "choice": 22,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              }
+            ]
+          },
+          {
+            "cards": 64,
+            "cases": 2999820,
+            "excluded": [
+              {
+                "choice": 1,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              },
+              {
+                "choice": 2,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              },
+              {
+                "choice": 5,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              },
+              {
+                "choice": 6,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              },
+              {
+                "choice": 9,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              },
+              {
+                "choice": 10,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              },
+              {
+                "choice": 13,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              },
+              {
+                "choice": 14,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              },
+              {
+                "choice": 17,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              },
+              {
+                "choice": 18,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              },
+              {
+                "choice": 21,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              },
+              {
+                "choice": 22,
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "before": 1,
+                "after": -1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

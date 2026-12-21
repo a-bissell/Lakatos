@@ -92,7 +92,7 @@ def classify(cand, rset, log):
                    f"(scope={cand.sample_scope}) — not suppressed", cand.N)
         return {'verdict': 'ABSTAIN', 'families': fams,
                 'reason': f"matched {'+'.join(fams)} on a partial sample — "
-                          f"pin to exhaustive card sampling to suppress"}
+                          f"check the entire domain to suppress"}
     if len(exact) == 1:
         h = exact[0]
         witness = h['witness'] + f" [sample scope: {cand.sample_scope}]"
@@ -175,6 +175,8 @@ _unit_policy()
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        raise SystemExit('ledgers require assertions enabled')
     print('lakatos/oracle.py unit checks: PASS (log-and-suppress, sampling pin '
           'on/off, multi-match and abstain-only ABSTAIN, refine, NOT_MATCHED '
           'is not novel, drift summary — over stub recognizers, no domain)')

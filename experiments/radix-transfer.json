@@ -1,0 +1,297 @@
+{
+  "training_piles": 4,
+  "frozen_model": [
+    [
+      null,
+      null
+    ],
+    [
+      null,
+      [
+        -1,
+        1,
+        -1
+      ],
+      null,
+      [
+        -1,
+        1,
+        -1
+      ]
+    ]
+  ],
+  "wrapped_control": [
+    -1,
+    0,
+    3
+  ],
+  "rows": [
+    {
+      "piles": 4,
+      "width": 1,
+      "cards": 4,
+      "tested": 24,
+      "restored": 10,
+      "control_errors": 0,
+      "first_control_error": null
+    },
+    {
+      "piles": 4,
+      "width": 2,
+      "cards": 16,
+      "tested": 24,
+      "restored": 10,
+      "control_errors": 0,
+      "first_control_error": null
+    },
+    {
+      "piles": 4,
+      "width": 3,
+      "cards": 64,
+      "tested": 24,
+      "restored": 10,
+      "control_errors": 0,
+      "first_control_error": null
+    },
+    {
+      "piles": 4,
+      "width": 4,
+      "cards": 256,
+      "tested": 24,
+      "restored": 10,
+      "control_errors": 0,
+      "first_control_error": null
+    },
+    {
+      "piles": 4,
+      "width": 5,
+      "cards": 1024,
+      "tested": 24,
+      "restored": 10,
+      "control_errors": 0,
+      "first_control_error": null
+    },
+    {
+      "piles": 4,
+      "width": 6,
+      "cards": 4096,
+      "tested": 24,
+      "restored": 10,
+      "control_errors": 0,
+      "first_control_error": null
+    },
+    {
+      "piles": 3,
+      "width": 1,
+      "cards": 3,
+      "tested": 6,
+      "restored": 4,
+      "control_errors": 0,
+      "first_control_error": null
+    },
+    {
+      "piles": 3,
+      "width": 2,
+      "cards": 9,
+      "tested": 6,
+      "restored": 4,
+      "control_errors": 2,
+      "first_control_error": [
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "piles": 3,
+      "width": 3,
+      "cards": 27,
+      "tested": 6,
+      "restored": 4,
+      "control_errors": 0,
+      "first_control_error": null
+    },
+    {
+      "piles": 3,
+      "width": 4,
+      "cards": 81,
+      "tested": 6,
+      "restored": 4,
+      "control_errors": 2,
+      "first_control_error": [
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "piles": 3,
+      "width": 5,
+      "cards": 243,
+      "tested": 6,
+      "restored": 4,
+      "control_errors": 0,
+      "first_control_error": null
+    },
+    {
+      "piles": 3,
+      "width": 6,
+      "cards": 729,
+      "tested": 6,
+      "restored": 4,
+      "control_errors": 2,
+      "first_control_error": [
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "piles": 5,
+      "width": 1,
+      "cards": 5,
+      "tested": 120,
+      "restored": 26,
+      "control_errors": 0,
+      "first_control_error": null
+    },
+    {
+      "piles": 5,
+      "width": 2,
+      "cards": 25,
+      "tested": 120,
+      "restored": 26,
+      "control_errors": 42,
+      "first_control_error": [
+        0,
+        2,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "piles": 5,
+      "width": 3,
+      "cards": 125,
+      "tested": 120,
+      "restored": 26,
+      "control_errors": 0,
+      "first_control_error": null
+    },
+    {
+      "piles": 5,
+      "width": 4,
+      "cards": 625,
+      "tested": 120,
+      "restored": 26,
+      "control_errors": 42,
+      "first_control_error": [
+        0,
+        2,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "piles": 5,
+      "width": 5,
+      "cards": 3125,
+      "tested": 120,
+      "restored": 26,
+      "control_errors": 0,
+      "first_control_error": null
+    },
+    {
+      "piles": 5,
+      "width": 6,
+      "cards": 15625,
+      "tested": 120,
+      "restored": 26,
+      "control_errors": 42,
+      "first_control_error": [
+        0,
+        2,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "piles": 6,
+      "width": 1,
+      "cards": 6,
+      "tested": 720,
+      "restored": 76,
+      "control_errors": 0,
+      "first_control_error": null
+    },
+    {
+      "piles": 6,
+      "width": 2,
+      "cards": 36,
+      "tested": 720,
+      "restored": 76,
+      "control_errors": 128,
+      "first_control_error": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        4
+      ]
+    },
+    {
+      "piles": 6,
+      "width": 3,
+      "cards": 216,
+      "tested": 720,
+      "restored": 76,
+      "control_errors": 0,
+      "first_control_error": null
+    },
+    {
+      "piles": 6,
+      "width": 4,
+      "cards": 1296,
+      "tested": 720,
+      "restored": 76,
+      "control_errors": 128,
+      "first_control_error": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        4
+      ]
+    },
+    {
+      "piles": 6,
+      "width": 5,
+      "cards": 7776,
+      "tested": 720,
+      "restored": 76,
+      "control_errors": 0,
+      "first_control_error": null
+    },
+    {
+      "piles": 6,
+      "width": 6,
+      "cards": 46656,
+      "tested": 720,
+      "restored": 76,
+      "control_errors": 128,
+      "first_control_error": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        4
+      ]
+    }
+  ]
+}
