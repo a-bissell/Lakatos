@@ -92,7 +92,7 @@ def classify(cand, rset, log):
                    f"(scope={cand.sample_scope}) — not suppressed", cand.N)
         return {'verdict': 'ABSTAIN', 'families': fams,
                 'reason': f"matched {'+'.join(fams)} on a partial sample — "
-                          f"pin to exhaustive card sampling to suppress"}
+                          f"check the entire domain to suppress"}
     if len(exact) == 1:
         h = exact[0]
         witness = h['witness'] + f" [sample scope: {cand.sample_scope}]"

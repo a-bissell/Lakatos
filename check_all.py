@@ -37,7 +37,7 @@ TRICKS = os.path.join(ROOT, 'tricks')
 PY = sys.executable
 
 
-def C(name, argv, must, cwd=ROOT, forbid=None, slow=False):
+def C(name, argv, must, cwd=ROOT, forbid=r'\bFAIL(?:ED)?\b', slow=False):
     return dict(name=name, argv=argv, must=must, cwd=cwd,
                 forbid=forbid, slow=slow)
 
@@ -45,7 +45,7 @@ def C(name, argv, must, cwd=ROOT, forbid=None, slow=False):
 CHECKS = [
     C('lakatos package ledgers',
       [PY, '-W', 'error::RuntimeWarning', '-m', 'lakatos'],
-      r'LAKATOS LEDGERS PASS'),
+      r'LAKATOS LEDGERS PASS', forbid=r'\b(?:FAIL(?:ED)?|SKIP)\b'),
     C('lakatos module ledgers (dotted -m form, warning-free)',
       [PY, '-W', 'error::RuntimeWarning', '-m', 'lakatos.oracle'],
       r'unit checks: PASS'),
@@ -141,21 +141,29 @@ for fn in sorted(_TRICK_FILES, key=lambda f: int(f[1:].split('_')[0])):
                     cwd=TRICKS, forbid=_TRICK_FORBID.get(k, r'\bFAIL(ED)?\b')))
 
 
-def run(check):
+def output(data):
+    return data.decode('utf8', 'replace') if isinstance(data, bytes) else data or ''
+
+
+def run(check, timeout=1800):
     t0 = time.monotonic()
-    try:
-        p = subprocess.run(check['argv'], cwd=check['cwd'], text=True,
-                           capture_output=True, timeout=1800)
-        out, rc = p.stdout + p.stderr, p.returncode
-    except subprocess.TimeoutExpired as e:
-        out, rc = (e.stdout or '') + '\n[TIMEOUT]', -1
     why = None
-    if rc != 0:
-        why = f'exit {rc}'
-    elif not re.search(check['must'], out, re.M):
-        why = f'no verdict matching /{check["must"]}/'
-    elif check['forbid'] and re.search(check['forbid'], out, re.M):
-        why = f'forbidden marker /{check["forbid"]}/'
+    try:
+        p = subprocess.run(check['argv'], cwd=check['cwd'], capture_output=True,
+                           env=dict(os.environ, PYTHONUTF8='1'), timeout=timeout)
+        stdout = output(p.stdout)
+        out = stdout + '\n' + output(p.stderr)
+        if p.returncode:
+            why = f'exit {p.returncode}'
+        elif not re.search(check['must'], stdout, re.M):
+            why = f'no verdict matching /{check["must"]}/'
+        elif check['forbid'] and re.search(check['forbid'], out, re.M):
+            why = f'forbidden marker /{check["forbid"]}/'
+    except subprocess.TimeoutExpired as e:
+        out = output(e.stdout) + '\n' + output(e.stderr) + '\n[TIMEOUT]'
+        why = f'timeout after {timeout}s'
+    except OSError as e:
+        out, why = str(e), 'launch failed'
     return dict(check, ok=why is None, why=why, out=out,
                 secs=time.monotonic() - t0)
 
@@ -170,8 +178,16 @@ def main():
                     help='parallel workers (default %(default)s)')
     args = ap.parse_args()
 
+    if not __debug__:
+        ap.error('ledgers require assertions enabled')
+    if args.jobs < 1:
+        ap.error('jobs must be positive')
+    try:
+        pattern = re.compile(args.only or '')
+    except re.error as exc:
+        ap.error(f'invalid selector: {exc}')
     sel = [c for c in CHECKS if (args.slow or not c['slow'])
-           and (not args.only or re.search(args.only, c['name']))]
+           and pattern.search(c['name'])]
     if not sel:
         print('no checks selected'); return 2
     print(f'check_all: {len(sel)} checks, {args.jobs} workers'

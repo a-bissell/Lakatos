@@ -75,7 +75,7 @@ if len(fixed_vector) == 52:
     print(f"   FIXED-VECTOR ACAAN (52 cards, 3 uneven piles, 5 deals): "
           f"{'PASS' if ok else 'FAIL'} over {len(domain)} cases")
     if not ok:
-        print(f"   fails e.g. {counter[:3]}")
+        raise SystemExit(f"fixed-vector failure: {counter[:3]}")
 
 # ---- candidates built from the REAL procedures ------------------------------
 
@@ -164,6 +164,9 @@ expectations = {
 }
 for cand in (t3_real, t15_real, t17_real):
     v = classify(cand, log)
+    expected = 'NOT_MATCHED' if cand is t17_real else 'MATCHED'
+    if v['verdict'] != expected:
+        raise SystemExit(f"{cand.name}: expected {expected}, got {v}")
     extra = v.get('family') or v.get('reason') or v.get('note', '')
     print(f"  {cand.name:<38} -> {v['verdict']:<12} {extra}")
     print(f"      ledger: {expectations[cand.name]}")

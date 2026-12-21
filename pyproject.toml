@@ -16,6 +16,10 @@ authors = [{ name = "Alexander Bissell" }]
 # runs without it, and the ladder honestly tops out at ROBUST_CONJECTURE.
 [project.optional-dependencies]
 proof = ["sympy"]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 # Only the lakatos package installs. Everything at the repo root (deck_sim,
 # engine.py, the card recognizers/proofs) is the cards DOMAIN — the testbed
