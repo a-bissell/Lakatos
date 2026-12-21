@@ -37,6 +37,7 @@ from lakatos import *
 from lakatos.discovery.language import Relation, evaluate, parse
 from lakatos.discovery.search import Limits, discover
 from lakatos.discovery.macros import verify_promotion
+from lakatos.discovery.inquiry import inquire
 assert pathlib.Path(sys.argv[1]) not in map(pathlib.Path, sys.path)
 assert pathlib.Path(sys.prefix) in pathlib.Path(lakatos.__file__).parents
 assert importlib.util.find_spec('sympy') is None
@@ -50,6 +51,12 @@ assert events[-1]['event'] == 'complete' and events[-1]['stats']['merged'] > 0
 rows = [e for e in events if e['event'] == 'concept']
 assert verify_promotion(events[-1]['promotions'][0], rows, [Relation.from_data(raw)],
                         10, 6, 100000) == 2
+batch = [dict(before=raw, action=[], after=raw)] * 8
+limits = dict(cost=7, depth=6, candidates=100, queries=8, steps=1000,
+              pilot=4, rounds=5, guards=2, max_period=2)
+trace = inquire(batch, limits, 'agenda', 17)
+assert trace[-1]['event'] == 'complete' and trace[-1]['stats']['queries'] == 8
+assert all(e['scope'] == 'sampled' for e in trace if e['event'] == 'promotion')
 """, str(ROOT))
         report = run('-m', 'lakatos')
         print(report)

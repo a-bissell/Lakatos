@@ -48,16 +48,16 @@ def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def sources() -> dict:
-    return {name: digest((ROOT / name).read_bytes()) for name in SOURCES}
+def sources(names=SOURCES) -> dict:
+    return {name: digest((ROOT / name).read_bytes()) for name in names}
 
 
-def revision() -> dict:
+def revision(names=SOURCES) -> dict:
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=ROOT).decode().strip()
 
     return dict(revision=git('rev-parse', 'HEAD'), dirty=bool(git('status', '--porcelain')),
-                source_sha256=sources())
+                source_sha256=sources(names))
 
 
 def install(directory: Path):
@@ -119,28 +119,17 @@ def freeze(events: list, config: dict, training_hash: str) -> dict:
                 pairs=config['pairs'], concepts=concepts, fits=fits, stats=stats)
 
 
-class Run:
+class BoundedRun:
     """One directory per attempt. All children share one work and storage envelope."""
 
-    def __init__(self, path: Path, case: str, budget: dict, snapshot: dict,
-                 strategy: str = 'baseline', hash_seed=None):
+    source_names = SOURCES
+
+    def __init__(self, path: Path, manifest: dict):
         self.path = path.resolve()
         self.path.mkdir(parents=True)
-        variant, pairs = CASES[case]
-        self.config = dict(budget=budget, pairs=pairs, seed=0, randomness='none',
-                           strategy=strategy, hash_seed=hash_seed,
-                           split=variant, training=variant + '/development-v1',
-                           evaluation=variant + '/public-v1', order='cost, arity, grammar order',
-                           schema='exact affine over every unordered scalar pair',
-                           scoring='exact behavioral equality', weights=None)
-        self.manifest = dict(version=2, **snapshot, configuration=self.config,
-                             attribution=dict(question_schema='programmer', question='runtime search',
-                                              representation='programmer', grammar='programmer',
-                                              construction='runtime search', parameters='runtime search',
-                                              fitter='existing library', observations='raw adapter',
-                                              evidence='public evaluator', proof=None,
-                                              macro_policy='programmer', macro_body='learned concept'),
-                             promotions=[], promotion_record='frozen.json')
+        self.manifest = manifest
+        self.config = manifest['configuration']
+        budget = self.config['budget']
         self.metrics = {}
         self.files = {}
         self.remaining = budget['stored_bytes'] - 4096  # reserve for status and host metadata
@@ -164,7 +153,7 @@ class Run:
         if seconds <= 0:
             raise ValueError('wall_time')
         python, env = PYTHON, ENV
-        seed = self.config['hash_seed']
+        seed = self.config.get('hash_seed')
         if seed is not None and name in ('inventory', 'learn'):
             # -I ignores PYTHONHASHSEED. Keep -S, disable user site, scrub
             # the environment, and remove the script directory at bootstrap.
@@ -184,6 +173,38 @@ class Run:
         if seed is not None and name in ('inventory', 'learn'):
             self.metrics[name]['hash_probe'] = int(result.stderr)
         return result.stdout.replace(b'\r\n', b'\n')
+
+    def check_freeze(self):
+        if sources(self.source_names) != self.manifest['source_sha256']:
+            raise ValueError('source drift since freeze')
+        for name, expected in self.files.items():
+            if digest((self.path / name).read_bytes()) != expected:
+                raise ValueError('artifact drift: ' + name)
+
+    def status(self, state: str, reason: str = ''):
+        info = dict(state=state, reason=reason[:512], seconds=self.elapsed,
+                    platform=sys.platform, python=platform.python_version(), workers=self.metrics)
+        (self.path / 'status.json').write_bytes(encode(info))
+
+
+class Run(BoundedRun):
+    def __init__(self, path: Path, case: str, budget: dict, snapshot: dict,
+                 strategy: str = 'baseline', hash_seed=None):
+        variant, pairs = CASES[case]
+        config = dict(budget=budget, pairs=pairs, seed=0, randomness='none',
+                      strategy=strategy, hash_seed=hash_seed,
+                      split=variant, training=variant + '/development-v1',
+                      evaluation=variant + '/public-v1', order='cost, arity, grammar order',
+                      schema='exact affine over every unordered scalar pair',
+                      scoring='exact behavioral equality', weights=None)
+        attribution = dict(question_schema='programmer', question='runtime search',
+                           representation='programmer', grammar='programmer',
+                           construction='runtime search', parameters='runtime search',
+                           fitter='existing library', observations='raw adapter',
+                           evidence='public evaluator', proof=None,
+                           macro_policy='programmer', macro_body='learned concept')
+        super().__init__(path, dict(version=2, **snapshot, configuration=config,
+                                    attribution=attribution, promotions=[], promotion_record='frozen.json'))
 
     def train(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -213,13 +234,6 @@ class Run:
         self.check_freeze()
         print(self.path.name, 'frozen', self.files['frozen.json'], frozen['stats'], flush=True)
 
-    def check_freeze(self):
-        if sources() != self.manifest['source_sha256']:
-            raise ValueError('source drift since freeze')
-        for name, expected in self.files.items():
-            if digest((self.path / name).read_bytes()) != expected:
-                raise ValueError('artifact drift: ' + name)
-
     def score(self) -> bool:
         self.check_freeze()
         with tempfile.TemporaryDirectory() as temporary:
@@ -234,11 +248,6 @@ class Run:
         if not self.config['pairs']:
             return report['ablation_passed']
         return report['passed']
-
-    def status(self, state: str, reason: str = ''):
-        info = dict(state=state, reason=reason[:512], seconds=self.elapsed,
-                    platform=sys.platform, python=platform.python_version(), workers=self.metrics)
-        (self.path / 'status.json').write_bytes(encode(info))
 
 
 def campaign(output: Path, cases: list, budget: dict, train_only: bool,

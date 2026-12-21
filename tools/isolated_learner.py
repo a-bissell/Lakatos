@@ -31,6 +31,13 @@ def main():
     sources.update(os.path.join(root, 'lakatos', 'discovery', name + '.py')
                    for name in ('__init__', 'language', 'grammar', 'search', 'normal',
                                 'fingerprints', 'macros'))
+    inquiry = sys.argv[1:2] == ['--inquiry']
+    if inquiry:
+        import random  # preload dependencies before the audit hook
+        sources.update(os.path.join(root, 'lakatos', name + '.py')
+                       for name in ('protocols', 'refuter', 'repair'))
+        sources.update(os.path.join(root, 'lakatos', 'discovery', name + '.py')
+                       for name in ('measurements', 'agenda', 'inquiry'))
     loading = True
 
     def audit(event, args):
@@ -47,10 +54,13 @@ def main():
             raise ImportError('learner dependency denied: ' + args[0])
 
     sys.addaudithook(audit)
-    from lakatos.discovery.search import PRIMITIVES, main as learn
+    if inquiry:
+        from lakatos.discovery.inquiry import REGISTRY as inventory, main as learn
+    else:
+        from lakatos.discovery.search import PRIMITIVES as inventory, main as learn
     loading = False
-    if sys.argv[1:] == ['--inventory']:
-        print(json.dumps(PRIMITIVES, sort_keys=True))
+    if sys.argv[2 if inquiry else 1:] == ['--inventory']:
+        print(json.dumps(inventory, sort_keys=True))
         return
     print(json.dumps(dict(event='isolation', modules=sorted(
         name for name in sys.modules if name.startswith('lakatos')))))
