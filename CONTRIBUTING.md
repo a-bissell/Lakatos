@@ -510,3 +510,150 @@ Both `python -X utf8 tools/verify.py fast` and
 52/52 checks. Full passed 63/63 checks and seven additional scripts.
 `python -X utf8 tools/verify.py wheel` passed on Python 3.9.13 and 3.11.9,
 including an installed inquiry run. No proof artifacts changed.
+
+## Autonomous discovery, Phase 4
+
+Use the setup at the top of this guide, then run the comparison from a
+clean checkout.
+
+```sh
+python -X utf8 tools/represent.py --preset smoke
+```
+
+The CLI prints a fresh directory under `.runs`. Use `--out PATH` to
+choose an unused directory or `--train-only` to stop before evaluation.
+The driver freezes four searches before opening any validation packets.
+Inspect `comparison.json` and each case's `manifest.json`, `training.json`,
+`events.jsonl`, `frozen.json`, `score.json` and `status.json`. Each
+candidate ID indexes the frozen program array. The last event identifies
+the selected programs and the parent of the follow-up question. Exit 0
+means the finite gates passed, 1 indicates a missed gate and 2 indicates
+an incomplete run.
+
+### Representation search and attribution
+
+| Supplied by the experiment | Searched or fitted |
+|---|---|
+| Ordered lists of opaque tokens before and after a move | Rank-to-rank observations by following each token |
+| Arithmetic, tuples, projection, bounded iteration and folding | Update and emission expressions, inverse expressions and literals |
+| Raw positions and a separate native positional codec | Native scale selection and an independent arithmetic program search |
+| Relative projection grammar, cost proxy and first-return question schema | Projection sources, signs, offsets, translations, fallback, question trigger and forecasts |
+| `deck_sim` adapter, structured size families and a separate evaluator | No learned proof. The evaluator checks every starting position at the listed sizes |
+
+The adapter deals round-robin onto the tops of piles and gathers in deal
+order. Only the ordered input and output lists cross into the learner.
+Training sizes are 8, 16 and 32 for two piles and 27, 81 and 243 for
+three. The size families deliberately favor positional structure. They
+can indirectly reveal the scale. Case names, pile counts, simulator
+formulas and target functions are absent from the installation. A negative
+test injects a read of the scorer and requires failure. The process boundary
+assumes trusted Python and reviewed code, as in Phase 1.
+
+`representations.py` interprets typed lists with explicit dispatch.
+`representation_search.py` tries literals 2 through 6 uniformly. Two is
+the smallest nontrivial positive divisor. The same range applies to all
+five arithmetic operators. Programs include singletons, unordered pairs
+and the ordered product of update and emission expressions. A repeat
+applies the update to both the rank and its upper bound, starting at
+packet length minus one, and emits before updating. The bound must decrease
+to zero. The two expressions can use different operations and constants.
+Channels already identifying the input are pruned from larger candidates.
+The independent inverse search tries projections and reverse folds using
+addition, subtraction and multiplication, up to two operations and one
+literal. Every retained lossless program must reconstruct each rank exactly.
+Colliding singletons compete only on exact prediction of the next tuple.
+
+`coordinate_model.py` fits the same rule family to every representation.
+Each output coordinate reads relative to its own slot, the start or the
+end, at offsets from −2 through 2. It may negate and translate the value.
+A second projection can handle out-of-range reads. Each translation is the
+modal residual. Minimize coordinate misses then rule cost. Share one
+program across all widths. There are no index tables or size-specific fits.
+
+The score is a **proxy in units**, with no bitstream or compression claim.
+Count one per representation node, including references. Charge one per
+projection, offset operation, negation, translation and fallback. Integer
+literals and indices add one plus their absolute bit length. An incorrect
+destination costs one exception plus one and the absolute error's bit
+length. Invalid or noncanonical outputs use the target as the residual.
+Lossy models instead pay for each missed tuple and each differing component.
+Sum the structural description once across sizes and every correction.
+Residuals never repair a scored prediction.
+
+All tracks share the same observations, cost function and resource limits.
+The search fits programs independently, then filters the candidate pool
+for ablations. Tests also remove the disabled operators before enumeration
+and check the resulting programs, models and costs. Disabling explicit
+quotient and remainder leaves the native positional comparison available.
+Disabling both sources removes positional decomposition from both tracks.
+
+### Gate 4 evidence
+
+The public run used code revision `fc5e2bcfdb215517fcb70504dd80e538485760f8`
+and seed 17. Development calibration increased the combined encoder and
+decoder cost cap from 24 to 32 so every scale in the search range could
+have a full inverse. Other smoke caps were depth 8, 4,096 interpreter steps,
+32 iterations, 32 return steps, 10,000 candidates, 20,000 position
+transitions, 60 seconds, 512 MiB per worker and 16 MiB stored per case.
+Research doubles the candidate, position, time, memory and storage limits.
+
+Each run considered 1,032 encoders. Of these, 26 reconstructed exactly,
+10 were evaluated separately as lossy and 996 were rejected. The charged
+work, including the 509-program decoder catalog, inverse attempts and
+model hypotheses, was 9,030 candidates for two piles and 8,986 for three.
+Training plus evaluation used 853 and 9,172 position transitions respectively.
+A simulated packet step counts once per position and is shared across fits.
+
+| Track | Two piles, correct out of 68 | Total units | Three piles, correct out of 738 | Total units |
+|---|---:|---:|---:|---:|
+| Raw positions | 0 | 453 | 2 | 7,415 |
+| Native positional | 68 | 18 | 738 | 19 |
+| Composed arithmetic | 68 | 32 | 738 | 33 |
+| Explicit quotient and remainder disabled | 68 | 18 | 738 | 19 |
+| Native positional disabled | 68 | 32 | 738 | 33 |
+| Both disabled | 0 | 453 | 2 | 7,415 |
+
+All 26 lossless programs passed all 20,956 validation round trips across
+the two original cases. The composed costs comprise seven encoder nodes,
+six decoder nodes, six transition units and 13 or 14 constant units, with
+zero corrections. Native primitives cost less under this convention. The
+best recorded competing rule on the same composed coordinates got 34/68
+and 246/738. Mismatched native scales 3 and 2 got 0/68 and 1/738.
+Lossy program 26 retained just rank parity. It predicted next parity on
+34/68 and 738/738 positions respectively, with no claim to recover ranks.
+
+**One trace.** Program 793 independently combined quotient by two as the
+update and remainder by two as the emission. Its decoder repeatedly
+doubles the accumulator and adds the next item in reverse order. The
+fitted rule reads the next slot, negates it and adds one. At the boundary
+it copies the first slot. On 64 cards, zero-based rank 3 encodes as
+`[1,1,0,0,0,0]`, becomes `[0,1,1,1,1,1]` and decodes to 62, exactly as
+dealt. Program 820 used scale three and translation two. Candidate 16
+doubled the rank but failed the bounded inverse search. That rejection
+reflects the decoder vocabulary.
+
+An exact composed fit cheaper than the raw baseline triggered a question
+about the first simultaneous return of all positions. The fitted maps
+predicted 4 and 12 steps for sizes 4 and 64, and 4 and 12 steps for sizes
+9 and 729. Repeated simulator calls confirmed all four minima. The fitted
+raw model predicted one step each time. Independent relabeling and reversed
+size enumeration preserved the full learner event streams and scores.
+
+**Limits.** The same rules got 0/9 and 0/28 positions on the two
+off-family packets. On the separate top-two swap they got 1/4 and 1/9.
+These misses are retained in the score files. The evidence covers the
+listed finite families and a restricted hypothesis class. The public
+splits are now regression data. Any retuning needs new validation cases.
+
+The Windows campaign ran in 3.06 seconds on CPython 3.11.9, with a
+maximum worker peak of 14,262,272 bytes and at most 510,479 stored bytes
+per case. The 3.28-second replay matched all 25 deterministic artifacts.
+A Python 3.9.13 development replay matched all 12 training, event and
+frozen files across the four cases. Status metadata is excluded.
+
+Both `python -X utf8 tools/verify.py fast` and
+`python -X utf8 tools/verify.py full` passed 263 pytest cases. Fast passed
+52/52 ledger checks. Full passed 63/63 and the seven additional scripts.
+`python -X utf8 tools/verify.py wheel` passed on Python 3.9.13 and 3.11.9
+with an installed representation search. No proof claim or proof artifact
+was added.
