@@ -25,6 +25,14 @@ statement about a search, never about the literature. Deeper searches
 (magic literature databases, Conjuring Credits, journals behind paywalls)
 supersede these records by appending, not editing.
 
+## Graph results outside LIBRARY.md
+
+2026-12-21 — [Sharp k-clique change under a switch](experiments/clique-provenance.md)
+is KNOWN-FAMILY. The single-edge recurrence yields the bound with
+elementary cancellation and explicit witnesses. Exact priority is unresolved.
+
+## Library records
+
 All records below: searches run 2026-08-28 via web search (12 queries,
 4 page fetches), sessions 14-15 engine work.
 

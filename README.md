@@ -4,7 +4,7 @@
 
 [Phase 5 controlled campaigns](experiments/campaign.md) · [Bounds and derivations](experiments/campaign-arguments.md)
 
-[Phase 6 — Learning the general clique bound](experiments/clique-discovery.md) · [Proof and certificate](PROOF_clique.md)
+[Phase 6 — Learning the general clique bound](experiments/clique-discovery.md) · [Proof and certificate](PROOF_clique.md) · [Literature review](experiments/clique-provenance.md)
 
 Lakatos generates conjectures, tests them against counterexamples and
 repairs them in two domains, self-working card tricks and

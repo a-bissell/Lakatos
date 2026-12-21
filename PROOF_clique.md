@@ -115,7 +115,8 @@ importing the generator. It rejects 12 corrupted certificates or targets,
 recounts both signed constructions in 154 cases for N = 4 through 14,
 and tests a different edit and an unsupported one-sided edit. The finite
 checks ground the construction; they are not the proof for arbitrary N.
-External priority remains unaudited.
+The [literature review](experiments/clique-provenance.md) derives the
+result from a known single-edge recurrence. Exact priority remains open.
 
 ## Reproduce
 

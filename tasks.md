@@ -12,8 +12,9 @@ The [Phase 5 campaigns](experiments/campaign.md) compared sharp changes
 under a single move. [Phase 6](experiments/clique-discovery.md) recovered
 and tested the higher-clique relationship on previously unseen graphs.
 The [clique certificate](PROOF_clique.md) covers the upper bound and
-both signed constructions. Next, audit provenance before adding the
-result to the theorem library.
+both signed constructions. The [provenance review](experiments/clique-provenance.md)
+found a known-family corollary. Any future library entry should cite
+the single-edge recurrence and avoid an originality claim.
 
 Phase 1 is complete. See the [baseline and script review](experiments/README.md).
 The [three-card experiment](experiments/triples.md) found

@@ -66,4 +66,5 @@ recurrence and a closed form from graph measurements. Both passed the
 exhaustive eight-vertex test and sampled checks through fourteen vertices.
 The [proof search and certificate](PROOF_clique.md) establish the bound
 and both attaining constructions under the repository's proof convention.
-The external provenance review remains open.
+The [provenance review](experiments/clique-provenance.md) classifies
+the result as a corollary of a known clique-polynomial identity.
