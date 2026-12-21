@@ -3,4 +3,5 @@ defaultTargets = ["Penalty"]
 
 [[lean_lib]]
 name = "Penalty"
-roots = ["Penalty", "Certificate", "Sound", "Physical", "Information", "Policy", "Audit"]
+roots = ["Penalty", "Certificate", "Sound", "Physical", "Information", "Policy",
+         "Disclosure", "Targets", "Count", "General", "Corollary", "Audit"]
