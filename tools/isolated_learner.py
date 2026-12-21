@@ -1,0 +1,50 @@
+"""Bootstrap for an allowlisted, disposable installation under -I -S -B.
+
+Preload the standard library dependencies before closing file access. This
+protects against accidental dependencies in reviewed code, not hostile Python.
+"""
+import dataclasses
+import fractions
+import itertools
+import json
+import os
+import sys
+import typing
+
+
+def main():
+    if not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
+        raise RuntimeError('isolation flags required')
+    root = os.getcwd()
+    sys.path.insert(0, root)
+    sources = {os.path.join(root, 'lakatos', name) for name in ('__init__.py', 'fitter.py')}
+    sources.update(os.path.join(root, 'lakatos', 'discovery', name + '.py')
+                   for name in ('__init__', 'language', 'grammar', 'search'))
+    loading = True
+
+    def audit(event, args):
+        if event == 'open':
+            if loading and args[0] in sources and args[1] == 'r':
+                return
+            raise PermissionError('learner file access denied')
+        if event in ('os.listdir', 'os.scandir') and loading and args[0] in (
+                root, os.path.join(root, 'lakatos'), os.path.join(root, 'lakatos', 'discovery')):
+            return
+        if event.startswith(('socket.', 'subprocess.', 'ctypes.', 'os.')):
+            raise PermissionError('learner system access denied')
+        if event == 'import' and (not loading or not args[0].startswith('lakatos')):
+            raise ImportError('learner dependency denied: ' + args[0])
+
+    sys.addaudithook(audit)
+    from lakatos.discovery.search import PRIMITIVES, main as learn
+    loading = False
+    if sys.argv[1:] == ['--inventory']:
+        print(json.dumps(PRIMITIVES, sort_keys=True))
+        return
+    print(json.dumps(dict(event='isolation', modules=sorted(
+        name for name in sys.modules if name.startswith('lakatos')))))
+    learn()
+
+
+if __name__ == '__main__':
+    main()
