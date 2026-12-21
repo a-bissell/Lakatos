@@ -379,3 +379,134 @@ Verification on this revision passed 133 pytest cases, 52 fast ledger
 checks, 63 full ledger checks and all seven additional full-job scripts.
 The installed wheel executed both search modes and macro verification on
 Python 3.9.13 and 3.11.9. The proof boundary is unchanged.
+
+## Autonomous discovery, Phase 3
+
+From a clean checkout with the environment above, run
+
+```sh
+python -X utf8 tools/inquire.py --preset smoke
+```
+
+The command prints a new ignored run directory. Use `--out PATH` for a
+specific fresh directory or `--train-only` to keep validation closed. Replay
+the same code, budget and seeds to reproduce the public results. The
+comparison requires all 15 scheduler runs and three controls to freeze
+before the first scorer starts. Check `comparison.json` for every result,
+including misses. Each case/seed/policy directory records the configuration,
+source digests, raw training transitions, event stream, frozen claims, scores
+and process status. Compare deterministic files separately from `status.json`.
+An incomplete campaign returns 2. A missed agenda gate returns 1. A baseline
+may fail to find the targets and still give a valid comparison.
+
+### Inputs, search and limits
+
+| Supplied | Selected or constructed during the run |
+|---|---|
+| Finite carrier, ordered relation and legal pair toggles with both endpoints | Scalar and unary programs, their observed values and rejected alternatives |
+| Count, combination binding, variable lookup, relation membership and conjunction | Subset width, variable wiring and conjunctions within the grammar |
+| Conservation, affine dependence, sensitivity, repeated action and conditional schemas | Measured quantities, affine parameters, questions, counterexamples and guarded revisions |
+| Agenda weights, sampling schedule, refuter and repair library | Priority order, parent links, predictions and empirical promotions |
+| Separate evaluator with named reference functions and independent coverage checks | No proofs. The evaluator labels matches only after freezing |
+
+`measurements.py` enumerates 478 well-typed trees. It binds each selection
+once, optionally appends a free argument, and counts satisfying selections.
+Every slot must occur. The restricted count costs two nodes plus the width
+and predicate cost. Increasing a conjunction by one relation test costs
+four nodes. The grammar includes loops, reversed tests and disconnected
+conjunctions. Reversal and adjacent swaps probe order dependence. Pilot
+collisions keep the discarded tree and its representative in the record.
+A pilot can miss a distinction. Neither filtering nor reordering establishes
+a universal identity.
+
+The smoke preset caps each run at cost 16, depth 8, 100,000 steps per
+measurement call, 10,000 candidates including rejects, 20,000 transitions,
+60 seconds, 512 MiB per worker and 16 MiB stored. Research doubles the
+candidate, transition, time, memory, storage and round limits. Each action
+batch contains 64 sampled rows. A single batch acquisition charges all 64
+before the first question. Reusing the batch costs no simulator calls.
+Six pilot rows fit candidate programs and affine lines, and two more score
+predictions. The agenda in `agenda.py` weights compression and prediction
+at 0.24 each, surprise and nontriviality at 0.14 each, coverage and shared
+predicate use at 0.12 each and normalized cost at −0.12. The record includes
+all components and penalties. Every fifth selection explores randomly.
+Development calibration raised the schedule from 12 to 20 selections
+before validation to allow four complete exploration intervals. All three
+policies share the same budget, batch and automatic follow-up rules.
+
+`inquiry.py` sends relations between measurements to the refuter. A failed
+conservation check triggers an existential sensitivity test and a repair
+attempt. Repairs compare up to six low-cost varying scalar counts against
+one another or zero using equality, inequality and strict order. IDs and
+example lists cannot serve as predicates. The repair loop sees the first 48
+rows. The final 16 can kill a repair without selecting a replacement.
+All training and promotion records stay sampled. An even number of identical
+toggles is an identity and an odd number repeats the one-step question.
+These periodicity proposals remain visible as redundant controls.
+
+The per-run installation extends the Phase 1 allowlist only in inquiry mode.
+The adapter and scorer run in separate processes. A deliberate read of the
+scorer fails inside the learner. The installation, audit hook and reviewed
+Python are trusted against accidental contamination. They do not form a
+security boundary against hostile code. The grammar, synthetic rule family
+and benchmarks are public design choices. Treat these cases as inspected
+regression fixtures for any future tuning.
+
+### Gate 3 evidence
+
+The clean code revision was `bd2c67e6b29a929035e117589ad953131e500f6e`.
+The five seeds were 11, 23, 37, 53 and 71. Each switch run trained on six
+atoms. The evaluator covered every directed legal switch on labeled simple
+graphs through five atoms. Orders 1–3 have none, order 4 has 24 and order 5
+has 1,920. Across 710 distinct endpoint states and 19,392 endpoint vertex
+positions, edge count and every degree were conserved. Triangle count
+changed on 480 of the 1,944 transitions. The renamed, reordered control
+recovered all three behaviors.
+
+**Replay a failure.** In `switch/11/agenda`, measurement 182 counts
+three-element selections satisfying all three generated pair tests.
+Question 5 asked whether this count stayed fixed. Training row 0 replaced
+`tu–zo` and `li–pa` with `tu–pa` and `li–zo`. The count rose from two
+to three. The refuter rejected it on the first observation. Child question
+6 reused the same program and found changes on 26 of 64 development
+actions. Its linked witness replays directly from `frozen.json`. Question
+4 was discarded because toggling the same entries twice restores every
+state. The seed-11 agenda frozen SHA-256 was
+`ef5779aea0b055210c1935c8b415a3c13fa5d04292df4d72c89422887c42b059`.
+
+**Repair and negative controls.** Synthetic development used four atoms.
+Question 21 lost pair-count conservation on row 2 when a marked state
+gained an edge. After two failed hypotheses, question 23 restricted the
+claim to zero self-related atoms. It covered 32 of 64 development actions.
+On the exhaustive three-atom fixture, all 12 eligible actions preserved
+the count, with varying positive values. All 24 exclusions changed it.
+A separate prediction failed on this domain. Question 17 saw changes in
+the number of triples adjacent to one argument on 31 development actions
+and zero of the 36 validation actions. The failed transfer remains in
+`synthetic/11/agenda/score.json`. The null fixture yielded no promotions.
+
+| Policy | Unique validated claims per seed, in seed order | Calls to first per seed | Redundant selections | Training refutations | False validation claims | All three targets |
+|---|---|---|---:|---:|---:|---:|
+| Agenda | 6, 6, 6, 6, 6 | 64 each | 15 | 65 | 0 | 5/5 |
+| Random | 4, 5, 3, 4, 3 | 64 each | 40 | 48 | 0 | 2/5 |
+| Low cost first | 6, 6, 6, 6, 6 | 64 each | 60 | 20 | 0 | 5/5 |
+
+Unique counts deduplicate behavior within each run. Redundancy counts
+selected duplicate flags, here repeated-action questions. Refutations and
+false claims are totals over the five switch runs. The agenda matched
+low-cost-first yield and spent fewer selections on redundant questions.
+It tested more false hypotheses. Fixed batches preclude a call-efficiency
+advantage. These data do not establish a generally superior policy.
+
+The first 18-run campaign took 35.20 seconds on Windows with CPython
+3.11.9. The largest worker peak reported by the Windows job was
+25,088,000 bytes. The largest attempt stored 314,052 bytes. An unchanged
+33.96-second replay reproduced all 109 deterministic files byte for byte.
+All 35 refuted conservation questions had a replayable sensitivity child.
+All 49 repair steps and 94 promotions retained sampled scope.
+
+Both `python -X utf8 tools/verify.py fast` and
+`python -X utf8 tools/verify.py full` passed 209 pytest cases. Fast passed
+52/52 checks. Full passed 63/63 checks and seven additional scripts.
+`python -X utf8 tools/verify.py wheel` passed on Python 3.9.13 and 3.11.9,
+including an installed inquiry run. No proof artifacts changed.
