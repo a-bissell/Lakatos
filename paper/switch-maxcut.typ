@@ -312,11 +312,11 @@ $max(0,sigma(X_u ∩ X_v)-(b(u)+b(v))/2)$ using weight one half on each
 cut. Reserved edges receive full credit. Regularity cancels the degree
 correction when all edge inequalities are summed.
 
-*Verification.* Lean 4.37.1 verifies Theorem 3 from complete-subset
-counts in the two graphs. The proof in `Theorem3.lean` derives Lemma 1
-and attains successive gains by changing one mask at a time. Lean also
-checks Lemma 2 locally. Theorems 1 and 2 remain paper proofs. Research
-and drafting used AI assistance. This draft makes no claim of priority.
+*Verification.* Lean 4.37.1 verifies Theorems 1–3 from complete-subset
+counts. The proofs of Theorems 1 and 2 cover both objectives and all feasible
+budgets. The formal proof of sharpness counts same-color pairs directly. The corollaries
+remain paper proofs. Research and drafting used AI assistance. This draft
+makes no claim of priority.
 
 #text(size: 9.8pt)[
   #set par(leading: 0.48em, spacing: 0.65em)
