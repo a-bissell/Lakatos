@@ -165,8 +165,9 @@ review and citation searches through MathSciNet and zbMATH would help.
    edges for eligible graphs and checks the reverse attachment construction.
    The maximum edge costs by order are 0, 0, 0, 0, 1, 1, 2.
 
-These are ordinary proofs with finite computational cross-checks.
-They have not been formalized in a proof assistant.
+These computations complement the formal results listed under
+[Lean verification](#lean-verification). Theorem 2 and the corollaries
+remain outside that audit.
 
 ## Reproduction
 

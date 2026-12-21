@@ -1,5 +1,14 @@
 # Lakatos Engine
 
+| Goal | Start here |
+|---|---|
+| Install the library | Python 3.9+, `python -m pip install .` then `python -m lakatos` |
+| Try the domains | From this checkout on Python 3.11, run `python -m domains.cards` or `python -m domains.graphs` |
+| Verify results | [Contributor guide](CONTRIBUTING.md) covers setup, jobs, ownership and frozen inputs |
+| Trace research | [Attribution](ATTRIBUTION.md), [experiments](experiments/), [paper](paper/README.md) and [formal proofs](formal/README.md) |
+
+## Research history
+
 [Research paper — Four-clique gains under triangle-constrained switches](paper/switch-maxcut.pdf) · [Source, review and verification](paper/README.md)
 
 [Literature review of the four proofs](LITERATURE.md) · [Search ledger](PROVENANCE.md)
@@ -173,7 +182,7 @@ the oracle/refuter layer are in
 
 The graph ledger uses only Python's standard library and the local engine.
 Run it from the repository root with `python -m domains.graphs`.
-The proof checks additionally need `sympy`. Run the combined suite with
+Install the proof extra first with `python -m pip install -e ".[proof]"`. Run the combined suite with
 the following commands.
 
 ```bash
