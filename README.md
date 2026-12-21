@@ -1,10 +1,26 @@
 # Lakatos Engine
 
+[Research paper — Four-clique gains under triangle-constrained switches](paper/switch-maxcut.pdf) · [Source, review and verification](paper/README.md)
+
+[Literature review of the four proofs](LITERATURE.md) · [Search ledger](PROVENANCE.md)
+
+[Specialist magic literature and the cost of partial information](experiments/magic-literature.md)
+
+[Information campaign](experiments/information-campaign.md) · Two- and three-round counterexamples for double targeting
+
+[Unbounded information penalty](PROOF_information.md) · An infinite three-pile family attaining the logarithmic bound
+
+[Lean 4 proof and build instructions](formal/README.md) · [Proof audit](experiments/information-audit.md) · [Information penalty literature](experiments/information-literature.md)
+
+[Originality assessment and publication strategy](experiments/information-publication.md)
+
 [Development roadmap](ROADMAP.md) · [Reproduce the baseline](experiments/README.md) · [Task queue](tasks.md)
 
 [Phase 5 controlled campaigns](experiments/campaign.md) · [Bounds and derivations](experiments/campaign-arguments.md)
 
 [Phase 6 — Learning the general clique bound](experiments/clique-discovery.md) · [Proof and certificate](PROOF_clique.md) · [Literature review](experiments/clique-provenance.md)
+
+[Originality campaign](experiments/originality-campaign.md) · [The switch and MaxCut](experiments/switch-frontier.md) · [Edge profiles](experiments/profile-frontier.md) · [Minimum card depth](experiments/card-frontier.md)
 
 Lakatos generates conjectures, tests them against counterexamples and
 repairs them in two domains, self-working card tricks and
@@ -39,19 +55,21 @@ and found five-vertex counterexamples to three others. See the
 - **Full-deck any-card-any-number in six physical steps**: b=6, three
   deals, with a fixed threshold table replacing all arithmetic
   ([tricks/t23_six_pile_buckets.py](tricks/t23_six_pile_buckets.py)).
-  A four-deal version with even piles and a quarter-bucket rule is in
+  A four-deal version of a historically documented four-pile effect is in
   [tricks/t21_four_pile_law.py](tricks/t21_four_pile_law.py).
   Performance protocols: [HOWTO.md](HOWTO.md).
 - **A two-card conservation law** (THEOREM,
-  [PROOF_conservation.md](PROOF_conservation.md)): with even piles
+  [PROOF_conservation.md](PROOF_conservation.md)): on power decks
   (N = b^m), each round rotates the pattern of digit positions where
   two tracked cards agree by exactly one place, under every gathering
   strategy — so double targeting is impossible at any depth unless
   the start pair sits in the target pair's rotated agreement class.
-  Uneven piles dissolve the obstruction and adaptive strategies exist
+  On 52 and 11 cards, unequal piles allow adaptive strategies
   ([tricks/t16_double_reveal.py](tricks/t16_double_reveal.py), a
-  performable 11-card version in t17). No trace of this question was
-  found in the literature searched ([PROVENANCE.md](PROVENANCE.md)).
+  performable 11-card version in t17). The obstruction follows from
+  [classical shuffle structure](LITERATURE.md#2-two-cards-and-the-shuffle-literature).
+  The 52-card experiment requires seven rounds with full information
+  and eight when spectators report only pile labels.
 - **Machine-derived laws**: the pipeline re-derived the general-b
   round law from black-box behavior without hints (t25), produced the
   Mongean shuffle position law autonomously (a rediscovery — Monge
@@ -106,7 +124,13 @@ cannot promote anything to THEOREM. Three card entries have proof
 artifacts, covering the general-b law, the two-card conservation law,
 and the largest-first ACAAN (a reflection conjugate of the first,
 [PROOF_reversed_rest.md](PROOF_reversed_rest.md)). The graph domain
-has a [checked clique-change certificate](PROOF_clique.md). Design notes for
+has a [checked clique-change certificate](PROOF_clique.md) and an
+[oracle rule that derives the bound from a recurrence](experiments/clique-corollary.md).
+The [theorem selection experiment](experiments/clique-selection.md) compares
+proofs before consulting the conjecture.
+The [composition experiment](experiments/triple-composition.md) derives
+sharp bounds for induced triples by combining several premises.
+Design notes for
 the oracle/refuter layer are in
 [ENGINE.md](ENGINE.md); the full history of the engine build is in
 [CAPSTONE.md](CAPSTONE.md).

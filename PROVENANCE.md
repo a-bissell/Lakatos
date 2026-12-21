@@ -1,5 +1,10 @@
 # PROVENANCE — literature search logs for novelty claims
 
+For current proof assessments see [the comparative review](LITERATURE.md).
+The [specialist follow-up](experiments/magic-literature.md) supersedes
+all broad claims about shared tracking and full-deck effects below.
+The December records below supersede the August two-card assessment.
+
 Engine item 7. Every LIBRARY.md entry that claims novelty ("NOVEL COMMIT",
 "novelty candidate", "not found published", "no trace", "likely new") must
 have a dated search record here, so the claim is auditable the way a
@@ -24,6 +29,13 @@ Every verdict is relative to its queries and date — a NOT-FOUND is a
 statement about a search, never about the literature. Deeper searches
 (magic literature databases, Conjuring Credits, journals behind paywalls)
 supersede these records by appending, not editing.
+
+## Information penalty outside LIBRARY.md
+
+2026-12-21 — [Exact depths for the three-pile family](experiments/information-literature.md)
+are KNOWN-FAMILY in this ledger. Shuffle groups give eventual pair
+reachability and adaptive synchronization is established. Neither exact
+depth formula for the family was located in the reviewed material.
 
 ## Graph results outside LIBRARY.md
 
@@ -213,3 +225,110 @@ consequence: radix-sort targeting generalizations are charted (Bolker),
   strategy-tree synthesis to uneven-pile card targeting was found under
   these queries. Claim allowed: "family charted; specific procedure and
   method application not found."
+
+### power-deck-shuffle-structure
+entries: two-card-agreement-conservation, two-card-conservation-theorem
+claim: agreement rotation under all common gathers on power decks
+date: 2026-12-21
+verdict: KNOWN-FAMILY
+queries:
+  - "perfect shuffle groups arbitrary piles power wreath product generalized shuffles Amarra"
+  - "Medvedoff Morrison perfect shuffle theorem 2 k piles groups pdf"
+sources:
+  - Amarra, Morgan and Praeger, Theorem 1.2 and §2.1 — https://arxiv.org/pdf/1908.05128#page=3 — restates Medvedoff and Morrison (1987), Theorem 2.
+consequence: product action supplies the structural explanation. The
+  reversed-pile generator fixes the shift per round. See LITERATURE.md.
+
+### uneven-double-reveals
+entries: double-reveal-uneven, double-reveal-performable
+claim: the specific shared-gather strategies with only pile reports
+date: 2026-12-21
+verdict: NOT-FOUND
+queries:
+  - "Gergonne" "two cards" pile trick simultaneous
+  - site:conjuringarchive.com "21 card trick" two selections piles
+sources:
+  - Generalised shuffle groups — https://arxiv.org/pdf/1908.05128 — equal piles and unrestricted group words.
+  - Deb §3 — https://arxiv.org/pdf/1809.04072#page=8 — single selection and equal stacks.
+consequence: no exact match identified. The full-information and
+  observation-limited horizons are different questions.
+
+### targeting-review
+entries: general-b-radix-law, general-b-law-theorem, largest-first-acaan
+claim: prescribed positions on uneven decks and reflected ranks
+date: 2026-12-21
+verdict: KNOWN-FAMILY
+queries:
+  - Gergonne card trick arbitrary number cards unequal piles any desired position 52 generalized
+  - "Gergonne" "reverse" order card trick collect pile reflection
+sources:
+  - A Single Diagram, figures 2.4 and 2.8–9 — https://www.cs.umb.edu/~eb/sam/gergonne/MATHMAG-D-20-00137_reviewer.pdf#page=6
+  - Deb, Definition 3.1 — https://arxiv.org/pdf/1809.04072#page=8
+  - Champanerkar and Jani — https://arxiv.org/pdf/1308.3396
+consequence: target sequences have precedents. The unequal-row
+  correction and uniform guarantee were not located. Largest-index-first
+  inherits coverage by conjugation.
+
+### specialist-targeting
+entries: four-pile-universal-law, general-b-radix-law, general-b-law-theorem, six-pile-bucket-rule
+claim: uneven-pile construction and six-pile schedule, separating the established four-pile effect
+date: 2026-12-21
+verdict: KNOWN-FAMILY
+queries:
+  - Conjuring Archive category 700 and internal search for 27 card trick
+  - Ask Alexander "The Numbers Racket" and "Think Once, Look Twice" separately
+  - "The 52 Card Trick" "heap" Hugard "13" piles table magic number
+sources:
+  - Hugard, The 52 Card Trick — https://paperzz.com/doc/7630048/the-encyclopedia-of-card-tricks
+  - Ball pp. 118–119 — https://dev.gutenberg.org/files/26839/26839-pdf.pdf#page=134
+  - Conjuring Archive — https://www.conjuringarchive.com/list/category/700
+consequence: four-deal effect established. The historical table passes
+  all targets. Unequal general law and six-pile recipe not located.
+  See experiments/magic-literature.md for unresolved magazine leads.
+
+### specialist-shared-tracking
+entries: double-reveal-uneven, double-reveal-performable, two-card-conservation-theorem
+claim: historical tracking of several cards versus simultaneous prescribed endpoints
+date: 2026-12-21
+verdict: KNOWN-FAMILY
+queries:
+  - "Gergonne" "cartes" nombre quelconque paquets carte rang récréations mathématiques 1813
+  - Ask Alexander "21 card trick" "two selections"
+sources:
+  - Gergonne, p. 283, final paragraph — https://www.numdam.org/item/AMPA_1813-1814__4__276_1.pdf#page=9
+  - Scarne and Castillon index entries — https://www.conjuringarchive.com/list/category/700
+consequence: shared tracking explicitly proposed in 1813–14. No match
+  located for the fixed-horizon information cost or delayed disclosure
+  result. The [scan follow-up](experiments/magic-originals.md) confirms
+  Scarne's center-pile selection restriction. The full text remains open.
+
+### plants-packet-comparison
+entries: six-pile-bucket-rule, general-b-radix-law, general-b-law-theorem
+claim: comparison with Gary Plants's full-deck named-position handling
+date: 2026-12-21
+verdict: KNOWN-FAMILY
+queries:
+  - Ask Alexander Everything "thought-of card" "three piles" "27"
+  - Ask Alexander Everything "thought-of card" "three piles" "52"
+  - YouTube "Gary Plants" "Numbers Racket" and Gary Plants ACAAN card at any number Vernon
+sources:
+  - Plants, The Numbers Racket, Genii 71(7), p. 30 — https://askalexander.org/display/37354/Genii/30
+  - Creator index — https://www.conjuringarchive.com/list/person/198
+consequence: the working packet divides evenly into three piles of nine.
+  A separate block of 25 extends the target range. See the [page 30
+  analysis](experiments/magic-originals.md#gary-plants) for evidence and limits.
+
+### simultaneous-ternary-placement
+entries: two-card-agreement-conservation, two-card-conservation-theorem
+claim: agreement-pattern criterion on 27 cards and its generalization
+date: 2026-12-21
+verdict: KNOWN-FAMILY
+queries:
+  - "problema" pilas Gergonne dos cartas simultáneamente posiciones dos espectadores truco matemático
+  - "Dos cartas a la vez" "Gergonne" Pérez Buendía
+sources:
+  - Dos cartas, Act 3 — https://www.cimat.mx/~rogelio.perez/media/divulgacion/dos-cartas-applet.html
+  - Pérez Buendía, software catalog — https://www.cimat.mx/~rogelio.perez/desarrollo-tecnologico/
+consequence: direct match to the three-round 27-card placement criterion.
+  The full family of depths in PROOF_information.md is a separate question.
+  The article in preparation has not been inspected.

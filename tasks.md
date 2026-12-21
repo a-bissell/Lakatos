@@ -15,6 +15,16 @@ The [clique certificate](PROOF_clique.md) covers the upper bound and
 both signed constructions. The [provenance review](experiments/clique-provenance.md)
 found a known-family corollary. Any future library entry should cite
 the single-edge recurrence and avoid an originality claim.
+The [graph oracle](experiments/clique-corollary.md) derives the sharp
+bound from that recurrence and records a checked corollary match.
+The [selection experiment](experiments/clique-selection.md) tested
+alternative theorems, order changes, removal and ties.
+The [linear composer](experiments/triple-composition.md) proved the
+sharp one-edge triple bound and checked all four induced triple counts.
+The [originality campaign](experiments/originality-campaign.md) records
+three research candidates. The strongest lead is the switch-to-MaxCut
+identity and sharp irregularity gap. Keep priority claims open until
+the hypotheses and proofs have had independent external review.
 
 Phase 1 is complete. See the [baseline and script review](experiments/README.md).
 The [three-card experiment](experiments/triples.md) found

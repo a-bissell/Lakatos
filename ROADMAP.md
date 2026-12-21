@@ -68,3 +68,12 @@ The [proof search and certificate](PROOF_clique.md) establish the bound
 and both attaining constructions under the repository's proof convention.
 The [provenance review](experiments/clique-provenance.md) classifies
 the result as a corollary of a known clique-polynomial identity.
+The [recurrence experiment](experiments/clique-corollary.md) now
+reproduces that classification automatically for the frozen conjecture.
+The [selector](experiments/clique-selection.md) chooses between two
+successful derivations and checks the shorter one against the conjecture.
+The [composition experiment](experiments/triple-composition.md) combines
+incidence identities, switch invariants and certified triangle extrema.
+The [originality campaign](experiments/originality-campaign.md) produced
+a two-cut certificate, a conditional edge-profile theorem and an exact
+depth algorithm for the card model. External priority remains open.
