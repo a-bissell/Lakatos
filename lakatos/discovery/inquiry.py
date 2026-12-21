@@ -5,16 +5,17 @@ The tail of the batch tests conditional repairs without another fitting pass.
 """
 from collections import Counter
 from fractions import Fraction
-from itertools import chain
+from itertools import chain, islice
 import json
 import operator
 import sys
 
 from lakatos.refuter import Conjecture, refute
 from lakatos.repair import repair_domain
+from lakatos.selection import select_experiment
 from .agenda import Agenda, EXPLORATION_INTERVAL, KINDS, Question, WEIGHTS, assess
 from .language import LimitError, PRIMITIVES, Relation
-from .measurements import COMBINATIONS, enumerate_measurements, prepare_measurement
+from .measurements import COMBINATIONS, enumerate_measurements, parse_measurement, prepare_measurement
 from .search import _fit
 
 
@@ -95,15 +96,13 @@ def _vary(values):
     return len(set(chain.from_iterable(values))) > 1
 
 
-def _check(rows, before, after):
-    def test(i):
-        for j, (x, y) in enumerate(zip(before[i], after[i])):
-            if x != y:
-                left = [str(v) if isinstance(v, Fraction) else v for v in before[i]]
-                return False, dict(index=i, transition=rows[i], argument=j,
-                                   before=left, after=list(after[i])), 1
-        return True, None, 1
-    return test
+def _check_point(rows, i, before, after):
+    for j, (x, y) in enumerate(zip(before, after)):
+        if x != y:
+            left = [str(v) if isinstance(v, Fraction) else v for v in before]
+            return False, dict(index=i, transition=rows[i], argument=j,
+                               before=left, after=list(after)), 1
+    return True, None, 1
 
 
 def _guards(ids):
@@ -129,13 +128,37 @@ def _description(m):
     return ['count', 'combinations', *range(m.width), *tokens(m.predicate)]
 
 
+def _plan(held, rivals):
+    """Select a positive probe from pre-state masks only, before observing its outcome.
+
+    For planning, each rival predicts conservation on its mask and change outside.
+    A fitted conditional claim itself makes no assertion on excluded rows.
+    """
+    models = dict(guard=frozenset(held), always_change=frozenset(), **rivals)
+    return select_experiment(models, ['development'], lambda _: 1,
+                             lambda mask, _: mask, lambda _: held,
+                             lambda mask, i: i in mask)
+
+
 class _Search:
-    def __init__(self, rows, limits, policy, seed):
+    def __init__(self, rows, limits, policy, seed, knowledge=None):
         if (any(type(n) is not int or n <= 0 for n in limits.values())
                 or type(rows) is not list or not 4 <= limits['pilot'] <= 3*len(rows)//4):
             raise ValueError('invalid inquiry limits or batch')
         if len(rows) > limits['queries']:
             raise LimitError('queries')
+        self.active = 'measurement_limit' in limits
+        self.end = 3*len(rows)//4 if self.active else len(rows)
+        self.imported = {}
+        if knowledge is not None:
+            if (not self.active or type(knowledge) is not list or
+                    len(knowledge) > min(limits['measurement_limit'], limits['candidates'])):
+                raise ValueError('invalid or excessive prior definitions')
+            for data in knowledge:
+                m = parse_measurement(data, limits['cost'], limits['depth'])
+                if m in self.imported:
+                    raise ValueError('duplicate prior definition')
+                self.imported[m] = None
         self.pairs = [_parse(row) for row in rows]
         self.rows, self.limits = rows, limits
         self.agenda = Agenda(policy, seed)
@@ -157,12 +180,16 @@ class _Search:
         pairs = self.pairs[:self.limits['pilot']]
         fit = 3*len(pairs)//4
         states = list(chain.from_iterable(pairs[:fit]))
-        for i, m in enumerate(enumerate_measurements(self.limits['cost'], self.limits['depth'])):
+        generated = enumerate_measurements(self.limits['cost'], self.limits['depth'])
+        programs = chain(self.imported, (m for m in generated if m not in self.imported))
+        for i, m in enumerate(islice(programs, self.limits.get('measurement_limit'))):
             apply = prepare_measurement(m, self.limits['steps'])
             before, after = _columns(apply, pairs)
             values = tuple(chain.from_iterable(zip(before[:fit], after[:fit])))
             key = m.arity, values
             info = dict(id=i, measurement=m.data(), cost=m.cost, depth=m.depth)
+            if self.active:
+                info['reused'] = m in self.imported
             if not _vary(values):
                 info.update(reason='constant on fit')
             elif key in seen:
@@ -185,7 +212,7 @@ class _Search:
     def columns(self, i):
         if i not in self.cache:
             apply = prepare_measurement(self.programs[i], self.limits['steps'])
-            self.cache[i] = _columns(apply, self.pairs)
+            self.cache[i] = _columns(apply, self.pairs[:self.end])
         return self.cache[i]
 
     def offer(self, q, before, after, extra=0, duplicate=False, mask=None, parent=None, **fields):
@@ -243,11 +270,14 @@ class _Search:
             return
         if q.kind == 'dependence':
             before = _predict(option['model'], self.columns(q.other)[0])
-        test = _check(self.rows, before, after)
+
+        def test(i):
+            return _check_point(self.rows, i, before[i], after[i])
+
         cut = 3*self.limits['pilot']//4
         claim = Conjecture(q.kind, str(q.data()), test, lambda i: len(self.pairs[i][0].items),
                            [(i,) for i in range(cut)],
-                           boundary=[(i,) for i in range(cut, len(self.rows))], scope='sampled')
+                           boundary=[(i,) for i in range(cut, self.end)], scope='sampled')
         result = refute(claim, verbose=False)
         witness = result['witness']
         parent = self.record(option, 'refuted' if witness else 'supported', witness,
@@ -256,10 +286,10 @@ class _Search:
             follow = self.offer(Question('sensitivity', q.target), *self.pilot[q.target],
                                 parent=parent)
             changes = [i for i, (a, b) in enumerate(zip(before, after)) if a != b]
-            self.record(follow, 'supported', witness, changes=changes, cases=len(self.rows))
-            self.repair(q.target, parent, test, witness['index'])
+            child = self.record(follow, 'supported', witness, changes=changes, cases=self.end)
+            self.repair(q.target, parent, test, witness['index'], child)
 
-    def repair(self, target, parent, test, killed):
+    def repair(self, target, parent, test, killed, child):
         cut = 3*len(self.rows)//4
         if killed >= cut:
             self.candidate('rejected', parent=parent, reason='witness outside repair fit')
@@ -303,12 +333,40 @@ class _Search:
         selected = options[frozenset(result['selected'])]
         # The repair loop saw no test outcomes from the tail. Do not retry
         # based on a bad result there, even when another guard might fit.
-        guard = selected['question']['predicate']
-        left, right = guard['left'], guard['right']
-        held = [i for i in range(cut, len(self.rows)) if COMPARE[guard['op']](
-            self.columns(left)[0][i][0], 0 if right is None else self.columns(right)[0][i][0])]
+        pre = {}
+        for i in ids:
+            apply = prepare_measurement(self.programs[i], self.limits['steps'])
+            pre[i] = [apply(state)[0] for state, _ in self.pairs[cut:]]
+        pre[None] = [0]*(len(self.rows)-cut)
+
+        def eligible(predicate):
+            op = COMPARE[predicate['op']]
+            return [i for i, (x, y) in enumerate(zip(pre[predicate['left']],
+                                                     pre[predicate['right']]), cut) if op(x, y)]
+
+        held = eligible(selected['question']['predicate'])
         positives = len(result['selected']) + len(held)
         evidence = dict(repair=result, positives=positives, exclusions=len(self.rows)-positives)
+        if self.active:
+            evidence['follow_up'] = child
+            if held:
+                rivals = {'alternative_' + str(j): o['question']['predicate']
+                          for j, o in enumerate(options.values()) if o is not selected}
+                plan = _plan(held, {k: frozenset(eligible(p)) for k, p in rivals.items()})
+                chosen = plan['choice']
+                held.remove(chosen)
+                held.insert(0, chosen)
+                # Read only eligible outcomes, starting with the chosen probe.
+                apply = prepare_measurement(self.programs[target], self.limits['steps'])
+
+                def test(i):
+                    left, right = map(apply, self.pairs[i])
+                    if i == chosen:
+                        evidence['observation'] = dict(
+                            index=i, predictions=plan['predictions'], rivals=rivals,
+                            worst_remaining=plan['worst_remaining'], transition=self.rows[i],
+                            before=list(left), after=list(right), conserved=left == right)
+                    return _check_point(self.rows, i, left, right)
         for i in held:
             ok, witness, _ = test(i)
             if not ok:
@@ -330,9 +388,9 @@ class _Search:
         return self.events
 
 
-def inquire(rows: list, limits: dict, policy: str, seed: int) -> list[dict]:
+def inquire(rows: list, limits: dict, policy: str, seed: int, *, knowledge=None) -> list[dict]:
     """Run a bounded development search. No evaluation labels or split identifiers."""
-    return _Search(rows, limits, policy, seed).run()
+    return _Search(rows, limits, policy, seed, knowledge).run()
 
 
 def main():

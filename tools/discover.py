@@ -135,6 +135,7 @@ class BoundedRun:
         self.remaining = budget['stored_bytes'] - 4096  # reserve for status and host metadata
         self.elapsed = 0.0
         self.started = time.monotonic()
+        self.deadline = None
 
     def used_seconds(self):
         return self.elapsed + (time.monotonic() - self.started)
@@ -150,6 +151,8 @@ class BoundedRun:
     def worker(self, name: str, command: list, cwd: Path, stdin: bytes = b'') -> bytes:
         budget = self.config['budget']
         seconds = budget['seconds'] - self.used_seconds()
+        if self.deadline is not None:
+            seconds = min(seconds, self.deadline - time.monotonic())
         if seconds <= 0:
             raise ValueError('wall_time')
         python, env = PYTHON, ENV

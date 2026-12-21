@@ -111,7 +111,7 @@ class Run(discover.BoundedRun):
         super().__init__(path, dict(version=3, **snapshot, configuration=config,
                                     attribution=attribution, promotion_record='frozen.json'))
 
-    def train(self):
+    def train(self, *, knowledge=None):
         config = self.config
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary).resolve() / 'learner'
@@ -126,10 +126,15 @@ class Run(discover.BoundedRun):
             inventory = self.worker('inventory', [*command, '--inventory'], directory)
             config.update(registry=json.loads(inventory), training_transitions=len(rows),
                           training_sha256=self.files['training.json'])
+            if knowledge is not None:
+                config.update(knowledge_sha256=digest(encode(knowledge)),
+                              previous_definitions=len(knowledge))
             self.manifest['configuration_sha256'] = digest(encode(config))
             self.write('manifest.json', encode(self.manifest))
             payload = dict(rows=rows, limits=config['budget']['limits'],
                            policy=config['policy'], seed=config['seed'])
+            if knowledge is not None:
+                payload['knowledge'] = knowledge
             stream = self.worker('learn', command, directory, encode(payload))
         self.write('events.jsonl', stream)
         frozen = freeze([json.loads(line) for line in stream.splitlines()], config, rows)
