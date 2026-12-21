@@ -1,19 +1,67 @@
 # Unbounded information penalty in Lean 4
 
+The Lean project and its Python generator are available under the
+[MIT License](LICENSE-MIT.txt). Copyright © 2026 Alexander Bissell.
+
 From this directory, with Elan on PATH, run
 
 ```powershell
 lake build
 lake env lean Information.lean
+lake env lean Count.lean
+lake env lean Audit.lean
 ```
 
-The first command builds all proofs, including the axiom audit. The second
-prints the theorem dependencies again. The pinned toolchain is Lean 4.37.1.
+The first command builds all proofs, including the axiom audit. The remaining commands recheck the theorem files and dependency audit. The pinned toolchain is Lean 4.37.1.
 Only Lean's bundled libraries are required. Allow several minutes for a cold
 build. Most of the time goes into checking the certificate. Lake caches it
 for subsequent builds.
 
 ## What to inspect
+
+### Version 3
+
+Start with [`Penalty.Targets.versionThree`](Count.lean). Its only hypothesis
+is k ≥ 3. It includes the exact curve at (0,N/2), the count of eligible
+targets and the two claims of the delayed-disclosure corollary. The last
+claim is conditional on winning at delay zero in 2k+1 gathers. The lower
+bound holds for every successful horizon without any existence hypothesis.
+
+[Corollary.lean](Corollary.lean) proves the general `Game.delayBound`
+by shifting the disclosure clock to max(r,k). The lemma `toPhysical`
+restricts a permutation to its two reported ranks. This lets
+`disclosureLower` use the existing reports-only obstruction in the
+general game specialized to three piles. The examples on 78 cards
+are separate Python computations. The audit checks 24 results.
+
+### Version 2
+
+Start with [`Penalty.Targets.versionTwo`](Count.lean). Given any natural
+k ≥ 3, this theorem supplies the required family parameter m, the exact
+minimum at every disclosure time, both lower bounds on the eligible
+targets and the exact number of those targets. It also gives the integer
+identity for the fraction in the paper. No real limit library is needed.
+
+* [Disclosure.lean](Disclosure.lean) uses the original physical game.
+  At disclosure each current pair can have its own continuation. Before
+  disclosure a single gather must work for a whole report fiber.
+  `disclosureCurve` proves the exact formula even if play ends before r.
+* [General.lean](General.lean) models arbitrary equal piles by bijections
+  of the labels. `Game.D 0` is immediate disclosure and `Game.reports t`
+  postpones disclosure until all t gathers are over. `Game.saturation`
+  uses the localization threshold bq ≤ b^(k+1) and equality R = F+k.
+  The independent counting argument for H is in the paper.
+* [Targets.lean](Targets.lean) parameterizes the physical and positive
+  games by the ordered target. `Far` requires the residue of P(B−A)
+  to lie in [P+2, N−P−2]. `lowerBounds` applies to all winning horizons,
+  without assuming an optimum exists.
+* [Count.lean](Count.lean) supplies a bijection. In each row A, interleave
+  the three lifts of the residues P+3, P+6, …, 2P−6. `Exactly` requires
+  both inverse identities and the domain bounds. The count is for this
+  sufficient condition. Attainment at every eligible target does not
+  follow from the count.
+
+### Original family and model
 
 For the [adversarial model audit](../experiments/lean-audit.md), read
 [`Replay.intended`](Policy.lean). It restates both sharp horizons using
