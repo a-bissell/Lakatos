@@ -93,7 +93,7 @@ def test_isolated_replay_and_freeze_integrity(tmp_path, monkeypatch):
     assert a.files == b.files
     manifest = json.loads((a.path / 'manifest.json').read_bytes())
     assert manifest['configuration_sha256'] == driver.digest(driver.encode(manifest['configuration']))
-    assert manifest['version'] == 1 and manifest['attribution']['proof'] is None
+    assert manifest['version'] == 2 and manifest['attribution']['proof'] is None
     assert not manifest['promotions']
     assert set(json.loads((a.path / 'freeze.json').read_bytes())) == {
         'manifest.json', 'events.jsonl', 'frozen.json', 'training.json'}
@@ -103,7 +103,8 @@ def test_isolated_replay_and_freeze_integrity(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize('leak', ['import', 'file'])
-def test_injected_answer_dependency_fails_in_real_process(tmp_path, leak):
+@pytest.mark.parametrize('hash_seed', [None, 17])
+def test_injected_answer_dependency_fails_in_real_process(tmp_path, leak, hash_seed):
     work = tmp_path / 'learner'
     driver.install(work)
     inventory = {p.relative_to(work).as_posix() for p in work.rglob('*') if p.is_file()}
@@ -115,8 +116,9 @@ def test_injected_answer_dependency_fails_in_real_process(tmp_path, leak):
     injection = 'import answers' if leak == 'import' else f'open({str(answer)!r}).read()'
     with (work / 'lakatos/discovery/search.py').open('a') as file:
         file.write('\n' + injection + '\n')
-    runner = driver.Run(tmp_path / 'trial', 'standard', driver.PRESETS['smoke'], driver.revision())
-    payload = driver.encode(dict(cases=RAW, limits={}, pairs=True))
+    runner = driver.Run(tmp_path / 'trial', 'standard', driver.PRESETS['smoke'],
+                        driver.revision(), 'optimized', hash_seed)
+    payload = driver.encode(dict(cases=RAW, limits={}, pairs=True, strategy='optimized'))
     with pytest.raises(ValueError, match='learn exit'):
         runner.worker('learn', ['start.py'], work, payload)
     assert 'denied' in (runner.path / 'learn.stderr').read_text()

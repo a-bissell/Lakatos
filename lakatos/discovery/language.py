@@ -212,11 +212,16 @@ def substitute(e: Expr, index: int, replacement: Expr) -> Expr:
 
 
 def prepare(e: Expr, arity: int, max_cost: int = 64, max_depth: int = 16,
-            max_steps: int = 100000) -> Callable:
+            max_steps: int = 100000, *, _unary_site: Optional[Expr] = None) -> Callable:
     """Validate once. Each invocation gets fresh fuel for nodes and sum terms."""
     validate(e, arity, max_cost, max_depth)
     if type(max_steps) is not int or max_steps < 1:
         raise ValueError('invalid step budget')
+    if _unary_site is not None:
+        # The macro compiler marks one verified subtree by object identity.
+        # A fresh root prevents recursion. All calls share the caller's fuel.
+        validate(_unary_site, 1, max_cost, max_depth)
+        definition = Expr(_unary_site.op, _unary_site.args, _unary_site.index)
 
     def apply(universe: Relation, arguments: tuple = ()):
         if (type(universe) is not Relation or type(arguments) is not tuple or
@@ -230,6 +235,12 @@ def prepare(e: Expr, arity: int, max_cost: int = 64, max_depth: int = 16,
             steps -= 1
             if steps < 0:
                 raise LimitError('interpreter step limit')
+            if node is _unary_site:
+                if not env or type(env[0]) is not str:
+                    raise ValueError('invalid unary argument')
+                # One call reference and one variable read, then the body.
+                steps -= 1
+                return run(definition, (env[0],))
             op, args = node.op, node.args
             if op == 'var':
                 return env[node.index]

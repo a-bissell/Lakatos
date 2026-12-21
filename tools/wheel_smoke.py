@@ -36,6 +36,7 @@ import importlib.util, sys, pathlib, lakatos
 from lakatos import *
 from lakatos.discovery.language import Relation, evaluate, parse
 from lakatos.discovery.search import Limits, discover
+from lakatos.discovery.macros import verify_promotion
 assert pathlib.Path(sys.argv[1]) not in map(pathlib.Path, sys.path)
 assert pathlib.Path(sys.prefix) in pathlib.Path(lakatos.__file__).parents
 assert importlib.util.find_spec('sympy') is None
@@ -44,6 +45,11 @@ assert importlib.util.find_spec('public_relations') is None
 raw = {'items': ['a', 'b'], 'relation': [['b', 'a']]}
 assert evaluate(parse('["count",["items"]]', 0), Relation.from_data(raw)) == 2
 assert list(discover([raw], Limits(cost=2)))[-1]['event'] == 'complete'
+events = list(discover([raw], Limits(), strategy='optimized'))
+assert events[-1]['event'] == 'complete' and events[-1]['stats']['merged'] > 0
+rows = [e for e in events if e['event'] == 'concept']
+assert verify_promotion(events[-1]['promotions'][0], rows, [Relation.from_data(raw)],
+                        10, 6, 100000) == 2
 """, str(ROOT))
         report = run('-m', 'lakatos')
         print(report)

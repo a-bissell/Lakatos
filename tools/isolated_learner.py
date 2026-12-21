@@ -4,6 +4,7 @@ Preload the standard library dependencies before closing file access. This
 protects against accidental dependencies in reviewed code, not hostile Python.
 """
 import dataclasses
+import collections
 import fractions
 import itertools
 import json
@@ -13,13 +14,23 @@ import typing
 
 
 def main():
-    if not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
+    if not (sys.flags.no_user_site and sys.flags.no_site and sys.dont_write_bytecode):
         raise RuntimeError('isolation flags required')
     root = os.getcwd()
+    if not sys.flags.isolated:
+        # Explicit hash replay. The launcher supplies only the interpreter
+        # seed and Windows system directory. Hide the seed from learner code.
+        if (not os.environ.pop('PYTHONHASHSEED', '').isdigit() or sys.path[0] != root
+                or set(os.environ) - {'SYSTEMROOT', 'LC_CTYPE'}):
+            raise RuntimeError('invalid hash replay environment')
+        print(hash('lakatos.discovery'), file=sys.stderr)
+        sys.path.pop(0)
     sys.path.insert(0, root)
-    sources = {os.path.join(root, 'lakatos', name) for name in ('__init__.py', 'fitter.py')}
+    sources = {os.path.join(root, 'lakatos', name)
+               for name in ('__init__.py', 'fitter.py', 'selection.py')}
     sources.update(os.path.join(root, 'lakatos', 'discovery', name + '.py')
-                   for name in ('__init__', 'language', 'grammar', 'search'))
+                   for name in ('__init__', 'language', 'grammar', 'search', 'normal',
+                                'fingerprints', 'macros'))
     loading = True
 
     def audit(event, args):

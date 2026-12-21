@@ -120,6 +120,7 @@ def load_concepts(frozen: dict):
 
 def score(frozen: dict, training: list, holdout: list, directed: bool) -> dict:
     from lakatos.discovery.language import Relation
+    from lakatos.discovery.macros import verify_promotion
 
     if not training or not holdout:
         raise ValueError('empty split')
@@ -129,6 +130,12 @@ def score(frozen: dict, training: list, holdout: list, directed: bool) -> dict:
     programs, ops, concepts = load_concepts(frozen)
     splits = {'training': training, 'holdout': holdout}
     objects = {key: [Relation.from_data(raw) for raw in rows] for key, rows in splits.items()}
+    macro_checks = 0
+    for record in frozen.get('promotions', []):
+        limits = frozen['limits']
+        macro_checks += verify_promotion(record, frozen['concepts'],
+                                         objects['training'] + objects['holdout'],
+                                         limits['cost'], limits['depth'], limits['steps'])
     answers = {key: [reference(raw, directed) for raw in rows] for key, rows in splits.items()}
     arities = (dict(multiples=1, divisors=1) if directed
                else dict(vertex_count=0, edge_count=0, degree_sum=0, degree=1, common_neighbors=2))
@@ -217,6 +224,7 @@ def score(frozen: dict, training: list, holdout: list, directed: bool) -> dict:
         ablation = missing == ['edge_count'] and not handshakes and bool(witnesses['controls'])
     return dict(passed=passed, counts=counts, scope='exhaustive' if exhaustive else 'sampled',
                 orders=orders, ablation_passed=ablation, matches=matches, missing=missing,
+                macro_checks=macro_checks,
                 handshakes=handshakes, fits_checked=len(fits), fits_failed=len(witnesses['fits']),
                 counterexamples=witnesses)
 
