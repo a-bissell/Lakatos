@@ -776,3 +776,160 @@ the uninterrupted digest. The deadline left three jobs committed in trial
 122. All 122 databases reopened. Resuming a copy of the last database
 reproduced the same ten payloads. Peak worker memory was 25,042,944 bytes
 and the retained databases occupied 20,910,080 bytes.
+
+## Autonomous discovery, Phase 6
+
+The public harness is runnable. A blind study and any Level 4 result
+remain pending. No independently withheld generator has been supplied.
+
+### Reproduce the public rehearsal
+
+Use a clean checkout with LF line endings, for example a clone made with
+`git clone -c core.autocrlf=false`. Work from the root with CPython 3.11.
+Use new directories. Registration freezes the code, prior, input contract,
+thresholds and budgets before study generation. The public fixture command
+writes training observations and a separate answer file.
+
+```sh
+python -X utf8 tools/transfer.py register .runs/phase6-plan
+python -X utf8 tools/transfer.py public .runs/phase6-plan .runs/phase6-development
+python -X utf8 tools/transfer.py train .runs/phase6-plan .runs/phase6-development/training.json .runs/phase6-cohort
+python -X utf8 tools/transfer.py replay .runs/phase6-plan .runs/phase6-cohort
+python -X utf8 tools/transfer_evaluate.py .runs/phase6-plan .runs/phase6-cohort .runs/phase6-development/answers.json .runs/phase6-results
+```
+
+Open `report.md`, `summary.json` and `records.json` in the results directory.
+Each record's zero-based index and arm identify the cohort directory, for
+example `00-agenda`. Its ordered `events.jsonl` contains proposals, rejections
+and witnesses. `frozen.json` binds definitions, decisions and observation
+digest. The complete cohort seal covers all 60 trials. A separate receipt
+binds time and memory measurements. Replay compares the ordered semantic
+artifacts, excluding host telemetry. Exit zero means the command completed.
+Pilot indicators are separate from execution status.
+
+### Contract for an independent evaluator
+
+1. Before accepting any new cases, give the independent designer the frozen
+   revision, registration directory and digest of `plan.json`. Retain that
+   digest independently. A documentation-only commit preserves replay.
+   Changes to registered source bytes invalidate the plan.
+2. Use a separate private environment to construct 10 positive cases across
+   at least two generator families and five nulls. Withhold at least one
+   entire positive generator family from the implementation team. Record
+   authorship, generator versions, family boundaries, private seeds and
+   custody outside the learner workspace. New seeds from a public mechanism
+   only test instance generalization.
+3. Submit only `training.json` to the training host. Keep the answer file,
+   reference code and private seeds on the evaluator host. The two public
+   example files show the wire format. Do not run the public generator for
+   an independent study. Use the same train and replay commands with the
+   independent input file. Retain the receipt before releasing the cohort.
+4. On the evaluator host check the registration and cohort digests against
+   the original receipts. Run `transfer_evaluate.py` with the private answer
+   file only after the full cohort is sealed. Retain the entire output
+   privately, including failed predictions and counterexamples. Review
+   independence and family provenance separately before interpreting any
+   threshold. The program cannot certify those conditions from a flag.
+
+The wire format uses UTF-8 JSON. Hash the bytes produced by
+`tools.discover.encode` (sorted keys, compact separators, ASCII escapes,
+no nonfinite numbers or trailing newline). Use SHA-256 hexadecimal digests.
+
+| Artifact | Required fields |
+|---|---|
+| Training envelope | `plan_sha256`, `key_sha256` of the full answers object, `cases` |
+| Answers envelope | `plan_sha256`, `cases_sha256` of the cases array, `kind` set to `external`, `withheld` family names, `keys` aligned by case index |
+| Training case | 64 ordered raw transitions with distinct sources on one fixed four-atom carrier |
+| Raw transition | `before` and `after` contain `items` and `relation`. The nonempty `action` lists toggled ordered pairs. Use symmetric relations, both orientations of each link and one entry per loop |
+| Answer key | `family`, `rows` covering exactly one nonidentity successor for each of the 64 three-atom states, and `target` |
+| Target | JSON null or an object with a bounded scalar `measurement` and independent `values` pairs in validation row order |
+
+The six independent bits of a three-atom state are three loops and three
+unordered links. A plant must vary across states, be conserved in training
+and validation, and agree with the reference on every validation endpoint
+and all six orderings of each source. A questioned measurement must meet
+the same behavioral comparison for concept recovery. Invariant recovery
+also requires supported nontrivial conservation. An invalid plant or
+incomplete design stops evaluation. Record infeasibility separately with
+independent justification. Never drop a failed case to improve the rate.
+
+### Registered comparison and trust boundary
+
+A fixed Phase 5 development job (synthetic seed 11) produced eight reusable
+definitions from 678 candidates. The controller takes up to 16 distinct
+targets of supported development questions, in order. These macros expand
+to complete measurement expressions and pay their full cost. They occupy
+slots in the 64-definition limit. The no-reuse arm starts with an empty
+library. All other arms share the same definitions. Random selection and
+simple lowest-cost-first enumeration operate on the same question pool
+as the agenda. The learner seed is 23 in every arm. Each gets 64 raw
+observations, eight pilot rows, 20 agenda selections plus follow-ups,
+10,000 candidates, 20,000 queries, cost 16, depth 8 and 100,000 interpreter
+steps. Worker limits are 60 seconds, 512 MiB and 16 MiB of output.
+
+The controller replaces atom strings with ordinal positions and sorts
+relation entries. Time order and atom binding remain meaningful. Only raw
+rows, limits, public seed, policy and expanded definitions enter each
+fresh learner process. The isolated installation excludes evaluators,
+generators, keys, case names and private seeds. The audit tests attempt
+file reads, imports and inherited environment access. These checks assume
+reviewed Python, a trusted controller and honest input construction. They
+cannot exclude deliberate encoding in transition order, hostile code or
+rewriting both the artifacts and their digests. An independent study
+requires separate environments even when all canaries pass.
+
+The primary pilot requires at least six agenda recoveries among ten
+positives, a recovery in a withheld family, a verified generated follow-up
+on a positive and no unsupported theorem promotions. The evaluator rejects
+nonempirical promotions. Null false discovery counts failed supported claims
+over all supported null claims. True incidental findings remain separate.
+Depth counts verified reuse and refutation-to-child edges. Gain is a proxy
+for literals saved by the best scalar copy rule after charging its syntax
+and one copy instruction. The first verified question is indexed from one.
+Wall time measures batch availability because the learner returns all
+questions together.
+
+### Gate 6 public evidence
+
+The frozen code revision was `3d15bc0e04437e65084d95bc3d8397ad6e8e1ded`.
+The public generator used seeds 601 through 615. The first eight training
+rows in each positive case preserve both candidate counts. Exchange moves
+marks while perturbing links. Rotation permutes links while perturbing
+marks. Null successors are drawn without conditioning on a target. The
+prior already contained both planted measurements. These are public
+regression cases for finding the applicable invariant in a new action.
+
+| Arm | Concepts | Invariants | Unique findings / questions | False / supported | Null false / supported |
+|---|---:|---:|---:|---:|---:|
+| Agenda | 10/10 | 10/10 | 141/430 | 4/145 | 0/47 |
+| Random | 8/10 | 4/10 | 42/338 | 1/43 | 0/8 |
+| Cost first | 10/10 | 10/10 | 135/420 | 0/135 | 0/45 |
+| No reuse | 10/10 | 10/10 | 110/395 | 0/110 | 0/35 |
+
+For agenda, each family scored 5/5 (descriptive Wilson 95% interval
+56.6% to 100%). The pooled interval was 72.2% to 100%. Related instances
+can share behavior. The 79 verified positive follow-ups and 47 incidental
+null findings all concerned sensitivity. The agenda tied both
+deterministic controls on invariant recovery and made four failed claims
+about changing triangle counts. On three atoms, rotating the links keeps
+the total fixed, so a complete triangle cannot appear or disappear.
+The random arm had one such miss. All failed claims remain in the record.
+
+In `00-agenda`, Q0 recovered loop conservation. Q1 tested a different
+reused count, M7, the number of related unordered pairs. The first eight
+rows agreed. Training row 8 changed it from five to three. Child Q2 asked
+whether change was possible. Independent evaluation found 43 changes in
+64 transitions. The learner also discarded M8, the carrier size, because
+it was constant on the fit rows. All training evidence stays sampled.
+
+Training took 14.20 seconds and scoring took 4.13 seconds on Windows.
+Learner and scorer worker peaks were 14,016,512 and 17,985,536 bytes.
+CPython 3.11.9 and 3.9.13 reproduced all 60 trials with the same decisions and ordered
+event streams in 14.93 and 16.49 seconds. The semantic cohort seal was
+`80e379a39647f0fc86722170e7def6cae01c9901ad465b08f064f8bf3613c155`.
+
+The clean baseline passed 289 tests and 52/52 checks. Both
+`python -X utf8 tools/verify.py fast` and
+`python -X utf8 tools/verify.py full` passed 342 tests including the 53 new
+transfer tests. Fast passed 52/52 ledger checks and full passed 63/63
+plus all seven additional scripts. No proof artifacts changed.
