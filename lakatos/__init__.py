@@ -11,6 +11,11 @@ on lakatos, never the reverse.
   lakatos.oracle        rediscovery-filter policy: SuppressedLog, RecognizerSet, classify
   lakatos.refuter       Conjecture, refute(), the status ladder, false-confidence delta
   lakatos.engine        run_engine(): budgets, eight dispositions, drift metric
+  lakatos.repair        counterexample-guided refinement of finite domains
+  lakatos.permutation_words  bounded synthesis of permutation predicates
+  lakatos.affine_permutations  lift permutation constants across alphabet sizes
+  lakatos.selection     minimum-cost prediction disagreement search
+  lakatos.sequence_search  sparse local recurrences and integer expressions
   lakatos.protocols     the published four-plug contract + mechanical validators
                         + the check-scope tags (exhaustive / sampled / decider_test)
   lakatos.proof_kernel  Farkas certificate kernel (needs sympy, an optional

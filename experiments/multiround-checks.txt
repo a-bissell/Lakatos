@@ -1,0 +1,12 @@
+﻿width 2 replayed 7
+width 3 replayed 8
+width 4 replayed 8
+pair digit-equal stride-2 (lens=radix) (3, 4) first return 3 transition checks 290304
+pair digit-equal stride-2 (lens=radix) (5, 2) first return 5 transition checks 9920
+pair digit-equal stride-2 (lens=radix) (6, 2) first return 2 transition checks 16128
+N=15, b=2, rounds=4 {'orders': ((0, 1), (0, 1), (0, 1), (0, 1)), 'tracked': (0, 2), 'before': (2, 1), 'after': (1, 1), 'expected': (2, 1)}
+pair digit-equal stride-3 (lens=radix) (3, 4) first return 3 transition checks 290304
+pair digit-equal stride-3 (lens=radix) (5, 2) first return 5 transition checks 9920
+pair digit-equal stride-3 (lens=radix) (6, 2) first return 3 transition checks 24192
+N=15, b=2, rounds=4 {'orders': ((0, 1), (0, 1), (0, 1), (0, 1)), 'tracked': (0, 2), 'before': (2, 0, 1), 'after': (2, 0, 0), 'expected': (2, 0, 1)}
+MULTIROUND ACCEPTANCE PASS

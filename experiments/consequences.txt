@@ -1,0 +1,19 @@
+﻿base-3 pair agreement sets ((0, 1), (0, 2), (1, 2)) determine the quantity on all 17550 ordered triples at N=27; transport 'cycle-left' commutes with simultaneous rotation (103 classes) [sample scope: exhaustive]
+sample_scope ABSTAIN
+transport NOT_MATCHED
+transport NOT_MATCHED
+N NOT_MATCHED
+N NOT_MATCHED
+radix NOT_MATCHED
+quantity NOT_MATCHED
+baseline {'enumerated': 205, 'constant': 0, 'failed': 201, 'duplicate': 1, 'implied': [('pair digit-equal count (lens=radix) | fixed', 'pair digit-equal tuple (lens=radix) | cycle-left'), ('pair digit-equal sum-mod (lens=radix) | fixed', 'pair digit-equal count (lens=radix) | fixed')], 'kept': 1} pilot seconds=0.0178
+weighted {'enumerated': 330, 'constant': 0, 'failed': 325, 'duplicate': 2, 'implied': [('pair digit-equal count (lens=radix) | fixed', 'pair digit-equal tuple (lens=radix) | cycle-left'), ('pair digit-equal sum-mod (lens=radix) | fixed', 'pair digit-equal count (lens=radix) | fixed')], 'kept': 1} pilot seconds=0.0406
+pair digit-equal weighted-profile (lens=radix) cycle-left 10932 LibraryInvariant
+modular {'enumerated': 580, 'constant': 0, 'failed': 570, 'duplicate': 6, 'implied': [('pair digit-equal count (lens=radix) | fixed', 'pair digit-equal tuple (lens=radix) | cycle-left'), ('pair digit-equal sum-mod (lens=radix) | fixed', 'pair digit-equal count (lens=radix) | fixed'), ('pair digit-equal steps-mod-2 (lens=radix) | cycle-left', 'pair digit-equal tuple (lens=radix) | cycle-left')], 'kept': 1} pilot seconds=0.0681
+pair digit-equal sum-mod-2 (lens=radix) fixed 10932 LibraryInvariant
+pair digit-equal steps-mod-2 (lens=radix) cycle-left 10932 LibraryInvariant
+pair digit-equal sum-mod-3 (lens=radix) fixed 10932 LibraryInvariant
+pair digit-equal steps-mod-3 (lens=radix) cycle-left 10932 LibraryInvariant
+pair digit-equal sum-mod-5 (lens=radix) fixed 10932 LibraryInvariant
+pair digit-equal steps-mod-5 (lens=radix) cycle-left 10932 LibraryInvariant
+CONSEQUENCE ACCEPTANCE PASS

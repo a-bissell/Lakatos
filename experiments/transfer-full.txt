@@ -1,0 +1,53 @@
+﻿check_all: 49 checks, 4 workers (slow tier included)
+
+  PASS     0.7s  lakatos package ledgers
+  PASS     0.1s  lakatos module ledgers (dotted -m form, warning-free)
+  PASS     0.1s  domains/cards wiring
+  PASS     0.0s  deck_sim harness
+  PASS     1.5s  engine dry run (12 acceptance rows)
+  PASS     2.5s  former acceptance (no-hints, ladder, cross-cert)
+  PASS     1.9s  generator v1 metric
+  PASS     9.8s  invariant search acceptance (theorem #2 blind)
+  PASS     0.2s  oracle audit
+  PASS     0.8s  invariant consequences and aggregate pilots
+  PASS     1.7s  multi-round invariant discovery
+  PASS     3.2s  restricted gather permutations
+  PASS     2.4s  gather restriction repair and replay
+  PASS     0.1s  repair vocabulary limit
+  PASS     1.3s  automatic vocabulary expansion
+  PASS     3.8s  cross-radix transfer
+  PASS     6.6s  library-known audit
+  PASS     0.0s  provenance audit
+  PASS    24.1s  three-card invariant comparison
+  PASS    99.6s  refuter battery (whole library)
+  PASS     1.6s  proof #1 general-b law (C1-C10)
+  PASS     3.2s  proof #2 conservation (D1-D8)
+  PASS     0.7s  proof #3 largest-first (E1-E8)
+  PASS     0.0s  tricks/t2_27_center.py
+  PASS     0.0s  tricks/t3_gergonne_any_number.py
+  PASS     0.0s  tricks/t4_center_digitsum_force.py
+  PASS     0.0s  tricks/t5_radix4_down_under.py
+  PASS     0.1s  tricks/t6_radix_law.py
+  PASS     0.0s  tricks/t7_spell_your_card.py
+  PASS     0.2s  tricks/t8_mixed_radix_52.py
+  PASS     0.8s  tricks/t9_gilbreath.py
+  PASS     0.0s  tricks/t10_merged_digitsum.py
+  PASS     1.2s  tricks/t11_gilbreath_suit_divination.py
+  PASS     0.0s  tricks/t12_spell_48.py
+  PASS     0.1s  tricks/t13_josephus_packet.py
+  PASS     0.3s  tricks/t14_size_characterization.py
+  PASS     0.1s  tricks/t15_uneven_adaptive.py
+  PASS     5.0s  tricks/t16_double_reveal.py
+  PASS     5.9s  tricks/t17_small_double_reveal.py
+  PASS     0.1s  tricks/t18_fixed_vector_acaan.py
+  PASS     0.2s  tricks/t19_acaan_closed_form.py
+  PASS     0.4s  tricks/t20_universal_radix_law.py
+  PASS     0.5s  tricks/t21_four_pile_law.py
+  PASS     1.1s  tricks/t22_general_b_law.py
+  PASS     0.1s  tricks/t23_six_pile_buckets.py
+  PASS     1.8s  tricks/t24_abstract_packets.py
+  PASS     2.1s  tricks/t25_former_rederivation.py
+  PASS     1.1s  tricks/t26_reversed_rest_acaan.py
+  PASS    10.0s  tricks/t27_invariant_rediscovery.py
+
+CHECK ALL PASS (49/49, 108s wall)

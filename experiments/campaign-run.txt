@@ -1,0 +1,26 @@
+﻿cards 2378160 0.397s
+agreement [0, 0, 0, 0] ['0', '0', '0'] ROBUST_CONJECTURE  False
+agreement_parity [0, 0, 0, 0] ['0', '0', '0'] ROBUST_CONJECTURE  False
+gap [7, 25, 79, 241] ['-2', '1', '0'] ROBUST_CONJECTURE  True
+gap_squared [63, 675, 6399, 58563] ['0', '-2', '1'] ROBUST_CONJECTURE repaired True
+circular_gap [3, 9, 27, 81] ['0', '1/3', '0'] ROBUST_CONJECTURE  True
+minimum [7, 25, 79, 241] ['-2', '1', '0'] ROBUST_CONJECTURE  True
+maximum [7, 25, 79, 241] ['-2', '1', '0'] ROBUST_CONJECTURE  True
+sum [12, 48, 156, 480] ['-6', '2', '0'] ROBUST_CONJECTURE  True
+product [56, 650, 6320, 58322] ['2', '-3', '1'] ROBUST_CONJECTURE repaired True
+sum_squares [104, 1292, 12632, 116636] ['-4', '-6', '2'] ROBUST_CONJECTURE repaired True
+xor [12, 30, 126, 254] ['45/8', '11/18', '7/648'] REFUTED repaired True
+gcd [7, 25, 79, 241] ['-2', '1', '0'] ROBUST_CONJECTURE  True
+graphs 1598256 2.685s
+edges [0, 0, 0, 0] ['0', '0', '0'] ROBUST_CONJECTURE  False
+wedges [0, 0, 0, 0] ['0', '0', '0'] ROBUST_CONJECTURE  False
+triangles [0, 1, 2, 3] ['-4', '1', '0'] ROBUST_CONJECTURE  True
+independent_triples [0, 1, 2, 3] ['-4', '1', '0'] ROBUST_CONJECTURE  True
+connected [0, 1, 1, 1] ['-14', '11/2', '-1/2'] REFUTED repaired True
+components [0, 1, 1, 1] ['-14', '11/2', '-1/2'] REFUTED repaired True
+cycles4 [0, 2, 6, 10] ['12', '-7', '1'] REFUTED repaired True
+cliques4 [0, 0, 1, 3] ['10', '-9/2', '1/2'] ROBUST_CONJECTURE repaired False
+induced_cycles4 [0, 2, 6, 11] ['12', '-7', '1'] REFUTED repaired True
+independent4 [0, 0, 1, 3] ['10', '-9/2', '1/2'] ROBUST_CONJECTURE repaired False
+paths4 [0, 2, 6, 10] ['12', '-7', '1'] REFUTED repaired True
+diamonds [0, 0, 3, 7] ['30', '-27/2', '3/2'] REFUTED repaired False

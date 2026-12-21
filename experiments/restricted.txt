@@ -1,0 +1,118 @@
+﻿enumerated 521 nonconstant 521
+all returns 28 universal matches 28 restriction dependent 0 deck reset None distinct before reset 0
+cyclic returns 99 universal matches 28 restriction dependent 71 deck reset None distinct before reset 19
+  2 pair position diff mod k (lens=2) NOT_MATCHED
+  4 pair digit-diff count (lens=4) NOT_MATCHED
+  4 pair digit-diff tuple (lens=4) NOT_MATCHED
+  4 pair digit-diff sorted (lens=4) NOT_MATCHED
+  4 pair digit-diff sum-mod (lens=4) NOT_MATCHED
+  4 pair digit-diff weighted (lens=4) NOT_MATCHED
+  1 pair digit-diff sum-mod-2 (lens=4) NOT_MATCHED
+  4 pair digit-diff sum-mod-3 (lens=4) NOT_MATCHED
+  4 pair digit-diff steps-mod-3 (lens=4) NOT_MATCHED
+  4 pair digit-diff sum-mod-5 (lens=4) NOT_MATCHED
+  4 pair digit-diff steps-mod-5 (lens=4) NOT_MATCHED
+  1 pair digit-circular count (lens=4) NOT_MATCHED
+  2 pair digit-circular tuple (lens=4) NOT_MATCHED
+  1 pair digit-circular sorted (lens=4) NOT_MATCHED
+  2 pair digit-circular weighted (lens=4) NOT_MATCHED
+  1 pair digit-circular sum-mod-3 (lens=4) NOT_MATCHED
+  2 pair digit-circular steps-mod-3 (lens=4) NOT_MATCHED
+  2 pair digit-circular steps-mod-5 (lens=4) NOT_MATCHED
+  4 pair position diff mod k (lens=4) NOT_MATCHED
+reversal returns 170 universal matches 28 restriction dependent 142 deck reset None distinct before reset 28
+  1 card digits sum-mod (lens=2) NOT_MATCHED
+  1 pair digit-equal count (lens=2) NOT_MATCHED
+  2 pair digit-equal tuple (lens=2) NOT_MATCHED
+  1 pair digit-equal sum-mod (lens=2) NOT_MATCHED
+  2 pair digit-equal weighted (lens=2) NOT_MATCHED
+  2 pair digit-equal steps-mod-2 (lens=2) NOT_MATCHED
+  1 pair digit-equal sum-mod-3 (lens=2) NOT_MATCHED
+  1 pair digit-equal stride-2 (lens=2) NOT_MATCHED
+  2 pair digit-equal stride-3 (lens=2) NOT_MATCHED
+  2 pair position diff mod k (lens=2) NOT_MATCHED
+  1 pair digit-diff sum-mod-2 (lens=4) NOT_MATCHED
+  1 pair digit-gap count (lens=4) NOT_MATCHED
+  2 pair digit-gap tuple (lens=4) NOT_MATCHED
+  1 pair digit-gap sorted (lens=4) NOT_MATCHED
+  1 pair digit-gap sum-mod (lens=4) NOT_MATCHED
+  2 pair digit-gap weighted (lens=4) NOT_MATCHED
+  1 pair digit-gap sum-mod-3 (lens=4) NOT_MATCHED
+  2 pair digit-gap steps-mod-3 (lens=4) NOT_MATCHED
+  1 pair digit-gap sum-mod-5 (lens=4) NOT_MATCHED
+  2 pair digit-gap steps-mod-5 (lens=4) NOT_MATCHED
+  1 pair digit-circular count (lens=4) NOT_MATCHED
+  2 pair digit-circular tuple (lens=4) NOT_MATCHED
+  1 pair digit-circular sorted (lens=4) NOT_MATCHED
+  2 pair digit-circular weighted (lens=4) NOT_MATCHED
+  1 pair digit-circular sum-mod-3 (lens=4) NOT_MATCHED
+  2 pair digit-circular steps-mod-3 (lens=4) NOT_MATCHED
+  2 pair digit-circular steps-mod-5 (lens=4) NOT_MATCHED
+  1 triple orientation sum NOT_MATCHED
+even returns 29 universal matches 28 restriction dependent 1 deck reset None distinct before reset 1
+  1 triple orientation sum NOT_MATCHED
+fixed returns 521 universal matches 28 restriction dependent 493 deck reset 4 distinct before reset 31
+  1 card digits sum-mod (lens=2) NOT_MATCHED
+  2 card digits steps-mod-2 (lens=2) NOT_MATCHED
+  1 pair digit-equal count (lens=2) NOT_MATCHED
+  2 pair digit-equal tuple (lens=2) NOT_MATCHED
+  1 pair digit-equal sum-mod (lens=2) NOT_MATCHED
+  2 pair digit-equal weighted (lens=2) NOT_MATCHED
+  2 pair digit-equal steps-mod-2 (lens=2) NOT_MATCHED
+  1 pair digit-equal sum-mod-3 (lens=2) NOT_MATCHED
+  1 pair digit-equal stride-2 (lens=2) NOT_MATCHED
+  2 pair digit-equal stride-3 (lens=2) NOT_MATCHED
+  2 pair position gap (lens=2) NOT_MATCHED
+  2 pair position diff mod k (lens=2) NOT_MATCHED
+  2 card digits sum-mod-2 (lens=4) NOT_MATCHED
+  1 pair digit-diff sum-mod-2 (lens=4) NOT_MATCHED
+  1 pair digit-gap count (lens=4) NOT_MATCHED
+  2 pair digit-gap tuple (lens=4) NOT_MATCHED
+  1 pair digit-gap sorted (lens=4) NOT_MATCHED
+  1 pair digit-gap sum-mod (lens=4) NOT_MATCHED
+  2 pair digit-gap weighted (lens=4) NOT_MATCHED
+  1 pair digit-gap sum-mod-3 (lens=4) NOT_MATCHED
+  2 pair digit-gap steps-mod-3 (lens=4) NOT_MATCHED
+  1 pair digit-gap sum-mod-5 (lens=4) NOT_MATCHED
+  2 pair digit-gap steps-mod-5 (lens=4) NOT_MATCHED
+  1 pair digit-circular count (lens=4) NOT_MATCHED
+  2 pair digit-circular tuple (lens=4) NOT_MATCHED
+  1 pair digit-circular sorted (lens=4) NOT_MATCHED
+  2 pair digit-circular weighted (lens=4) NOT_MATCHED
+  1 pair digit-circular sum-mod-3 (lens=4) NOT_MATCHED
+  2 pair digit-circular steps-mod-3 (lens=4) NOT_MATCHED
+  2 pair digit-circular steps-mod-5 (lens=4) NOT_MATCHED
+  1 triple orientation sum NOT_MATCHED
+alternating returns 521 universal matches 28 restriction dependent 493 deck reset 4 distinct before reset 28
+  1 card digits sum-mod (lens=2) NOT_MATCHED
+  1 pair digit-equal count (lens=2) NOT_MATCHED
+  2 pair digit-equal tuple (lens=2) NOT_MATCHED
+  1 pair digit-equal sum-mod (lens=2) NOT_MATCHED
+  2 pair digit-equal weighted (lens=2) NOT_MATCHED
+  2 pair digit-equal steps-mod-2 (lens=2) NOT_MATCHED
+  1 pair digit-equal sum-mod-3 (lens=2) NOT_MATCHED
+  1 pair digit-equal stride-2 (lens=2) NOT_MATCHED
+  2 pair digit-equal stride-3 (lens=2) NOT_MATCHED
+  2 pair position diff mod k (lens=2) NOT_MATCHED
+  1 pair digit-diff sum-mod-2 (lens=4) NOT_MATCHED
+  1 pair digit-gap count (lens=4) NOT_MATCHED
+  2 pair digit-gap tuple (lens=4) NOT_MATCHED
+  1 pair digit-gap sorted (lens=4) NOT_MATCHED
+  1 pair digit-gap sum-mod (lens=4) NOT_MATCHED
+  2 pair digit-gap weighted (lens=4) NOT_MATCHED
+  1 pair digit-gap sum-mod-3 (lens=4) NOT_MATCHED
+  2 pair digit-gap steps-mod-3 (lens=4) NOT_MATCHED
+  1 pair digit-gap sum-mod-5 (lens=4) NOT_MATCHED
+  2 pair digit-gap steps-mod-5 (lens=4) NOT_MATCHED
+  1 pair digit-circular count (lens=4) NOT_MATCHED
+  2 pair digit-circular tuple (lens=4) NOT_MATCHED
+  1 pair digit-circular sorted (lens=4) NOT_MATCHED
+  2 pair digit-circular weighted (lens=4) NOT_MATCHED
+  1 pair digit-circular sum-mod-3 (lens=4) NOT_MATCHED
+  2 pair digit-circular steps-mod-3 (lens=4) NOT_MATCHED
+  2 pair digit-circular steps-mod-5 (lens=4) NOT_MATCHED
+  1 triple orientation sum NOT_MATCHED
+card digits sum-mod (lens=2) preserved by [(0, 1, 2, 3), (0, 2, 1, 3), (3, 1, 2, 0), (3, 2, 1, 0)]
+pair digit-gap count (lens=radix) preserved by [(0, 1, 2, 3), (3, 2, 1, 0)]
+pair digit-circular count (lens=radix) preserved by [(0, 1, 2, 3), (0, 3, 2, 1), (1, 0, 3, 2), (1, 2, 3, 0), (2, 1, 0, 3), (2, 3, 0, 1), (3, 0, 1, 2), (3, 2, 1, 0)]
+triple orientation sum preserved by [(0, 1, 2, 3), (0, 2, 3, 1), (0, 3, 1, 2), (1, 0, 3, 2), (1, 2, 0, 3), (1, 3, 2, 0), (2, 0, 1, 3), (2, 1, 3, 0), (2, 3, 0, 1), (3, 0, 2, 1), (3, 1, 0, 2), (3, 2, 1, 0)]

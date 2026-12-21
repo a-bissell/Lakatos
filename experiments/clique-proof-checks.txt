@@ -1,0 +1,7 @@
+﻿Verified against frozen expression ['choose', ['-', 'N', 4], ['-', 'k', 2]]
+Local polynomial identities 4 contact masks checked 64
+Both signed aggregate bounds and both uniform extensions verified
+Rejected 12 mutants
+Direct signed construction checks 154 N=4..14, k=3..N
+Generator replay and edit controls PASS
+CLIQUE CERTIFICATE PASS

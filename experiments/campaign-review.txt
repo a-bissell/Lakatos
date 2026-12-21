@@ -1,0 +1,11 @@
+﻿Card controls {'total': 8, 'by_family': {'LibraryInvariant': 8}, 'needs_review': 0}
+Circular gap arithmetic checks 427518 pile lengths 1..30 and 81
+Graph controls {'total': 2, 'by_family': {'DegreePreservation': 2}, 'needs_review': 0}
+Graph independent motif recount 4 4 [0, 0, 0, 0]
+Graph independent motif recount 5 64 [1, 1, 0, 0]
+Graph independent motif recount 6 2048 [2, 2, 1, 1]
+Graph independent motif recount 7 131072 [3, 3, 3, 3]
+Degree-signature witnesses {'triangles': {'n': 6, 'degrees': (2, 2, 2, 1, 2, 1), 'starts': (1681, 1801), 'changes': (0, 1)}, 'independent_triples': {'n': 6, 'degrees': (2, 2, 2, 1, 2, 1), 'starts': (1681, 1801), 'changes': (0, 1)}, 'independent4': {'n': 7, 'degrees': (2, 2, 2, 1, 2, 1, 0), 'starts': (6417, 6665), 'changes': (0, 1)}, 'cliques4': {'n': 7, 'degrees': (3, 2, 3, 1, 3, 3, 1), 'starts': (276785, 277529), 'changes': (0, 1)}}
+Equal-degree non-switch control 3 40 0 bound 8
+Equal-degree non-switch control 4 30 0 bound 28
+CAMPAIGN REVIEW PASS

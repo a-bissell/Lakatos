@@ -4,10 +4,10 @@
     python3 check_all.py            fast tier: every ledger that runs in
                                     seconds (engine, former, generator, the
                                     audits, the invariant-search ledger, the
-                                    lakatos package, the cards wiring, the
+                                    lakatos package, both domain adapters, the
                                     harness, all 26 tricks)
-    python3 check_all.py --slow     + the slow tier: whole-library battery
-                                    (~2 min) and the three proof scripts
+    python3 check_all.py --slow     + triple comparison, whole-library battery,
+                                    campaigns, discovery and proof scripts
     python3 check_all.py --only t2  run the checks whose name matches
     python3 check_all.py -j 1       run sequentially (default: parallel)
 
@@ -50,6 +50,9 @@ CHECKS = [
       [PY, '-W', 'error::RuntimeWarning', '-m', 'lakatos.oracle'],
       r'unit checks: PASS'),
     C('domains/cards wiring', [PY, '-m', 'domains.cards'], r'wiring: PASS'),
+    C('domains/graphs discovery and transfer',
+      [PY, '-W', 'error::RuntimeWarning', '-m', 'domains.graphs'],
+      r'GRAPH DOMAIN PASS'),
     C('deck_sim harness', [PY, 'deck_sim.py'], r'-> PASS'),
     C('engine dry run (12 acceptance rows)', [PY, 'engine.py'],
       r'ENGINE DRY-RUN PASS'),
@@ -59,11 +62,39 @@ CHECKS = [
     C('invariant search acceptance (theorem #2 blind)',
       [PY, 'invariants_acceptance.py'], r'INVARIANT SEARCH ACCEPTANCE PASS'),
     C('oracle audit', [PY, 'oracle_audit.py'], r'FIXED-VECTOR ACAAN.*PASS'),
+    C('invariant consequences and aggregate pilots',
+      [PY, 'consequence_acceptance.py'], r'CONSEQUENCE ACCEPTANCE PASS'),
+    C('multi-round invariant discovery', [PY, 'multiround_acceptance.py'],
+      r'MULTIROUND ACCEPTANCE PASS'),
+    C('restricted gather permutations', [PY, 'restricted_acceptance.py'],
+      r'RESTRICTED ACCEPTANCE PASS'),
+    C('gather restriction repair and replay', [PY, 'repair_acceptance.py'],
+      r'GATHER REPAIR REPLAY PASS'),
+    C('repair vocabulary limit', [PY, 'reset_repair.py'],
+      r'RESET REPAIR REPLAY PASS'),
+    C('automatic vocabulary expansion', [PY, 'expansion_acceptance.py'],
+      r'VOCABULARY EXPANSION PASS'),
+    C('cross-radix transfer', [PY, 'transfer_acceptance.py'],
+      r'CROSS-RADIX TRANSFER PASS'),
+    C('minimum distinguishing experiment', [PY, 'selection_acceptance.py'],
+      r'EXPERIMENT SELECTION PASS'),
     C('library-known audit', [PY, 'library_known_audit.py'],
       r'ACCEPTANCE PASS'),
     C('provenance audit', [PY, 'provenance_audit.py'],
       r'PROVENANCE AUDIT PASS'),
     # slow tier
+    C('general clique bound and signed constructions', [PY, 'proof_clique.py'],
+      r'CLIQUE CERTIFICATE PASS', slow=True),
+    C('clique discovery replay', [PY, 'clique_discovery.py'],
+      r'CLIQUE DISCOVERY PASS', slow=True),
+    C('held-out clique validation', [PY, 'clique_validation.py'],
+      r'CLIQUE VALIDATION REPLAY PASS', slow=True),
+    C('controlled campaign replay', [PY, 'campaign.py'],
+      r'CAMPAIGN REPLAY PASS', slow=True),
+    C('independent campaign checks', [PY, 'campaign_review.py'],
+      r'CAMPAIGN REVIEW PASS', slow=True),
+    C('three-card invariant comparison', [PY, 'triple_acceptance.py'],
+      r'TRIPLE ACCEPTANCE PASS', slow=True),
     C('refuter battery (whole library)', [PY, 'refuter_battery.py'],
       r'BATTERY PASS', slow=True),
     C('proof #1 general-b law (C1-C10)', [PY, 'proof.py'],

@@ -1,9 +1,16 @@
 # Lakatos Engine
 
-A derive-and-verify system for self-working card tricks, and an engine
-that automates the derivation loop with its skepticism built in.
+[Development roadmap](ROADMAP.md) · [Reproduce the baseline](experiments/README.md) · [Task queue](tasks.md)
 
-The project has one rule: nothing counts as working unless `verify()`
+[Phase 5 controlled campaigns](experiments/campaign.md) · [Bounds and derivations](experiments/campaign-arguments.md)
+
+[Phase 6 — Learning the general clique bound](experiments/clique-discovery.md) · [Proof and certificate](PROOF_clique.md)
+
+Lakatos generates conjectures, tests them against counterexamples and
+repairs them in two domains, self-working card tricks and
+[finite simple graphs](experiments/graphs.md).
+
+For cards, nothing counts as working unless `verify()`
 in [deck_sim.py](deck_sim.py) passes over the **entire** free-choice
 domain — every thinkable card, every namable number, every possible
 shuffle in the claimed range. Correctness is decided by the harness,
@@ -11,9 +18,14 @@ never by an argument about the procedure. Everything else in the repo
 exists to keep that rule honest at scale: recognizers so rediscoveries
 cannot pose as novelties, adversarial batteries so narrow testing
 cannot pose as robustness, provenance logs so unsearched claims cannot
-pose as new, and a proof layer for the one result that earned it.
+pose as new, and a proof layer for symbolic certificates.
 
 ## Headline results
+
+The [graph adapter](domains/graphs/) recovered the degree-sum identity
+from 12 graphs. It checked six quantities preserved by two-edge switches
+and found five-vertex counterexamples to three others. See the
+[transfer report](experiments/graphs.md) for the bounds and controls.
 
 - **The general-b radix law** (THEOREM,
   [PROOF.md](PROOF.md)): dealing N cards into b piles and gathering
@@ -90,10 +102,11 @@ every instance test declares whether it checked the entire free-choice
 domain at each parameter point, undeclared counts as sampled, and only
 exhaustive tests can earn `ROBUST_CONJECTURE`. Tests built through the
 domain's Decider carry the exhaustive tag by construction. The refuter
-cannot promote anything to THEOREM; only a proof artifact can, and three
-entries hold one: the general-b law, the two-card conservation law,
+cannot promote anything to THEOREM. Three card entries have proof
+artifacts, covering the general-b law, the two-card conservation law,
 and the largest-first ACAAN (a reflection conjugate of the first,
-[PROOF_reversed_rest.md](PROOF_reversed_rest.md)). Design notes for
+[PROOF_reversed_rest.md](PROOF_reversed_rest.md)). The graph domain
+has a [checked clique-change certificate](PROOF_clique.md). Design notes for
 the oracle/refuter layer are in
 [ENGINE.md](ENGINE.md); the full history of the engine build is in
 [CAPSTONE.md](CAPSTONE.md).
@@ -104,6 +117,8 @@ the oracle/refuter layer are in
 |---|---|
 | [lakatos/](lakatos/) | the domain-agnostic engine, pip-installable with zero dependencies: schedule, fitter, oracle policy, refuter + status ladder, loop, four-plug contract, Farkas proof kernel (`[proof]` extra) |
 | [domains/cards/](domains/cards/) | the card domain's wiring of the four plugs (Decider, recognizers, candidate source, parameter signature) |
+| [domains/graphs/](domains/graphs/) | Labeled graph enumeration, count fitting, two-edge switches, recognition and repair |
+| [clique_discovery.py](clique_discovery.py) / [clique_validation.py](clique_validation.py) | [Generalizing across clique sizes and testing held-out graphs](experiments/clique-discovery.md) |
 | [FRAMEWORK.md](FRAMEWORK.md) | the lakatos/domains split: the principle, the plugs, the migration record, the admissibility test for a second domain |
 | [deck_sim.py](deck_sim.py) | simulator + `verify()`/`verify_prop()` harness (ground truth) |
 | [tricks/](tricks/) | 26 runnable proofs, t2–t27; each prints its own verification ledger |
@@ -111,27 +126,38 @@ the oracle/refuter layer are in
 | [PROOF.md](PROOF.md) / [proof.py](proof.py) | theorem #1 (general-b law) and its machine checks |
 | [PROOF_conservation.md](PROOF_conservation.md) / [proof_conservation.py](proof_conservation.py) | theorem #2 (two-card conservation) |
 | [PROOF_reversed_rest.md](PROOF_reversed_rest.md) / [proof_rr.py](proof_rr.py) | theorem #3 (largest-first ACAAN, via reflection conjugacy) |
+| [PROOF_clique.md](PROOF_clique.md) / [proof_clique.py](proof_clique.py) | Sharp clique-change bound and both attaining constructions |
 | [PROVENANCE.md](PROVENANCE.md) / [provenance_audit.py](provenance_audit.py) | literature search records and the audit that enforces them |
 | [HOWTO.md](HOWTO.md) | human performance protocols for the ACAAN family |
 | [HOWTO_double_reveal.md](HOWTO_double_reveal.md) | performance protocol for the 11-card two-spectator double reveal |
 | [trainer.html](trainer.html) | browser trainer for the ACAAN family: a JS port of the simulator and the general law, with an in-page self-test over every (card, number) case of all four human forms |
 | [invariants.py](invariants.py) / [invariants_acceptance.py](invariants_acceptance.py) | generator schema v2 (invariant search) and its blind retrodiction ledger for theorem #2 |
-| [check_all.py](check_all.py) | the whole green bar in one command (`--slow` adds the battery and proofs) |
+| [triple_acceptance.py](triple_acceptance.py) | [Three-card experiment](experiments/triples.md) and independent check |
+| [consequence_acceptance.py](consequence_acceptance.py) | [Oracle controls, weighted sums and modular relationships](experiments/consequences.md) |
+| [multiround.py](multiround.py) / [multiround_acceptance.py](multiround_acceptance.py) | [First returns, period checks and full-cycle reachability](experiments/multiround.md) |
+| [restricted.py](restricted.py) / [restricted_acceptance.py](restricted_acceptance.py) | [Restricted gathers, independent checks and counterexamples](experiments/restricted.md) |
+| [gather_repair.py](gather_repair.py) / [repair_acceptance.py](repair_acceptance.py) | [Counterexample-guided gather repair and replay](experiments/repair.md) |
+| [reset_repair.py](reset_repair.py) | [Detecting a restriction outside the repair vocabulary](experiments/reset-repair.md) |
+| [reset_expansion.py](reset_expansion.py) / [expansion_acceptance.py](expansion_acceptance.py) | [Learning reset predicates from simulator queries](experiments/expansion.md) |
+| [radix_transfer.py](radix_transfer.py) / [transfer_acceptance.py](transfer_acceptance.py) | [Testing a frozen four-pile rule on three, five and six piles](experiments/radix-transfer.md) |
+| [active_reset.py](active_reset.py) / [selection_acceptance.py](selection_acceptance.py) | [Choosing the smallest distinguishing reset experiment](experiments/active-reset.md) |
+| [check_all.py](check_all.py) | the whole green bar in one command (`--slow` adds the triple comparison, battery and proofs) |
 | [tasks.md](tasks.md) | queue, budgets, and backlog |
 | [files/agent_prompt.md](files/agent_prompt.md) | the original project spec |
 
 ## Running the checks
 
-Everything is plain Python 3; [proof.py](proof.py) additionally needs
-`sympy`. Each module runs its unit checks at import and prints a
-ledger when executed directly. One command runs the whole green bar:
+The graph ledger uses only Python's standard library and the local engine.
+Run it from the repository root with `python -m domains.graphs`.
+The proof checks additionally need `sympy`. Run the combined suite with
+the following commands.
 
 ```bash
 python3 check_all.py           # fast tier: every ledger + all tricks (~30s)
 ```
 
 ```bash
-python3 check_all.py --slow    # + battery and the three proofs (~2 min wall)
+python3 check_all.py --slow    # + campaigns, battery, discovery and proofs
 ```
 
 A check passes only if the script exits 0 and prints its own PASS

@@ -1,0 +1,12 @@
+﻿binary parity 16 cards, preserving orders [(0, 1, 2, 3), (0, 2, 1, 3), (3, 1, 2, 0), (3, 2, 1, 0)]
+binary parity 64 cards, preserving orders [(0, 1, 2, 3), (0, 2, 1, 3), (3, 1, 2, 0), (3, 2, 1, 0)]
+binary parity 256 cards, preserving orders [(0, 1, 2, 3), (0, 2, 1, 3), (3, 1, 2, 0), (3, 2, 1, 0)]
+cyclic packet 16 piles 4 cases 960 outside-family witness ((0, 1, 3, 2), (0, 2), 2, 1)
+cyclic packet 64 piles 4 cases 16128 outside-family witness ((0, 1, 3, 2), (0, 2), 2, 1)
+cyclic packet 125 piles 5 cases 77500 outside-family witness ((0, 1, 2, 4, 3), (0, 3), 2, 1)
+reversal packet 16 piles 4 cases 480 outside-family witness ((0, 1, 3, 2), (0, 2), 2, 3)
+reversal packet 64 piles 4 cases 8064 outside-family witness ((0, 1, 3, 2), (0, 2), 2, 3)
+reversal packet 125 piles 5 cases 31000 outside-family witness ((0, 1, 2, 4, 3), (0, 3), 3, 4)
+even packet 16 piles 4 cases 40320 outside-family witness ((0, 1, 3, 2), (0, 1, 2), 1, -1)
+even packet 64 piles 4 cases 2999808 outside-family witness ((0, 1, 3, 2), (0, 1, 2), 1, -1)
+RESTRICTED ACCEPTANCE PASS

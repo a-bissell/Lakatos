@@ -15,7 +15,8 @@ GRAMMAR of quantities, and it enumerates:
                (equal / less / difference mod k / sum mod k) aggregated by
                count, tuple, sorted tuple, or sum mod k; position-level
                features (order, gap, residues). Arity one (a single tracked
-               card) and arity two (a pair).
+               card) and arity two (a pair). Optional triples measure
+               the number of distinct digits in each column.
   transports   how the quantity is allowed to change per round: fixed, or
                for tuple-valued quantities a cyclic shift left/right or a
                reversal. A claim is (quantity, transport):
@@ -120,7 +121,7 @@ TUPLE_ONLY = ('cycle-left', 'cycle-right', 'reverse')
 
 
 class Quantity:
-    """A named function of one or two positions. `fn(pos_tuple, ctx)` where
+    """A named function of tracked positions. `fn(pos_tuple, ctx)` where
     ctx = dict(N, k, w, D) and D[p] = digits of p in base k, width w."""
 
     def __init__(self, name, arity, lens, fn, tuple_valued=False):
@@ -131,29 +132,66 @@ class Quantity:
         return b if self.lens == 'radix' else self.lens
 
 
-def quantities():
+def weighted_profile(vec, k):
+    """Linear weights 1..w, once per cyclic starting index."""
+    return tuple(sum((j + 1) * vec[(start + j) % len(vec)]
+                     for j in range(len(vec))) for start in range(len(vec)))
+
+
+def extra_aggregates(weighted, modular):
+    out = []
+    if weighted:
+        out.extend([('weighted', lambda v, k: sum(i*x for i, x in enumerate(v, 1)), False),
+                    ('weighted-profile', weighted_profile, True)])
+    if modular:
+        for mod in (2, 3, 5):
+            out.append((f'sum-mod-{mod}', lambda v, k, d=mod: sum(v) % d, False))
+            out.append((f'steps-mod-{mod}', lambda v, k, d=mod: tuple(
+                (v[(i+1) % len(v)] - x) % d for i, x in enumerate(v)), True))
+    return out
+
+
+def quantities(*, triples=False, weighted=False, modular=False, strides=(),
+               distances=False):
     qs = []
+    aggregates = [(name, fn, name == 'tuple') for name, fn in AGGREGATES.items()]
+    aggregates.extend(extra_aggregates(weighted, modular))
+    relations = dict(RELATIONS)
+    if distances:
+        relations['gap'] = lambda u, v, k: abs(u - v)
+        relations['circular'] = lambda u, v, k: min(abs(u - v), k - abs(u - v))
+    for step in strides:
+        aggregates.append((f'stride-{step}', lambda v, k, d=step:
+                           tuple(sum(v[i::d]) for i in range(d)), True))
     for lens in LENSES:
         L = f'lens={lens}'
+        if triples:
+            for agg, A, is_tuple in aggregates:
+                qs.append(Quantity(
+                    f'triple distinct {agg} ({L})', 3, lens,
+                    lambda ps, c, A=A: A(
+                        [len(set(col)) for col in zip(*(c['D'][p] for p in ps))],
+                        c['k']),
+                    tuple_valued=is_tuple))
         # arity 1: the digit vector itself, and its aggregates
-        for agg, A in AGGREGATES.items():
+        for agg, A, is_tuple in aggregates:
             qs.append(Quantity(
                 f'card digits {agg} ({L})', 1, lens,
                 (lambda A: lambda ps, c: A(c['D'][ps[0]], c['k']))(A),
-                tuple_valued=(agg == 'tuple')))
+                tuple_valued=is_tuple))
         qs.append(Quantity(f'card position mod k ({L})', 1, lens,
                            lambda ps, c: ps[0] % c['k']))
         qs.append(Quantity(f'card position div k ({L})', 1, lens,
                            lambda ps, c: ps[0] // c['k']))
         # arity 2: per-digit relations, aggregated
-        for rel, R in RELATIONS.items():
-            for agg, A in AGGREGATES.items():
+        for rel, R in relations.items():
+            for agg, A, is_tuple in aggregates:
                 qs.append(Quantity(
                     f'pair digit-{rel} {agg} ({L})', 2, lens,
                     (lambda R, A: lambda ps, c: A(
                         [R(u, v, c['k']) for u, v in
                          zip(c['D'][ps[0]], c['D'][ps[1]])], c['k']))(R, A),
-                    tuple_valued=(agg == 'tuple')))
+                    tuple_valued=is_tuple))
         qs.append(Quantity(f'pair position order ({L})', 2, lens,
                            lambda ps, c: int(ps[0] < ps[1])))
         qs.append(Quantity(f'pair position gap ({L})', 2, lens,
@@ -165,10 +203,10 @@ def quantities():
     return qs
 
 
-def claims():
+def claims(*, triples=False, weighted=False, modular=False):
     """Every (quantity, transport) the grammar can state."""
     out = []
-    for q in quantities():
+    for q in quantities(triples=triples, weighted=weighted, modular=modular):
         out.append((q, 'fixed'))
         if q.tuple_valued:
             out.extend((q, t) for t in TUPLE_ONLY)
@@ -184,9 +222,7 @@ def context(N, b, q):
 
 
 def tracked(N, arity):
-    if arity == 1:
-        return [(p,) for p in range(N)]
-    return [(p, q) for p in range(N) for q in range(N) if p != q]
+    return list(permutations(range(N), arity))
 
 
 def transport_pow(name, r):
@@ -263,7 +299,7 @@ def _implied(weak, strong):
     return True
 
 
-def pilot(verbose=False):
+def pilot(verbose=False, *, triples=False, weighted=False, modular=False):
     """Returns (kept, report). kept: list of (quantity, transport) that
     survive: non-constant, hold on every pilot config, extensionally
     distinct, and not implied by a stronger survivor. report also lists
@@ -271,7 +307,8 @@ def pilot(verbose=False):
     derived on the way."""
     kept, seen = [], {}
     n_const = n_fail = n_dup = 0
-    for q, t in claims():
+    pool = claims(triples=triples, weighted=weighted, modular=modular)
+    for q, t in pool:
         # constancy over the WHOLE pilot domain (independent of holding)
         if all(len(set(_values(q, b ** m, b))) == 1 for m, b in PILOT):
             n_const += 1
@@ -280,7 +317,7 @@ def pilot(verbose=False):
                    for m, b in PILOT):
             n_fail += 1
             continue
-        key = (t, tuple(_partition_key(q, b ** m, b) for m, b in PILOT))
+        key = (q.arity, t, tuple(_partition_key(q, b ** m, b) for m, b in PILOT))
         if key in seen:
             n_dup += 1
             if verbose:
@@ -302,7 +339,7 @@ def pilot(verbose=False):
                 print(f'    implied: {implied[-1][0]}  <=  {implied[-1][1]}')
         else:
             strongest.append(cand)
-    report = dict(enumerated=len(claims()), constant=n_const, failed=n_fail,
+    report = dict(enumerated=len(pool), constant=n_const, failed=n_fail,
                   duplicate=n_dup, implied=implied, kept=len(strongest))
     return strongest, report
 
@@ -391,7 +428,8 @@ def candidates(kept, oracle_ref=(3, 3)):
                 axes=[Axis('m', lo=1, step='increment'), Axis('b', lo=2),
                       Axis('rounds', lo=1, step='increment')],
                 inspiring=[(m, b, 1) for m, b in PILOT],
-                valid=lambda m, b, r: m >= 1 and b >= 2 and r >= 1,
+                valid=lambda m, b, r, ar=q.arity:
+                    m >= 1 and b >= 2 and r >= 1 and b ** m >= ar,
                 cost=(lambda ar: lambda m, b, r:
                       factorial(b) ** r * b ** (ar * m))(q.arity),
                 cap=CAP)))
@@ -407,7 +445,8 @@ def candidates(kept, oracle_ref=(3, 3)):
                 axes=[Axis('N', lo=2), Axis('b', lo=2),
                       Axis('rounds', lo=1, step='increment')],
                 inspiring=[(b ** m, b, 1) for m, b in PILOT],
-                valid=lambda N, b, r: N >= b >= 2 and r >= 1,
+                valid=lambda N, b, r, ar=q.arity:
+                    N >= b >= 2 and r >= 1 and N >= ar,
                 cost=(lambda ar: lambda N, b, r:
                       factorial(b) ** r * N ** ar)(q.arity),
                 cap=CAP)))
@@ -417,11 +456,11 @@ def candidates(kept, oracle_ref=(3, 3)):
 BUDGET = dict(max_candidates=60, max_cases=30_000_000, max_seconds=900.0)
 
 
-def search(blind=True, verbose=True, budget=None):
+def search(blind=True, verbose=True, budget=None, *, triples=False, weighted=False, modular=False):
     """Run the schema through the engine. blind=True: no oracle stage (the
     retrodiction setting). blind=False: the card oracle decides what is
     library-known. Returns (report, pilot_report, kept)."""
-    kept, prep = pilot()
+    kept, prep = pilot(triples=triples, weighted=weighted, modular=modular)
     cands = candidates(kept)
     if blind:
         out = _run_engine(cands, budget=budget or BUDGET, verbose=verbose)

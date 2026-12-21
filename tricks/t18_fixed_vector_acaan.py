@@ -15,11 +15,12 @@ memorizable per target from a 52-row crib (closed form: open, queued).
 import sys
 sys.path.insert(0, '..')
 import importlib.util
+from pathlib import Path
 from itertools import product
 from deck_sim import make_deck, deal_into_piles, gather_position, verify
 
 spec = importlib.util.spec_from_file_location('t15mod',
-                                              't15_uneven_adaptive.py')
+                                              Path(__file__).with_name('t15_uneven_adaptive.py'))
 t15 = importlib.util.module_from_spec(spec)
 sys.modules['t15mod'] = t15
 spec.loader.exec_module(t15)

@@ -1,0 +1,10 @@
+﻿(3, 2, 1) classes 1 paths 64
+(3, 2, 2) classes 7 paths 448
+(3, 2, 3) classes 42 paths 2688
+(2, 3, 1) classes 1 paths 324
+(2, 3, 2) classes 3 paths 2592
+(2, 3, 3) classes 15 paths 18144
+(2, 4, 1) classes 1 paths 9216
+(2, 4, 2) classes 3 paths 138240
+(2, 4, 3) classes 15 paths 1935360
+FULL CYCLE PASS
