@@ -657,3 +657,122 @@ Both `python -X utf8 tools/verify.py fast` and
 `python -X utf8 tools/verify.py wheel` passed on Python 3.9.13 and 3.11.9
 with an installed representation search. No proof claim or proof artifact
 was added.
+
+## Autonomous discovery, Phase 5
+
+### Running a campaign
+
+Run these commands from a clean checkout with Python 3.9 or 3.11. Pick
+unused paths for the database and export directory. Omit `--stop-after` for
+an uninterrupted run. It counts new checkpoints in the current invocation.
+
+```powershell
+python -X utf8 tools/campaign.py start .runs/campaign.db --stop-after 2
+python -X utf8 tools/campaign.py inspect .runs/campaign.db
+python -X utf8 tools/campaign.py resume .runs/campaign.db
+python -X utf8 tools/campaign.py replay .runs/campaign.db
+python -X utf8 tools/campaign.py replay .runs/campaign.db --job persisted
+python -X utf8 tools/campaign.py export .runs/campaign.db --out .runs/report
+```
+
+Open `report.md` in the export directory. Each case links to its definitions,
+evidence, attribution and replay commands for training and scoring. The
+ordered record in `traces.jsonl` includes inputs and rejected candidates.
+If a database moves, use its new path in the commands. Inspection and
+export read completed work even after an interruption. Resume recomputes
+only uncommitted jobs. Replay reruns each selected job using its frozen
+dependencies and compares the complete payload, including event order.
+
+Source fingerprints cover exact bytes. Use the same line endings when
+sharing a database. To reproduce a recording made with LF, use
+`git clone -c core.autocrlf=false` into a new directory. Changing a
+fingerprinted file, registry or policy invalidates resume and replay.
+Documentation alone can change. Start a new database for a changed policy.
+
+### Checkpoints and isolation
+
+SQLite schema 1 commits each job and its progress marker in one transaction.
+A digest chain binds the policy and semantic payloads. Separate checksums
+protect host metrics, which do not affect replay equality. The store checks
+schema, size, order, hashes and stale writers. It detects accidental damage.
+It cannot authenticate a malicious rewrite of the entire database.
+
+The frozen FIFO queue has five development jobs, then five isolated scoring
+jobs. The first synthetic batch supplies up to 16 distinct definitions
+from supported development questions, in order. The next learner receives
+only syntax-checked expressions from that prior. Each occupies a search
+slot. No source ID, score, verdict or witness accompanies it. The controller
+retains the dependency links. No evaluation feeds back into training. The
+controller, Python installation and reviewed worker code remain trusted.
+
+The smoke policy caps each case at 10,000 candidates, 20,000 queries,
+60 seconds, 512 MiB per worker and 16 MiB of worker artifacts. The campaign
+database has a separate 16 MiB cap, excluding temporary SQLite journals.
+Action and packet cost limits are 16 and 32 respectively, depth 8 for both.
+Action evaluation allows 100,000 interpreter steps and 20 agenda rounds.
+Packet evaluation allows 4,096 steps and a 32-step return horizon.
+
+### Gate 5 evidence
+
+The Windows run used clean code `c33dbe359dd3559f27886a10a9cfa4c55b6497ea`.
+The public fixtures are regression data. The graph switch run (seed 11)
+matched edge count, per-vertex degree and triangle sensitivity over
+1,944 transitions. Three-pile program 820 (seed 17) predicted 738/738
+destinations and both return times. It missed all 28 off-family positions.
+
+In the first synthetic run (seed 11), M4 counted related unordered pairs.
+Q21 asked whether that count stayed fixed. Row 2 changed it from zero to
+one. Q22 tested sensitivity. The learner used pre-state predictions to
+choose row 52 from the reserved batch, splitting six hypotheses evenly.
+The count stayed at three. Q23 restricted conservation to states with no
+self-loops (M1 = 0). Its training evidence remains sampled. The independent
+finite check found zero failures in 12 applicable transitions and excluded
+24. Q17 failed validation because its target never changed there.
+
+| Synthetic run | Definitions | Candidates | Training calls | Questions including follow-ups | Unique validated claims | False claims |
+|---|---:|---:|---:|---:|---:|---:|
+| Prior, seed 11 | 478 | 678 | 64 | 27 | 8 | 1 |
+| Fresh, seed 23 | 64 | 155 | 64 | 24 | 8 | 0 |
+| Reuse, seed 23 | 64 | 273 | 64 | 26 | 10 | 0 |
+
+The two seed-23 runs used identical observations and limits. Eight earlier
+definitions entered the reuse run. M182, a count of mutually related
+triples absent from the fresh prefix, became M3. Q15 tested whether it
+could change. Six validation transitions showed a change. The two
+development seeds shared five transitions on four items. Validation used
+three items. Prior construction cost extra, and reuse consumed more
+candidates. One comparison cannot establish a general advantage, blind
+transfer or a theorem.
+
+The local CI smoke, a pause after job two and a forced process exit
+between insert and progress update during job four all yielded identical
+ordered payloads after recovery. The crash retained three completed jobs.
+Python 3.9.13 replayed all ten jobs recorded on 3.11.9. A clean LF clone
+took 5.56 seconds to run and 5.21 seconds to replay, with a peak worker
+of 25,985,024 bytes. The LF and Windows recordings agreed on all events
+and scores. Their different source fingerprints produce different digests.
+
+Both `python -X utf8 tools/verify.py fast` and
+`python -X utf8 tools/verify.py full` passed 289 tests. Fast passed 52/52
+ledger checks. Full passed 63/63 plus all seven additional scripts.
+`python -X utf8 tools/verify.py windows` passed 289 tests and 4/4 ledger
+checks on the LF checkout. `python -X utf8 tools/verify.py wheel` passed
+on Python 3.9.13 and 3.11.9.
+
+### Bounded repetition
+
+`python -X utf8 tools/campaign.py soak .runs/ten --preset ten-minutes`
+repeats the frozen plan in separate databases for 600 seconds, reopening
+each trial and comparing completed digests. It records progress in
+`progress.jsonl`, preserves the last checkpoint and writes `summary.json`.
+The database budget is 1 GiB. The optional day preset uses 86,400 seconds
+and 16 GiB. Run it explicitly with
+`python -X utf8 tools/campaign.py soak .runs/day --preset day`.
+The fast CI step starts and inspects one campaign. The day preset was
+not started.
+
+The local soak ran for 600.016 seconds. All 121 completed trials matched
+the uninterrupted digest. The deadline left three jobs committed in trial
+122. All 122 databases reopened. Resuming a copy of the last database
+reproduced the same ten payloads. Peak worker memory was 25,042,944 bytes
+and the retained databases occupied 20,910,080 bytes.
