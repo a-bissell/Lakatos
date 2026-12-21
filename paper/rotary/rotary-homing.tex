@@ -502,10 +502,11 @@ $r=0,\ldots,n$ and no disclosure. Lean~4 checks the policy equivalence
 in~\eqref{eq:bell}, the diameter bound, the single home mark with
 arbitrary delay, the four small odd exceptions, and the eight-slot
 claims in Figure~1. In particular the only triples attaining four
-ticks are $\{1,3,4\}$ and its reflection $\{4,5,7\}$. The general
-two-run and sparse-marker arguments are mathematical proofs with
-the finite computations indicated above. They have not been formalized
-in Lean.
+ticks are $\{1,3,4\}$ and its reflection $\{4,5,7\}$.
+Lean also checks Theorem~\ref{thm:sparse}, including both infinite
+families. The formal proof grows an interval of marked positions on the
+integer line in place of sorting cyclic gaps. The general two-run delay
+formula remains outside the formalization.
 
 \paragraph{An open problem.}
 Which $n$ require the extra mark? The interval argument only tracks

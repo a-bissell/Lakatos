@@ -65,17 +65,51 @@ so no polynomial runtime for arbitrary layouts is claimed.
 | Decisions on possible position sets, full-sensing lower bound and one mark at home with arbitrary disclosure | Mathematical arguments and Lean 4 |
 | Small odd exceptions and the three-mark classification at eight | Lean 4 kernel checks and a separate bottom-up Python search |
 | All one-arc delay curves | Proof in Section 3 and 44,870 Python comparisons through 17 detents |
-| Logarithmic mark budget within one, with infinitely many cases at either endpoint | Proof in Sections 5–7 with 35 base layouts and 86 finite gap constructions checked independently |
+| Logarithmic mark budget within one, with infinitely many cases at either endpoint for each parity | Sections 5–7 and [the general Lean theorem](MarkerBounds.lean), including 35 base layouts and 86 finite gap constructions |
 | First even logarithmic prediction failure at 34 and decrease from 38 to 40 | Lakatos refutation replay and a second search over all smaller budgets |
 | One flipped reading | Separate exhaustive finite model for eight slots, no missed steps or other faults |
 
 The classification of exactly which other sizes require the extra mark is
-open in this draft. The general two-run and logarithmic bounds have not
-been checked in Lean. The output of [the finite checker](check.py) includes
+open in this draft. The general two-run delay formula remains outside
+the Lean proof. The output of [the finite checker](check.py) includes
 all 10,216 costs from 1,016 layouts, with exact disclosure at delays 0
 through n and with no disclosure. [The second budget checker](check_budget.py)
 uses plain lists without reflection, periodicity or gap pruning. It
 independently excludes 806,694 smaller layouts at 34, 36, 38 and 40.
+
+## The general marker theorem in Lean
+
+Let `m = n // 2` be the full-information deadline. For `n ≥ 3`, a
+[layout](MarkerUpper.lean) is a list of distinct marked detents in range
+with a [binary policy](Rotary.lean) that homes every start in exactly
+`m` ticks. A minimum supplies both a layout and a proof that no smaller
+layout succeeds. The count is the number of marked detents, independent
+of how many boundaries separate marked and blank runs.
+
+Write `B = floor(log₂ m) + 1 + n % 2`. The theorem `budget_iff`
+identifies this with the paper's ceiling formula. The following results
+are in [MarkerBounds.lean](MarkerBounds.lean) under namespace `Rotary`.
+
+| Theorem | Statement |
+| --- | --- |
+| `deadline_iff` | A layout exists exactly when the size is outside 3, 5, 7 and 9. |
+| `marker_bounds` | For every such size, the minimum is B or B + 1. |
+| `lower_endpoint` | At m = 3·2ᵈ − 6 with d ≥ 4, the minimum is B. |
+| `upper_endpoint` | At m = 2ʲ − 1 with j ≥ 3, the minimum is B + 1. |
+| `endpoints_unbounded` | For either parity and any size threshold, each count occurs above that threshold. |
+
+For example, both 14 and 15 detents give seven ticks. The minimum
+counts are four and five. At 84 and 85 detents the deadline is 42 ticks
+and the minimum counts are six and seven.
+
+The [lower bound](MarkerLower.lean) follows the policy branch that sees
+only blanks. It grows an interval of marks on the integer line one mark
+at a time. This proves the count without the paper's sorted-gap argument.
+At equality the walk must go straight until its last observation.
+[Reflection](Mirror.lean) and a [pair of indistinguishable starts](SharpPlus.lean)
+rule out equality on the upper family. The [construction](MarkerUpper.lean)
+combines [finite witnesses](Small.lean) and [general spacings](SpacingBuild.lean)
+with a [proof of the controller](SpacingPolicy.lean).
 
 ## Reproduce the results
 
@@ -84,7 +118,7 @@ Run from the repository or kit root with assertions enabled.
 ```sh
 python -B -S paper/rotary/verify.py
 python -B -m unittest discover -s tests -p "test_rotary_*.py"
-elan run leanprover/lean4:v4.37.1 lean -DwarningAsError=true paper/rotary/Rotary.lean
+python -B -S paper/rotary/verify_lean.py
 cc -std=c99 -Wall -Wextra -Werror -pedantic paper/rotary/bench/replay.c -o replay
 ./replay
 ```
@@ -92,9 +126,12 @@ cc -std=c99 -Wall -Wextra -Werror -pedantic paper/rotary/bench/replay.c -o repla
 The first command also regenerates the header in memory for comparison,
 checks the two conjecture refutations, tests the error model and replays
 the hand-operated presets. Lean, a C compiler and a TeX distribution are
-only needed for their respective independent steps. The Lean source uses
-Std. Its twelve printed dependency lists contain only propext,
-Classical.choice and Quot.sound.
+only needed for their respective independent steps. Put Lean 4.37.1 on
+PATH or supply `--lean /path/to/lean` to [verify_lean.py](verify_lean.py).
+With elan, use `elan run leanprover/lean4:v4.37.1 python -B -S paper/rotary/verify_lean.py`.
+The runner copies only Lean sources to a temporary directory. It rebuilds
+all 14 modules with warnings as errors, using Std alone, and checks theorem
+dependencies against `propext`, `Classical.choice` and `Quot.sound`.
 
 For the PDFs, change to paper/rotary, run
 `pdflatex -halt-on-error rotary-homing.tex` twice, then change to bench

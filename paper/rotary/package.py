@@ -15,7 +15,11 @@ def inputs():
         "tests": "test_rotary_solver.py test_rotary_design.py",
         "lakatos": "__init__.py engine.py oracle.py protocols.py refuter.py schedule.py",
         "paper/rotary": ("README.md rotary-homing.pdf rotary-homing.tex arcs.tex literature.md "
-                         "Rotary.lean check.py check_budget.py results.json verify.py package.py"),
+                         "Rotary.lean Blank.lean BlankPath.lean MarkerLower.lean Mirror.lean "
+                         "Collision.lean SharpPlus.lean Spacing.lean SpacingBuild.lean "
+                         "SpacingTrack.lean SpacingPolicy.lean Small.lean MarkerUpper.lean "
+                         "MarkerBounds.lean verify_lean.py check.py check_budget.py "
+                         "results.json verify.py package.py"),
         "paper/rotary/bench": ("README.md rotary-targets.pdf rotary-targets.tex bench.py "
                                "generate.py rotary8.h replay.c one_error.py"),
     }
@@ -31,7 +35,9 @@ def main():
         b"Open [the paper](paper/rotary/rotary-homing.pdf) or "
         b"[the reproduction guide](paper/rotary/README.md).\n\n"
         b"From this directory run \x60python -B -S paper/rotary/verify.py\x60 "
-        b"with Python 3.9 or newer. The kit contains the subset of Lakatos "
+        b"with Python 3.9 or newer. To check the general marker theorem, run "
+        b"\x60python -B -S paper/rotary/verify_lean.py\x60 with Lean 4.37.1 on PATH. "
+        b"The kit contains the subset of Lakatos "
         b"needed for this experiment. No physical test has been performed.\n"
     )
     files["SHA256SUMS.txt"] = "".join(
