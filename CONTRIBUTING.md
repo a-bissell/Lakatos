@@ -246,3 +246,136 @@ inspection are regression checks. The installed wheel passed on both
 versions. The Phase 0 fast job passed 101 pytest cases and 52 ledger checks.
 The clean full job passed the same 101 tests, 63 ledger checks and all seven
 additional manuscript, witness, adversarial and certificate checks.
+
+## Autonomous discovery, Phase 2
+
+Reproduce the comparison from a clean checkout. Each command creates a
+separate ignored run. Both strategies finish training on every requested
+fixture before any public scoring starts.
+
+```bash
+python -X utf8 tools/discover.py --strategy compare --case suite --preset smoke --hash-seed 17
+python -X utf8 tools/discover.py --strategy compare --case suite --preset smoke --hash-seed 79
+python -m pytest -q tests/test_discovery_optimization.py
+```
+
+The default strategy remains `baseline`. Use `--strategy optimized` for a
+single arm and `--train-only` to keep scoring closed. The version 2 record
+preserves the Phase 1 split, cost rules and per-arm caps. Each comparison
+writes `baseline/`, `optimized/` and `comparison.json`. The comparison
+checks frozen digests, complete vectors, minimum cost at each depth bound,
+recovery IDs, shadow membership, split witnesses, macro check counts and
+fitted relationships. A missing check or a failure to reduce interpreter
+calls fails the comparison. Runtime and peak memory are host metrics.
+
+### Exact reuse and sampled agreement
+
+* [Grammar](lakatos/discovery/grammar.py) indexes terms by sort and cost.
+  It joins compatible buckets in the same order as the reference Cartesian
+  product. Both arms enforce the same scope and depth criteria.
+* [Exact keys](lakatos/discovery/normal.py) include arity and the entire
+  tree. De Bruijn slots already remove names from bound variables. Free
+  arguments keep their order. Equal-sort equality and conjunction of total
+  pure predicates commute. Relation membership remains ordered. A worst-case
+  fuel bound covers both branches, so a cache hit cannot conceal step
+  exhaustion from a change in short-circuit order.
+* [Search](lakatos/discovery/search.py) memoizes only exact keys within one
+  run. Every alias retains its original AST, charged work, observations and
+  `exact_alias_of` reference. Scalar fitting still considers all original IDs.
+* [Fingerprints](lakatos/discovery/fingerprints.py) group the remaining
+  expressions on the first training state. All shadows survive. The existing
+  selector uses already charged predictions to choose a distinguishing
+  observation from the remaining training states, preferring the least
+  expensive design and then the smallest worst surviving group. Each state
+  costs one plus its carrier size and row count. Refinement processes all
+  remaining states. No sampled agreement establishes an identity, and no
+  state-query savings are claimed.
+* [Macros](lakatos/discovery/macros.py) factor a varying unary expression
+  already nested in a generated closed consumer. The least-cost eligible
+  body wins, followed by consumer cost and structural serialization. Both
+  the enclosing binding context and the whole program call the definition.
+  A call-free body and distinct parent IDs keep the dependency graph acyclic.
+  The scorer reconstructs the parents, checks costs, validates the complete
+  expansion and compares lexical call execution with direct interpretation.
+  Two additional program records count against the candidate cap.
+
+Normal runs still use isolated Python. For explicit learner hash replays,
+`-I` would ignore the seed. The launcher instead uses `-s -S -B` with an
+allowlisted environment and the same disposable installation, audit hooks
+and process limits. The bootstrap removes the seed before importing the
+learner. A hash probe in host metadata confirms the interpreter used a
+different hash function initialization. Both modes reject the deliberately
+injected import and absolute answer-file read.
+
+### Gate 2 evidence
+
+The frozen implementation is `1740ea0972c87aa557c6873365f30a60f7c86d7a`.
+The public Phase 1 fixtures are regression data. The tiny control enumerates
+every directed relation, including loops, over carriers of orders zero
+through two. Across those 19 states, both arms recovered 0, 2, 2, 6, 66 and
+67 distinct behaviors at respective depth bounds 1 through 6. The comparison
+uses only directly evaluated representatives in the optimized arm. It
+matched the cheapest cost at every bound. Interpreter calls fell from
+12,936 to 4,670.
+
+| Standard training workload | Baseline | Optimized |
+|---|---:|---:|
+| Explored trees | 1,030 | 1,030 |
+| Rejected for depth or scope | 782 | 782 |
+| Directly evaluated trees | 248 | 101 |
+| Exact aliases | 0 | 147 |
+| Deferred pilot shadows | 0 | 98 |
+| Final observed behavior classes | 28 | 28 |
+| Raw training states | 76 | 76 |
+| Scalar questions | 276 | 276 |
+| Total candidate charges | 1,306 | 1,308 |
+| Learner wall seconds | 0.875 | 0.390 |
+| Learner peak committed MiB | 11.10 | 11.14 |
+| End-to-end seconds | 2.704 | 2.249 |
+| Largest worker peak committed MiB | 24.78 | 24.59 |
+
+The typed join skipped 472 incompatible-sort and 722 incompatible-cost
+operand combinations before tree construction. These counts are separate
+from the rejected full trees. Deferred IDs are a subset of evaluated trees.
+The optimized worker made 126,339 fewer interpreter calls on the standard
+case, a 66.39% reduction. Timings are individual observations on Windows
+x64 with Python 3.11.9, hash seed 17. They include launch overhead.
+
+| Fixture | Baseline calls | Optimized calls | Verified macro comparisons |
+|---|---:|---:|---:|
+| Standard | 190,304 | 63,965 | 2,200 |
+| Renamed and reversed | 190,304 | 63,965 | 2,200 |
+| Strict divisibility | 7,784 | 2,699 | 20 |
+| Pair source disabled | 177,056 | 57,534 | 2,200 |
+
+All five public graph behaviors and all four orientation variants survived.
+The pair ablation again lost edge count and the handshake fit. All 32
+training, event, frozen and score files matched across hash seeds 17 and 79.
+The standard optimized frozen SHA-256 was
+`17bc133d9b5f9243104b9c45b2f9dce2d947e6e2f06d8481fda9336bf59401a7`.
+
+**Recoverable coincidence.** IDs 0 and 1 both returned zero on the empty
+carrier. The selector chose training state 1 with one item and no relation
+rows. ID 0 returned one and ID 1 returned zero. Both survived the split.
+The attempted affine fit from 0 to 1 was rejected at indices 0, 1 and 2
+with observed pairs (0, 0), (1, 0) and (2, 1).
+
+**Learned definition.** The search promoted ID 24, a six-node incoming
+neighbor count, from the measured tree in ID 134. The two generated uses
+return the bag of counts and its sum. Their compact forms follow.
+
+```jsonl
+["map",["items"],["call",24,["var",0]]]
+["sum",["map",["items"],["call",24,["var",0]]]]
+```
+
+The definition costs six nodes. Each call costs one reference and one
+argument. The total is 6 + 4 + 5 = 15 nodes compared with 8 + 9 = 17
+when expanded separately. These are nested consumers of one learned
+measurement. The measured reduction in search calls comes from exact
+memoization. Macro expansion checks are counted separately in evaluation.
+
+Verification on this revision passed 133 pytest cases, 52 fast ledger
+checks, 63 full ledger checks and all seven additional full-job scripts.
+The installed wheel executed both search modes and macro verification on
+Python 3.9.13 and 3.11.9. The proof boundary is unchanged.
