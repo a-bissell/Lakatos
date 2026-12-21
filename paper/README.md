@@ -26,12 +26,64 @@ unset. No submission, outside review or publication priority is implied.
 
 ## Lean verification
 
-**Theorem 3 is verified end to end.** Run
+**Theorems 1, 2 and 3 are verified end to end.** Run
 `python -S paper/check_lean.py` from the repository root with Lean
 4.37.1 installed. The [runner](check_lean.py) uses elan when available,
-builds both files in a fresh temporary directory with warnings treated
-as errors, then reloads the compiled theorem and checks its axiom list.
+builds all four files in a fresh temporary directory with warnings treated
+as errors, then reloads the compiled theorems and checks their axiom lists.
 The proof uses only Lean's Std library.
+
+### Theorem 1
+
+[Theorem1.lean](Theorem1.lean) uses the graph and clique-count definitions
+of Theorem 3. The following declarations are checked on a fresh import.
+
+- `Switch.T1.unrestricted` proves existence of all three optima and the
+  lower bounds for every exterior. Each credited edge meets the exempt
+  set or crosses the cut. The Boolean disjunction counts it once.
+- `Switch.T1.theorem1` proves that a single integer is the attained maximum
+  for the exempted cut, signed gain and absolute gain on a regular exterior.
+  The signed objective requires Δ₃ = t. The absolute objective allows
+  either sign of Δ₃ and optimizes |Δ₄|.
+- `Switch.T1.regularMaxima` uses equality of neighbor counts. The lemma
+  `degree_eq` identifies those counts with incidence degrees.
+- `Switch.T1.maxCut` eliminates the exempt set at t = 0. Its cut objective
+  counts edges with differently colored endpoints directly.
+
+The proof covers every integer budget from zero through the exterior
+order, both optional terminal edges and the empty graph. The lower
+construction paints the exempt vertices with 5 and the remaining
+vertices with 7 or 13. For the reverse inequality, `reserve` selects
+exactly t vertices of the majority sign. The two local cuts then have
+zero net vertex charge. The weighted handshake identity converts the
+endpoint sum into a sum over vertices, where regularity makes it vanish.
+The better cut attains at least the signed gain. Swapping terminals 1
+and 2 negates both changes, giving the absolute version.
+
+### Theorem 2
+
+[Switch.T2.theorem2](Theorem2.lean) proves that the greatest excess
+over all simple exteriors of order m is ⌊((s − 1)² + 6)/12⌋, where
+s = m − t. The subtraction takes place in the integers even at s = 0.
+The Boolean parameter selects the signed or absolute objective. Each
+inner optimum and the outer maximum must be attained.
+
+The formal proof counts same-color pairs directly. Each class of size n
+contributes n(n − 1) to twice the pair count.
+
+- `excess` reserves t vertices and keeps the neutral coloring fixed.
+  It splits the remaining positives to bring the two active color
+  classes as close in size as possible. Subtracting the neutral pair
+  count bounds the loss. `bound` also handles a negative four-clique
+  change by reversing the switch.
+- `sharp` takes p = ⌊s/3⌋ isolates, a clique of size p + t and two
+  balanced independent parts totaling s − 2p vertices. For every
+  exemption set, at least s − p vertices of the join remain.
+  `witnessBound` counts their same-color pairs and subtracts all
+  missing pairs in the original two parts. This proves sharpness
+  directly without the manuscript's exchange argument.
+
+### Theorem 3
 
 The declaration [Switch.T3.theorem3](Theorem3.lean) quantifies over all
 orders m, all simple graphs on Fin m, both independent optional terminal
@@ -79,8 +131,7 @@ The graph-level proof in [Theorem3.lean](Theorem3.lean) proceeds as follows.
 5. `theorem3` combines both directions with the universal gain upper
    bound. The kernel reports only `propext`, `Classical.choice` and
    `Quot.sound`. There are no placeholders, added axioms or native
-   evaluation. Theorems 1 and 2 and the numerical extremum in Corollary
-   2 remain outside this formalization.
+   evaluation.
 
 ## Literature update
 
@@ -166,7 +217,7 @@ review and citation searches through MathSciNet and zbMATH would help.
    The maximum edge costs by order are 0, 0, 0, 0, 1, 1, 2.
 
 These computations complement the formal results listed under
-[Lean verification](#lean-verification). Theorem 2 and the corollaries
+[Lean verification](#lean-verification). The corollaries
 remain outside that audit.
 
 ## Reproduction
