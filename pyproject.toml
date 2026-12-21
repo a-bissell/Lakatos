@@ -25,4 +25,4 @@ testpaths = ["tests"]
 # engine.py, the card recognizers/proofs) is the cards DOMAIN — the testbed
 # and conformance suite, not the library.
 [tool.setuptools]
-packages = ["lakatos"]
+packages = ["lakatos", "lakatos.discovery"]

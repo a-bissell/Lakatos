@@ -55,6 +55,11 @@ jobs:
         run: |
           mkdir -p .runs
           python tools/verify.py "$TASK" 2>&1 | tee .runs/verification.log
+      - name: Run the bounded discovery campaign
+        if: matrix.task == 'fast'
+        run: |
+          python -X utf8 tools/campaign.py start .runs/ci-campaign.db 2>&1 | tee -a .runs/verification.log
+          python -X utf8 tools/campaign.py inspect .runs/ci-campaign.db 2>&1 | tee -a .runs/verification.log
       - name: Check for generated changes
         if: always() && steps.checks.outcome != 'skipped'
         run: |
