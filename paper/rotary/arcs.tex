@@ -1,0 +1,99 @@
+\section{The complete disclosure curve for two runs}\label{sec:arcs}
+
+Suppose the marked set $M$ is one nonempty proper arc of the cycle.
+The two maximal runs of constant readings then have different colors.
+Call the run containing home $A$ and the other run $B$, regardless of
+which is marked. Write $a=|A|$, $b=|B|$, and let $e$ be the shortest
+distance from home to a slot of $B$.
+
+\begin{theorem}\label{thm:arcs}
+For $m=\lfloor n/2\rfloor$, put $U=\max\{a-e,b-1+e\}$. Then
+\[
+ R=\max\{a,b\}-1+e,\qquad
+ D(r)=\min\left\{R,\ m+r,\ \max\left\{U,
+             \left\lceil\frac{R+2r}{3}\right\rceil\right\}\right\}.
+\]
+\end{theorem}
+
+\begin{proof}
+The first report selects the initial run. Choose a transition edge
+reached by a shortest walk from home to $B$. For either initial run
+of length $\ell$, use local coordinates $1,\ldots,\ell$ going into
+that run from this edge, so $0$ locally is its outside neighbor.
+The physical home, still slot zero in the original coordinates, has
+local representative $c=e$ for $A$ and $c=1-e$ for $B$. Put $d=|c|$.
+This is the distance from home to the local outside neighbor and the
+minimum over the two possible exit neighbors. Indeed the closest
+slot of $B$ is $e$ steps away and the closest endpoint of $A$ is
+$e-1$ steps away.
+
+\paragraph{No disclosure.}
+Walk toward local zero until the reading changes or $\ell-1$ steps
+have elapsed. On a change the position is $0$. With no change by then
+it is $1$. Both endpoints are within $e$ steps of home.
+Conversely, start in a longest run and follow the history of unchanged
+readings. Each new observation can eliminate at most one start.
+To see this, lift the commanded displacements to integers starting
+at zero. The visited displacements form an interval. A start remains
+possible precisely when translating that interval by the start keeps
+it inside the run. Each move increases its width by at most one.
+The last split must therefore occur at time at least
+$\max\{a,b\}-1$, with the two remaining starts on opposite sides
+of a transition edge. The one in $B$ still needs at least $e$ steps.
+This proves the claim for $R$.
+
+\paragraph{What the unchanged readings force.}
+The bounds $R$ and $m+r$ follow by ignoring the disclosure or waiting
+for it. Since $U\ge m$ by summing its two arguments, $r=0$ is settled.
+Consider a successful horizon $T<\min\{R,m+r\}$ with $r\ge1$.
+Then $r<T$ and $w=T-r<m$.
+For either initial run follow unchanged readings through time $r-1$,
+stopping sooner if only one possible start remains. Let $k$ be the
+width of the visited displacement interval, and $t$ the first time
+this width is attained. Thus $k\le t\le r-1$.
+
+At $t$ the walk is at an extreme of the interval. Temporarily orient
+the run from that end. The possible current positions are
+$1,\ldots,h$ where $h=\ell-k$. For $k>0$, one further start has
+its first change at $t$ and needs at least $d$ more steps.
+Thus $T\ge k+d$, also true for $k=0$ since $T\ge m$.
+The survivors move together by some net $u$ with $|u|\le r-t$
+until disclosure. As $w<m$, the ball of radius $w$ about home omits
+at least one slot. Hence the consecutive positions $1+u,\ldots,h+u$
+must fit in one integer lift $[c'-w,c'+w]$ of that ball. This gives
+\[
+ h\le 2w+1,\qquad T\ge \max\{\ell-c',c'-1\},\qquad
+ 3T\ge \ell-1+d+2r.
+\]
+Indeed $h-c'\le T-t$ and $c'-1\le T-t$, and the last inequality
+combines the size bound with $k\le T-d$.
+
+\newpage
+\noindent The middle bound is minimized by a home lift nearest to the run
+midpoint $(\ell+1)/2$, independently of orientation. Our original
+$c$ is such a lift, since $2e\le a+1$ places it at most $n/2$
+from the midpoint in both runs. The resulting bounds are $a-e$
+and $b-1+e$. Thus $T\ge U$. If $b\ge a$ this already forces $T\ge R$.
+Otherwise the last inequality for $A$ gives $3T\ge R+2r$.
+
+\paragraph{Attaining the bound.}
+Take $T=\max\{U,\lceil(R+2r)/3\rceil\}$ when it is strictly below
+both earlier bounds. Since $3T\ge R+2r$ and $T<R$, we have $r<T$.
+Return to the original local
+coordinates for each run and set
+\[
+ k=\min\{\ell-1,r-1,T-d\},\qquad h=\ell-k,\qquad w=T-r.
+\]
+We have $h\le 2w+1$. For the term $T-d$ this follows from
+$3T\ge \ell-1+d+2r$. Adding $T\ge\ell-c$ and using $d\ge c$
+gives $2T\ge\ell+r$ by integrality, which handles $r-1$.
+The term $\ell-1$ leaves a singleton.
+
+Walk $k$ steps toward local zero, returning home directly on any
+change since $k+d\le T$. With no change the remaining interval is
+$1,\ldots,h$. A common shift $|u|\le r-k$ puts it inside
+$[c-w,c+w]$. Indeed $[c-w-1,c+w-h]$ is nonempty by the size bound
+and intersects $[-(r-k),r-k]$ since $h-c\le T-k$ and $c-1\le T-k$.
+Execute this shift, holding for any spare ticks. At disclosure
+every survivor can reach home in the remaining $w$ steps.
+\end{proof}

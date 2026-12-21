@@ -1,0 +1,583 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,headheight=23pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{163049}
+\definecolor{jade}{HTML}{006D65}
+\definecolor{warm}{HTML}{A74B16}
+\definecolor{muted}{HTML}{476074}
+\hypersetup{colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,
+ pdftitle={The Exact Cost of Hidden Starts in Minimally Sensed Robotic Systems},
+ pdfsubject={Worst-case homing on a binary rotary track}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\dist}{\operatorname{dist}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}LAKATOS\quad / \quad Rotary homing}
+\fancyhead[R]{\small\sffamily\color{muted}Research draft\quad 21 December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Discrete control \quad / \quad One binary sensor}
+\fancyfoot[R]{\small\sffamily\color{navy}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted!50}\leaders\hrule height .4pt\hfill}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\wheel}[3]{%
+ \begin{scope}[xshift=#1cm]
+ \draw[muted!55,line width=.7pt] (0,0) circle (1.01);
+ \foreach \i in {0,...,7}{
+  \node[draw=muted!70,circle,fill=white,inner sep=0pt,minimum size=15pt,
+        font=\sffamily\small] at (90-\i*45:1.01) {\i};
+ }
+ \foreach \i in {#2}{
+  \node[circle,fill=jade,text=white,inner sep=0pt,minimum size=15pt,
+        font=\sffamily\small\bfseries] at (90-\i*45:1.01) {\i};
+ }
+ \node[font=\sffamily\bfseries\small,text=navy] at (0,0) {#3};
+ \end{scope}}
+\begin{document}
+\noindent{\color{navy}\sffamily\bfseries\fontsize{21}{24}\selectfont
+The Exact Cost of Hidden Starts in\\[2pt]Minimally Sensed Robotic Systems\par}
+\vspace{5pt}
+\noindent{\large\sffamily\color{jade}Homing a rotary indexer with one binary sensor}\par
+\vspace{12pt}
+\noindent\textbf{Abstract.}
+An indexer starts at an unknown detent on a cycle of $n$ positions.
+Before each unit command a sensor reports whether the current position
+is marked. We seek the shortest guaranteed time to a prescribed home.
+For a track with two constant runs, we give the entire optimal time curve
+as a function of when the exact position becomes available.
+We then minimize the number of marked detents needed to match full
+position sensing. Put $m=\fl{n/2}$ and $B=\ceil{\log_2(m+1)}+(n\bmod 2)$.
+Except at $n=3,5,7,9$, the minimum is $B$ or $B+1$.
+Both values occur infinitely often for each parity.
+The minimum can decrease when the wheel grows. Exhaustive calculation
+gives six marks at $n=38$ and five at $n=40$.
+All results concern an ideal discrete model.
+
+\section{Can an indexer learn its position on the way home?}
+A rotary selector starts up at a detent after losing its position count.
+It can step in either direction. A sensor reads a printed track.
+With the position known, four steps suffice on an eight-position wheel.
+With just a mark at home, the familiar search around the rim needs
+seven steps in the worst case. Can a different pattern recover all three?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.22]
+ \wheel{0}{0}{7 ticks}
+ \wheel{4.65}{0,3,6}{8 ticks}
+ \wheel{9.3}{1,3,4}{4 ticks}
+\end{tikzpicture}
+
+\parbox{.94\linewidth}{\small\color{muted}\textbf{Figure 1.}
+Filled detents produce a one. Home is always position 0. On the right,
+a zero directs the first move clockwise and a one directs it counterclockwise.
+Every start reaches home at the end of tick four.}
+\end{center}
+
+The last two wheels use the same number of marks and the same sensor.
+On the middle wheel, a reading of one could mean home or either of two
+other positions. Adding indistinguishable marks changes the observation
+partition. A true refinement of the old reading could never make an
+optimal controller slower, since it could ignore the extra detail.
+
+The question comes from the delayed-disclosure formulation for three-pile
+shuffles~\cite{hidden}. Here the line of cards is replaced by a cyclic
+track, and unit translations replace the shuffle permutations. This
+change makes it possible to optimize the physical marking itself.
+
+\paragraph{Design objectives.}
+Two costs that look similar give different answers. A printed band has
+just two boundaries even if it occupies half the wheel. A device that
+uses individual inserts instead pays for every marked detent. We determine
+the minimum boundary count and bound the minimum insert count to within
+one. The final section tests how a single incorrect reading changes the
+eight-position example.
+
+\newpage
+\section{Model and limits of observation}\label{sec:model}
+The state is $x\in C_n=\Z/n\Z$ for $n\ge3$. Home is 0. At time $t$ the
+controller reads $w(x_t)={\bf1}_{x_t\in M}$ for a known marking $M\subseteq C_n$.
+It chooses $u_t\in\{-1,0,1\}$ and $x_{t+1}=x_t+u_t\bmod n$. Each command,
+including a hold, costs one tick. The controller remembers all past reports
+and commands. The start is arbitrary, the motion exact and the readings
+noiseless. Passing through home does not stop the mechanism.
+
+Let $R(M)$ be the least common terminal time $T$ at which a single policy
+ensures $x_T=0$ for every start. An impossible task costs infinity. In
+$D(r)$ the controller also receives the exact position at time $r$, before
+choosing $u_r$ if $r<T$. Write $m=\fl{n/2}$. Full information costs
+$F=D(0)=m$ by shortest paths and a farthest start. In particular,
+\[
+ F\le D(r)\le D(r+1)\le D(r)+1,\qquad D(r)\le R(M).
+\]
+Earlier knowledge simulates later knowledge by tracking the commands.
+An initial hold delays an entire policy by one tick.
+
+\paragraph{Exact search.}
+For a set $S$ of possible current positions let $W_t(S)$ denote success
+with $t$ ticks left, before reading the bit. Write $S_i=S\cap w^{-1}(i)$.
+The observation precedes the action, so
+\begin{equation}\label{eq:bell}
+ W_0(S)=[S\subseteq\{0\}],\qquad
+ W_{t+1}(S)=\bigwedge_{i=0,1}\ \bigvee_{u=-1}^{1} W_t(S_i+u).
+\end{equation}
+Indeed a policy chooses one common action for each reading and then a
+policy for that translated class. Conversely, any such choices assemble
+a policy. Empty classes always win. At disclosure, feasibility reduces to
+$\dist(x,0)\le t$ for all $x\in S$. The recurrence allows independent
+continuations whenever histories differ.
+
+\begin{proposition}\label{prop:range}
+The cost $R(M)$ is finite exactly when $w$ has least period $n$.
+In that case $R(M)\le n-2+m$, and this is sharp for every $n$.
+\end{proposition}
+\begin{proof}
+Two starts separated by a nonzero period give the same report under every
+common command. Their separation persists, so they cannot both finish
+at home. Conversely, move clockwise for $n-2$ ticks. The resulting
+$n-1$ readings include the initial one and the reading just before
+the next command. The known weight $|M|$ fixes the one missing bit.
+All rotations of the completed word are distinct, giving the exact
+position in time to start a shortest return. A single mark at distance
+$m$ attains the bound by Theorem~\ref{thm:arcs}.
+\end{proof}
+
+\noindent Thus the largest finite cost of hiding the start is exactly
+$n-2$ additional ticks. If perfect position information arrives late,
+the penalty need not grow at a constant rate.
+
+\paragraph{Related work.}
+Planning over sets of possible states is established in deterministic
+partially observed control~\cite{bonet}. Zhang and Shell~\cite{zhang}
+study sensor design on a bidirectional six-segment cyclic track with two
+possible starts. Konsta et al.~\cite{konsta} ask when restricted observations
+preserve optimal expected cost. Rotary codes can identify an angle from a
+window of symbols~\cite{wolfe}. Here the design must serve every start,
+and the cost includes travel to a prescribed destination.
+
+\newpage
+\input{arcs.tex}
+
+\paragraph{One mark.}
+For a single mark at distance $d$ from home these formulas reduce to
+\[
+ R=n-2+\max\{1,d\},\quad
+ D(r)=\min\left\{R,m+r,\max\left\{n-1-d,\fl{\frac{n+d+2r}{3}}\right\}\right\}.
+\]
+For $d=0$ we obtain $D(r)=\min\{n-1,m+r\}$. Every tick of delay costs a
+tick of homing time until disclosure becomes redundant. Shifting the
+same mark can change which timing regime is preferable.
+
+\begin{center}
+\begin{tikzpicture}[x=.585cm,y=.36cm,font=\sffamily\footnotesize]
+ \foreach \y in {6,8,10,12,14,16}{
+  \draw[muted!22] (0,\y)--(16,\y);
+  \node[left,text=muted] at (0,\y) {\y};
+ }
+ \foreach \x in {0,2,...,16}{
+  \node[below,text=muted] at (\x,5.7) {\x};
+ }
+ \node[rotate=90,text=navy] at (-1.45,11) {Guaranteed ticks $D(r)$};
+ \node[text=navy] at (8,3.9) {Disclosure time $r$ (ticks)};
+ \draw[jade,very thick] plot[mark=*,mark size=1.3pt]
+ coordinates {(0,6)(1,7)(2,8)(3,9)(4,10)(5,11)(6,11)(7,11)(8,11)(9,11)(10,11)(11,11)(12,11)(13,11)(14,11)(15,11)(16,11)};
+ \draw[warm,thick,dashed] plot[mark=square*,mark size=1.3pt]
+ coordinates {(0,6)(1,7)(2,8)(3,8)(4,8)(5,8)(6,9)(7,9)(8,10)(9,11)(10,11)(11,12)(12,13)(13,13)(14,13)(15,13)(16,13)};
+ \draw[navy,thick] plot[mark=triangle*,mark size=1.8pt]
+ coordinates {(0,6)(1,6)(2,7)(3,8)(4,8)(5,9)(6,10)(7,10)(8,11)(9,12)(10,12)(11,13)(12,14)(13,14)(14,15)(15,16)(16,16)};
+ \node[right,text=jade] at (16.15,11) {$d=0$};
+ \node[right,text=warm] at (16.15,13) {$d=3$};
+ \node[right,text=navy] at (16.15,16) {$d=6$};
+\end{tikzpicture}
+
+\parbox{.94\linewidth}{\small\color{muted}\textbf{Figure 2.}
+One mark on twelve detents. A mark at home wins among these three
+designs if position is never disclosed. A mark at distance three
+saves three ticks over the home mark when $r=5$. Lines join integer values.}
+\end{center}
+
+\newpage
+\section{How many transitions are necessary?}
+A transition is an edge whose endpoints have opposite readings.
+This counts printing boundaries. The number of marked positions is a
+different resource, studied in Section~\ref{sec:sparse}.
+
+\begin{theorem}\label{thm:parity}
+The minimum of $R(M)$ over all binary tracks equals $m$ except for
+$n=3,5,7,9$, where it is $m+1$. At the deadline $m$, the fewest
+transitions are two for even $n$ and four for odd $n\ge11$.
+One reversal of direction per trajectory suffices for all these optima.
+\end{theorem}
+\begin{proof}
+A constant track cannot work. A nonconstant cyclic word has a positive
+even number of transitions. With two transitions, Theorem~\ref{thm:arcs}
+gives $R\ge\ceil{n/2}$. Marking $1,\ldots,m$ attains this using one
+boundary incident to home. Scan out of each run toward that boundary
+as in the proof, then finish by a shortest path. This takes at most
+one reversal.
+
+For $n=2m+1$ with $m\ge5$, mark $\{0\}\cup\{2,\ldots,m\}$. The two
+exceptional short runs are the singletons 0 and 1. The following policy
+uses the time of the first change of reading.
+
+\paragraph{Initially marked.}
+Move negatively to the first blank. A change after more than one tick
+means the current position is 1, reached by tick $m-1$. Take one more
+negative step. A change on the first tick means the position is either
+1 or $2m$. Take one more negative step. A mark now means home, while
+a blank means $2m-1$ and two positive steps finish by tick four.
+
+\paragraph{Initially blank.}
+Move positively until a mark appears or $m$ ticks elapse. A first change
+after more than one tick is at home. If there has been no earlier
+change, the last possible start in the long blank run reaches home
+by tick $m$. A change on the first tick means the position is 0 or 2.
+Take one more positive step. The reading distinguishes 1 from 3, so
+one or three negative steps finish by tick five. Pad with holds.
+
+For the four smaller odd sizes, evaluation of~\eqref{eq:bell} at depth
+$m$ rejects all $2^3+2^5+2^7+2^9=680$ words. The kernel-checked
+statement \texttt{Rotary.odd\_exclusions} in the accompanying source
+quantifies over all binary readouts. The two-transition upper bound
+then gives equality.
+\end{proof}
+
+\paragraph{Why reversals matter.}
+Without a reversal on any path the best possible guarantee is $n-1$.
+For a shorter deadline the home start can only hold. Any other start
+with the same bit would then also hold forever, so home must have a
+unique bit. All remaining starts have the same first nonzero direction.
+One of them must travel $n-1$ steps. A single home mark with a scan in
+one fixed direction attains this cost.
+
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=.87cm,font=\sffamily\small]
+\foreach \y/\last/\lab in {1/9/10,0/10/11}{
+ \node[anchor=east,text=navy] at (-.72,\y) {$n=\lab$};
+ \foreach \x in {0,...,\last}{
+   \node[draw=muted!60,rounded corners=1pt,minimum size=19pt] at (\x,\y) {\x};
+ }
+}
+\foreach \x in {1,...,5}
+ \node[fill=jade,text=white,rounded corners=1pt,minimum size=19pt] at (\x,1) {\x};
+\foreach \x in {0,2,3,4,5}
+ \node[fill=jade,text=white,rounded corners=1pt,minimum size=19pt] at (\x,0) {\x};
+\foreach \x in {.5,5.5} \draw[warm,very thick] (\x,.56)--(\x,1.44);
+\foreach \x in {-.5,.5,1.5,5.5} \draw[warm,very thick] (\x,-.44)--(\x,.44);
+\end{tikzpicture}
+
+\parbox{.94\linewidth}{\small\color{muted}\textbf{Figure 3.}
+Two tracks attaining five ticks, cut just before home. Vertical strokes
+count changes of reading, including the wraparound edge at the left.}
+\end{center}
+
+\newpage
+\section{How few detents must be marked?}\label{sec:sparse}
+Let $K(n)$ be the fewest marks for which $R(M)=m$, taking $K(n)=\infty$
+if no such marking exists. Set $\epsilon=1$ for even $n$ and $0$ for
+odd $n$. Thus $n=2m+1-\epsilon$. Define
+\[
+ B(n)=\ceil{\log_2(m+1)}+1-\epsilon .
+\]
+\begin{theorem}\label{thm:sparse}
+For every $n$ with $K(n)<\infty$,
+\[
+                    B(n)\le K(n)\le B(n)+1.
+\]
+For each parity, each endpoint is attained infinitely often.
+\end{theorem}
+
+The proof occupies the next three sections. The obstruction uses the
+history with no detections. The construction gives distinct spacings a
+second function. They tell the controller which mark it has encountered
+as it travels toward home.
+
+\subsection{A covering condition for every prefix}
+Suppose $k$ marks suffice. Extend the policy arbitrarily to impossible
+histories. Follow its all-blank branch and lift the cumulative commanded
+displacements to integers $z_0=0,z_1,\ldots,z_m$. For $1\le t\le m$,
+starts $x$ with $\dist(x+z_t,0)>m-t$ form a cyclic interval of
+$2t-\epsilon$ slots. Each such start must have seen a mark earlier.
+Otherwise the controller would have followed exactly this branch from
+$x$ and could no longer finish. Consequently
+\begin{equation}\label{eq:cover}
+ \{x:\dist(x+z_t,0)>m-t\}
+ \subseteq \bigcup_{y\in M}\{y-z_i:0\le i<t\}.
+\end{equation}
+Each set on the right is a translated consecutive interval of the same
+length $w_t\le t$, because successive commands change displacement by
+at most one. This also holds if the blank branch has ceased to be feasible.
+
+Let $g_1\le\cdots\le g_k$ be the sorted cyclic gaps between consecutive
+marks, in edges, with sum $n$. A component of the union in~\eqref{eq:cover}
+has length at most $t+\sum_{g_i\le t}g_i$. Indeed, intervals meeting or
+touching in cyclic order have gap at most $t$, and each added interval
+extends the component by that gap. If the union covers the circle, all
+gaps are at most $t$ and the bound still holds. Thus
+\begin{equation}\label{eq:gaps}
+                         \sum_{g_i\le t}g_i\ge t-\epsilon.
+\end{equation}
+
+Write $s_j=\sum_{i=1}^j g_i$ and $s_0=0$. While $s_j<m-\epsilon$,
+taking $t=\min(m,g_{j+1}-1)$ gives $g_{j+1}\le s_j+1+\epsilon$
+(the case $g_{j+1}=1$ is immediate). We must have
+$s_{k-1}\ge m-\epsilon$, since otherwise $n\le2s_{k-1}+1+\epsilon<n$.
+At the first crossing, iteration of $s_{j+1}\le2s_j+1+\epsilon$ gives
+\[
+             m-\epsilon\le(1+\epsilon)(2^{k-1}-1).
+\]
+This is exactly $k\ge B(n)$.
+
+\newpage
+\section{A sparse track and its controller}\label{sec:construction}
+\begin{lemma}\label{lem:spacing}
+Choose integers $\epsilon=r_1<\cdots<r_k=m$ and mark the positions
+$m-r_i$. Suppose the successive gaps $p_i=r_{i+1}-r_i$ are distinct and
+\[
+               p_i\le r_i+1,\qquad 3p_i\le m+1.
+\]
+Then $R=m$.
+\end{lemma}
+\begin{proof}
+Move positively to the first mark. The longest possible wait is $m$
+ticks across the wraparound gap. If no mark has appeared before tick
+$m$, this last step reaches home. Otherwise let $q<m$ be the number
+of steps to the first mark.
+
+If that mark is $m-r_i>0$, then $q<p_i$ since the preceding mark is
+$p_i$ steps away. In particular $q\le r_i$, so there is still time
+to walk directly home in the negative direction. The next mark in
+that direction appears after exactly $p_i$ steps and identifies $i$.
+The distance to home is at least $p_i$, and $q+p_i\le 2p_i-1<m$.
+
+The first mark could also be home. Let $L$ be the largest gap $p_i>q$,
+or zero if none exists. Walk negatively until encountering another
+mark or completing $L$ steps. From home this probe cannot find a
+mark, since the wraparound gap is $m+1$. A mark on the probe therefore
+identifies the nonhome case above. With no detection by step $L$,
+return positively by $L$ steps. When $L>0$ this costs
+$q+2L\le3L-1\le m$. Use holds to finish at the common deadline.
+\end{proof}
+
+\paragraph{Construction for $m\ge64$.}
+Write $d=\fl{\log_2 m}$ and $P=2^d$. Begin with radii $2^i-1$ for
+$i=\epsilon,\ldots,d-1$. The last radius is $P/2-1$. Append three
+gaps summing to $S=m-P/2+1=3h+v$, $v\in\{0,1,2\}$. Choose one triple
+from row $v$ and add $h$ to its entries.
+\[
+\begin{array}{c|ccc}
+ v&\multicolumn{3}{c}{\text{Offsets for the last three gaps}}\\ \hline
+ 0&(-4,0,4)&(-3,1,2)&(-2,-1,3)\\
+ 1&(-5,1,5)&(-4,2,3)&(-3,0,4)\\
+ 2&(-5,2,5)&(-3,1,4)&(-1,0,3)
+\end{array}
+\]
+Since $h\ge11$, the interval $[h-5,h+5]$ contains at most two powers
+of two. Its smallest possible element is six, and three such powers
+would span at least $32-8=24$. The triples in each row are disjoint,
+so one avoids all previous gaps. Its first gap is at most $h\le P/2$.
+It adds at least six to the radius, making the other gaps of size at
+most $P/2+5$ legal. Also $3(h+5)\le m+16-P/2\le m+1$.
+The prefix gaps already obey the lemma. The total count is
+$d+3-\epsilon=B(n)+1$.
+
+\paragraph{Worked example.}
+On a 40-position wheel place marks at $0,6,13,17,19$. Starting at 11,
+the first two readings are blank and the third is marked. The first
+hit might be at 0, 6, 13 or 17. After reversing, the next hit comes
+seven steps later. Only slot 13 has a gap of seven in that direction,
+so the mechanism is now at 6. Six more steps reach home. If the first
+hit had instead been at 0, seven negative steps without a mark would
+tell the controller to retrace them.
+
+\newpage
+\section{Finite cases and sharpness}\label{sec:sharp}
+\paragraph{Completing the construction.}
+For $21\le m<64$ retain the same prefix and use the first increasing
+triple of distinct gaps in $1,\ldots,\fl{(m+1)/3}$ satisfying the
+sum and Lemma~\ref{lem:spacing}. This finite check succeeds for all
+86 sizes. Below 21 the following table gives even witnesses. For odd
+$n=2m+1$ with $m\ge5$, add the mark $m$ to the same row. The supplied
+checker verifies every witness by~\eqref{eq:bell} independently of
+the design algorithm.
+\begin{center}
+\small
+\begin{tabular}{rl@{\qquad}rl@{\qquad}rl}
+\toprule
+$m$&Marks&$m$&Marks&$m$&Marks\\ \midrule
+2&0,1&9&0,1,3,6,8&15&0,3,8,12,14\\
+3&0,1,2&10&0,1,4,7,9&16&0,5,9,13,15\\
+4&1,3,4&11&0,1,4,8,10&17&0,5,11,14,16\\
+5&0,1,2,4&12&0,1,5,9,11&18&0,5,11,15,17\\
+6&0,1,3,5&13&0,1,6,10,12&19&0,1,6,12,16,18\\
+7&0,3,4,6&14&0,2,7,11,13&20&0,6,13,17,19\\
+8&0,3,5,7&&&&\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Infinitely many lower endpoints.}
+Take $P=2^d\ge16$ and $m=3P-6$. Start with radii $2^i-1$ for
+$i=\epsilon,\ldots,d$, then append gaps $P-3$ and $P-2$.
+The final radius is $m$. These last gaps exceed $P/2$, differ from
+one another and obey Lemma~\ref{lem:spacing}. The count is
+$d+3-\epsilon=B(n)$.
+
+\paragraph{Infinitely many upper endpoints.}
+Let $m=2^j-1$ for $j\ge3$ and suppose $k=B(n)=j+1-\epsilon$
+marks suffice. Equality in the prefix bound forces the first crossing
+at $k-1$, with $s_{k-1}=m-\epsilon$ and $g_k=m+1$.
+Cutting at this largest gap, the union in~\eqref{eq:cover} at $t=m$
+has length at most $w_m+s_{k-1}$. Hence $w_m=m$.
+After reflection if necessary, all first $m-1$ blank commands are $+1$.
+
+Use radii $u=m-x\bmod n$. At $t\le m-1$ the forbidden radii are
+$\epsilon,\ldots,2t-1$. Each marked radius $r$ covers $r,\ldots,r+t-1$
+modulo $n$. Taking $t=2^{i-1}$ for $i=1,\ldots,j$ forces a mark in each
+$[2^{i-1},2^i-1]$ to cover $2^i-1$. Odd rings also need radius zero at
+$t=1$. These are all $k$ marks, with minimum radius $\epsilon$ and
+maximum at most $m$. At time $m$ their translated intervals cover
+at most $w_m$ plus the span of the radii. The span must therefore
+be at least $m-\epsilon$, so radius $m$ is marked.
+
+Put $P=2^{j-1}$. At $t=P$, covering $m-1$ requires a mark in
+$[P-1,m-1]$. The only mark in $[P,m]$ is already at $m$, forcing
+radius $P-1$.
+Thus the first two marks in slot order are $0,P$. The starts $1$
+and $n-P+1$ both give $P-1$ blanks and then a mark, at $P$ and 0
+respectively. The remaining $P$ commands must all be negative for
+the first start. Neither path sees another mark before completion.
+The second finishes at $n-P$, a contradiction. This proves
+Theorem~\ref{thm:sparse}.
+
+\newpage
+\section{Two conjectures that fail}\label{sec:experiments}
+The first fifteen even sizes $4,6,\ldots,32$ suggest
+$K(n)=\ceil{\log_2 n}$. The first counterexample is 34.
+The weaker guess that $K$ is nondecreasing on even sizes also fails.
+
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+$n$ & Deadline & $K(n)$ & Smaller layouts ruled out & Witness positions\\ \midrule
+34 & 17 & 5 & 52,956 & 0, 5, 11, 14, 16\\
+36 & 18 & 5 & 66,712 & 0, 5, 11, 15, 17\\
+38 & 19 & 6 & 584,935 & 0, 1, 6, 12, 16, 18\\
+40 & 20 & 5 & 102,091 & 0, 6, 13, 17, 19\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The layout at 40 has spacings $2,4,7,6$ in order of increasing
+radius. They satisfy Lemma~\ref{lem:spacing}. The failure at 38 is
+stronger than a failure to find well-spaced gaps. A second implementation
+tested every smaller marking, including all $\binom{38}{5}=501{,}942$
+five-mark choices. It uses lists and~\eqref{eq:bell}, with no spacing
+or symmetry filters. A hold before a new reading repeats the current
+bit in the undisclosed problem, so it can be moved to the end.
+The list search therefore tries just the two directions.
+
+\paragraph{Search protocol.}
+The main program represents sets by bit masks. It can reject a state
+immediately when a candidate position is farther from home than the
+remaining time. For the budget search it also applies~\eqref{eq:gaps}
+and fixes the orientation by reflection. The positions $m-1,m+1$
+for even $n$, or $m,m+1$ for odd $n$, must give opposite initial bits.
+Each pair needs opposite first nonzero moves to arrive by $m$, and
+holding conveys no information. The lower bound and explicit construction
+restrict the budgets tested. The Lakatos refuter replays the two stated
+conjectures against the exact minima. We supplied the laws and ranges
+after exploration. This replay tests the proposed laws on known data.
+
+\paragraph{Independent checks.}
+A bottom-up computation on all subsets agreed with the main solver on
+10,216 costs across all 1,016 layouts for $3\le n\le9$, including
+$r=0,\ldots,n$ and no disclosure. Lean~4 checks the policy equivalence
+in~\eqref{eq:bell}, the diameter bound, the single home mark with
+arbitrary delay, the four small odd exceptions, and the eight-slot
+claims in Figure~1. In particular the only triples attaining four
+ticks are $\{1,3,4\}$ and its reflection $\{4,5,7\}$. The general
+two-run and sparse-marker arguments are mathematical proofs with
+the finite computations indicated above. They have not been formalized
+in Lean.
+
+\paragraph{An open problem.}
+Which $n$ require the extra mark? The interval argument only tracks
+the history without detections. The sharpness proof uses compatibility
+between two possible first detections. A criterion combining those
+constraints could reduce the remaining search.
+
+\newpage
+\section{A controller and a single incorrect reading}
+A controller for the right-hand wheel in Figure~1 needs no startup index.
+The following table specifies its action on every realizable prefix.
+Equal reading prefixes have equal command prefixes. Here a dot is a hold.
+\begin{center}
+\small
+\begin{tabular}{rccc}
+\toprule
+Start&Bits before commands&Commands&Positions, including start\\ \midrule
+0&\texttt{0100}&\texttt{+--+}&0, 1, 0, 7, 0\\
+1&\texttt{1000}&\texttt{--+.}&1, 0, 7, 0, 0\\
+2&\texttt{0101}&\texttt{+---}&2, 3, 2, 1, 0\\
+3&\texttt{1010}&\texttt{---.}&3, 2, 1, 0, 0\\
+4&\texttt{1101}&\texttt{----}&4, 3, 2, 1, 0\\
+5&\texttt{0000}&\texttt{+++.}&5, 6, 7, 0, 0\\
+6&\texttt{0001}&\texttt{+++-}&6, 7, 0, 1, 0\\
+7&\texttt{0010}&\texttt{++-.}&7, 0, 1, 0, 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The controller can move away from home even if it is already there.
+It matches the full-information worst case. Some starts travel farther
+than their individual shortest paths. It assumes known direction and exact travel between settled
+detents. A sensor error can be silent. From start 5, changing the last bit
+of \texttt{0000} to one produces another valid transcript and leaves the
+wheel at 7. The C replay checks this example. No hardware trial has been
+performed. A bench test would use an independent encoder or camera to
+score each trajectory without giving the controller that position.
+
+\paragraph{One adversarial flip.}
+Allow at most one reversed bit at any time. Let $C$ contain positions
+still possible without an error and $E$ those possible with one error
+already spent. Initially $(C,E)=(C_8,\varnothing)$. If $L$ is the set
+matching the received bit, the updated pair before motion is
+\[
+              (C\cap L,\ (E\cap L)\cup(C\setminus L)).
+\]
+Apply one common command to both sets and require $C\cup E\subseteq\{0\}$
+at termination. A hold can now provide useful information. Applying
+the two-branch recurrence to all 256 tracks excludes six ticks.
+Exactly 12 tracks attain seven, all with four marks. One is
+$\{0,1,2,3\}$, whose clean optimum is also four. Keeping $\{1,3,4\}$
+requires eight ticks under the new criterion. We replayed each
+seven-tick policy from all eight starts with no flip and with a flip at
+each possible tick. These policies are separate from the nominal
+four-tick C controller.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{hidden} A. Bissell. \emph{The exact cost of hidden starts in three-pile shuffles}.
+Unpublished manuscript, 2026.
+\bibitem{bonet} B. Bonet. \href{https://proceedings.mlr.press/r7/bonet09a.html}{Deterministic POMDPs revisited}.
+UAI, 51--58, 2009.
+\bibitem{zhang} Y. Zhang and D. A. Shell.
+\href{https://arxiv.org/abs/2005.10994}{Abstractions for computing all robotic sensors that suffice to solve a planning problem}.
+ICRA, 8469--8475, 2020. See Section V.B and Figure 5.
+\bibitem{konsta} A.-M. Konsta, A. Lluch Lafuente and C. Matheja.
+\href{https://arxiv.org/abs/2405.10768}{What should be observed for optimal reward in POMDPs?}
+CAV, 373--394, 2024.
+\bibitem{wolfe} K. C. Wolfe and G. S. Chirikjian.
+\href{https://doi.org/10.1007/978-3-642-55146-8_17}{Error-tolerant cyclic sequences for vision-based absolute encoders}.
+\emph{Distributed Autonomous Robotic Systems}, 2014.
+\end{thebibliography}
+\endgroup
+\end{document}

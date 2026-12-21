@@ -1,0 +1,47 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,tikz}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\renewcommand{\familydefault}{\sfdefault}
+\newcommand{\target}[4]{
+\begin{scope}[shift={(#1,#2)}]
+ \draw[line width=.15mm] (0,0) circle[radius=40];
+ \foreach \m in {#3}{
+   \fill[black] ({90+45*\m-14}:27) arc[start angle={90+45*\m-14},delta angle=28,radius=27]
+                   -- ({90+45*\m+14}:37) arc[start angle={90+45*\m+14},delta angle=-28,radius=37] -- cycle;
+ }
+ \foreach \i in {0,...,7}{
+   \draw[line width=.2mm] ({90+\i*45}:38)--({90+\i*45}:40);
+   \node[font=\sffamily\bfseries\large] at ({90+\i*45}:22.5) {\i};
+ }
+ \draw[line width=.15mm] (-3,0)--(3,0) (0,-3)--(0,3) (0,0) circle[radius=1];
+ \node[font=\sffamily\bfseries\footnotesize] at (0,11) {#4};
+ \node[font=\sffamily\scriptsize] at (0,-11) {MARKS \quad #3};
+\end{scope}}
+\begin{document}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \node[anchor=west,font=\sffamily\bfseries\Large] at (0,0) {Rotary homing \quad / \quad Eight-detent optical targets};
+ \node[anchor=west,font=\sffamily\small] at (0,-8) {Print at 100\% on US Letter. Check the 50 mm scale before cutting the 80 mm discs.};
+ \node[anchor=west,font=\sffamily\small] at (0,-14) {Center the fixed reader at 12 o'clock, 32 mm from the axis. Set dark to 1 and white to 0.};
+ \node[anchor=west,font=\sffamily\small] at (0,-20) {A clockwise rotor step of $45^\circ$ brings the next higher number to the reader. Sample at rest.};
+ \target{44}{-68}{0}{A \quad / \quad Single}
+ \target{139}{-68}{0,3,6}{B \quad / \quad Spaced}
+ \target{44}{-156}{1,3,4}{C \quad / \quad Sparse}
+ \target{139}{-156}{0,1,2,3}{D \quad / \quad Four}
+ \draw[line width=.25mm] (4,-208)--(54,-208);
+ \foreach \i in {0,10,...,50}{
+   \draw[line width=.25mm] (4+\i,-206)--(4+\i,-210);
+   \node[font=\sffamily\footnotesize] at (4+\i,-214) {\i};
+ }
+ \node[anchor=west,font=\sffamily\small] at (59,-210) {mm};
+ \node[anchor=west,font=\sffamily\small] at (81,-207) {Nominal guaranteed ticks with matching policies};
+ \node[anchor=west,font=\sffamily\bfseries\small] at (81,-214) {A \quad 7\qquad B \quad 8\qquad C \quad 4\qquad D \quad 4};
+ \draw[black!40] (0,-222)--(183,-222);
+ \node[anchor=west,font=\sffamily\small] at (0,-228) {Use C with the four-tick C header. D can tolerate one wrong reading with a separate seven-tick policy.};
+ \node[anchor=west,font=\sffamily\small] at (0,-234) {Position labels are for independent scoring. Verify each physical reading before a run.};
+\end{tikzpicture}
+\end{center}
+\end{document}
