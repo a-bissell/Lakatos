@@ -1,0 +1,972 @@
+  \documentclass[11pt]{article}
+  \usepackage[letterpaper,margin=1.1in]{geometry}
+  \usepackage{lmodern,amssymb}
+\usepackage{amsmath,booktabs,listings}
+\usepackage[round]{natbib}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+  \usepackage{amsthm,hyperref}
+  \newcommand{\proofof}{Proof of}
+\hypersetup{hidelinks,pdftitle={The exact cost of hidden starts in three-pile shuffles},
+  pdfauthor={Alexander Bissell},pdfkeywords={perfect shuffles, partial observation,
+  adaptive synchronization, finite automata}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\newcommand{\arxivlink}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+  \title{The exact cost of hidden starts\\in three-pile shuffles}
+  \author{Alexander Bissell}
+  \date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two marked cards must reach prescribed positions at a common time.
+In each round a performer deals cyclically into three piles, learns the
+two pile labels and chooses one order for gathering the piles.
+Can the performer use the rounds spent identifying the cards to shorten
+the subsequent placement procedure? For $N=3(3^k-1)$ cards, $k\ge3$,
+and ordered zero-based target $(0,N/2)$, we prove that disclosing the
+current positions after $r$ gathers gives minimum horizon
+$2k+1+\min\{r,k\}$. Each of the first $k$ rounds of delay costs one
+gather. The next report identifies the pair before decision $k+1$.
+The resulting gap attains the general bound $\lceil\log_3 N\rceil-1$.
+A circular-distance obstruction gives this entire curve as a lower
+bound for asymptotically one third of all ordered targets. Even within
+this class the gap can vary, as examples on 78 cards show. For the matching
+construction at $(0,N/2)$ we give a finite proof on ternary digits,
+including the complete computation. A Lean formalization provides a
+second check.
+\end{abstract}
+
+\section{How much can one accomplish while learning the positions?}
+
+Consider a deck of 78 cards. Two spectators each mark a different card.
+The performer must put the first card on top and the second in position 40
+counting from the top, so the zero-based target is $(0,39)$.
+The performer deals one card at a time onto three
+piles in cyclic order, then gathers the piles in any order without turning
+them over. Each spectator names the pile containing their card just before
+the gather. The same procedure can be repeated.
+
+Seven gathers suffice when the initial positions are disclosed. With
+only the pile reports, four observations locate both cards. One can
+therefore spend three gathers on identification and begin the seven
+gathers on the fourth report. But each of the first three decisions
+already moves the cards. Could the performer choose those moves to
+bring every surviving pair within six gathers of the target?
+
+Even a partial head start has an exact price. Suppose that after $r$
+gathers the performer learns the current positions of both cards.
+For the 78-card deck we obtain
+\[
+\begin{array}{c|ccccc}
+  r & 0&1&2&3&\text{never}\\ \hline
+  \text{minimum gathers}&7&8&9&10&10.
+\end{array}
+\]
+We exhibit this pattern, with arbitrarily many unit increases, using
+just six actions and nine possible reports at every round.
+\subsection{Rules and main result}
+
+Positions are numbered from zero at the top. A deck of $N=bq$ cards
+is dealt from the top into $b\ge2$ piles, starting with pile zero.
+Each new card goes on top of its pile. If $\pi$ is the permutation
+assigning each pile its rank in the gathered deck, the position map is
+\begin{equation}\label{eq:physical}
+ D_\pi(x)=q\pi(x\bmod b)+q-1-\fl{x/b}.
+\end{equation}
+Indeed, $q-1-\fl{x/b}$ later cards land on top of this card.
+The marked cards are labeled, so the report is the ordered pair
+$(x\bmod b,y\bmod b)$, even when the pile labels coincide. One permutation
+acts on the whole deck.
+
+Fix a target consisting of two distinct positions in order. A policy of
+depth $t$ is a tree with one branch for each possible report at each
+internal node. A branch specifies a permutation and a subtree of depth
+one less. A leaf ends play. Fix a common horizon $t$. For an ordered
+distinct start $z$ and a depth-$t$ policy $T$, let $S_t(z,T)$ mean
+that play from $z$ under $T$ ends at the ordered target after exactly
+$t$ gathers. The two minima differ in the order of the quantifiers.
+\[
+ F=\min\{t:\ \forall z\ \exists T\ S_t(z,T)\},\qquad
+ R=\min\{t:\ \exists T\ \forall z\ S_t(z,T)\}.
+\]
+For $F$ the start is disclosed. Equivalently, one can choose a
+word of permutations for each start, since the play is then deterministic.
+For $R$ the same tree must work for all starts, using the entire
+report history. An impossible report can have
+an arbitrary continuation. Throughout, the minimum of an empty set
+is infinity, including for delayed disclosure.
+
+For each integer $r\ge0$, let $D(r)$ denote the minimum common horizon with one additional
+observation of the exact ordered pair immediately after gather $r$,
+before the next decision. At $r=0$ the start is disclosed. If play
+ends at or before $r$, the disclosure has no effect. Thus $D(0)=F$.
+After disclosure, the performer can track both positions exactly.
+
+\begin{theorem}\label{thm:main}
+For $b=3$, $k\ge3$, $q=3^k-1$, $N=3q$ and target $(0,N/2)$,
+\[
+ F=2k+1,\qquad R=3k+1,\qquad D(r)=2k+1+\min\{r,k\}
+ \quad(r\ge0).
+\]
+In particular, $R-F=k=\cl{\log_3 N}-1$.
+\end{theorem}
+
+\paragraph{Proof strategy.}
+Each extra round of delay costs at most one gather. At delay $k$ the
+next report makes disclosure redundant, so an endpoint gap of $k$
+forces all $k$ increments to equal one. In Section~\ref{sec:gap} the
+adversary keeps a whole interval of possible positions alive for
+$k-1$ rounds. The next report forces a separation that makes the
+target unreachable in the remaining $2k$ gathers. For the matching
+upper bound at $(0,M)$, where $M=N/2$, a disclosed performer spends
+$k$ gathers preparing two numbers with unequal ternary digits in
+every column. These digits permit a finish in $k+1$ gathers.
+Section~\ref{sec:digits} certifies preparation for every start by a
+finite calculation with 384 states.
+
+\subsection{The extremal disclosure curve}
+
+Throughout this subsection put $h=\cl{\log_b N}$.
+
+\begin{proposition}\label{prop:local}
+For any $b,q$ and ordered target as above with $F$ finite,
+\[
+ F\le R\le F+\cl{\log_b N}-1.
+\]
+\end{proposition}
+\begin{proof}
+Disclosure can only help. For each card maintain
+a containing interval, initially the whole deck. Restricting an interval
+of length $L$ to a reported residue selects at most $\cl{L/b}$
+consecutive rows. Equation~\eqref{eq:physical} sends them into an interval
+of that length, independently of the choice of gather. After $h-1$
+gathers the length is at most $\cl{N/b^{h-1}}\le b$. Thus the next report
+determines both pre-deal positions. Use that very gather for the first
+step of the disclosed procedure. There are at least two starts, so $F\ge1$.
+\end{proof}
+
+In fact, for any $N=bq$, the least worst-case number $H$ of ordered
+reports needed to identify the current pair is $h=\cl{\log_b N}$.
+The interval argument gives $H\le h$. In the other direction,
+$N-1\ge b^{h-1}$ and $N>b^{h-1}$. Thus the $N(N-1)$ ordered starts
+outnumber the $(b^2)^{h-1}$ possible transcripts of length $h-1$.
+On each transcript the same permutations act on all surviving starts,
+so these starts stay distinct. Earlier identification can be padded by
+tracking the known pair. This proves $H=h$. Counting alone leaves open
+how much steering can take place during identification.
+
+\begin{proposition}\label{prop:curve}
+Suppose $F$ is finite. For every $r\ge0$,
+\[
+ D(r)\le D(r+1)\le D(r)+1,\qquad D(h-1)=R.
+\]
+If $R-F=h-1$, then $D(r)=F+\min\{r,h-1\}$ for every $r$.
+\end{proposition}
+\begin{proof}
+Earlier disclosure simulates later disclosure by tracking the cards.
+Conversely, prepend one fixed gather, discard the report and start a
+depth-$D(r)$ procedure on the resulting pair. Its disclosure comes
+exactly when the new procedure receives its own. Hence delaying by one
+costs at most one gather.
+
+The reports-only performer can simulate disclosure after $h-1$ gathers.
+If a further action is needed, the next report identifies the pair
+before that action, by the interval argument. This remains true with
+arbitrary earlier gathers because the interval bound holds on each
+history. If no further action is needed, the disclosure is immaterial.
+Since disclosure may always be ignored, $D(h-1)=R$.
+
+Under the equality hypothesis the $h-1$ increments from $D(0)$ to
+$D(h-1)$ sum to $h-1$. Each is at most one, so every one equals one.
+Thereafter monotonicity and the upper bound $R$ force constancy.
+\end{proof}
+\subsection{Related work and scope of the contribution}
+
+\citet[pp.~281--283]{gergonne} discussed prescribed positions and
+following several selections through a deal. The closing discussion of
+\citet[Section~6]{dg} explicitly raises shortest placement of two cards
+and separately considers dealing into three piles with two pickup orders.
+Our question fixes one ordered destination, permits all six orders and
+compares two kinds of information at an exact common horizon.
+The author's description of the 27-card presentation
+\citep{perez} identifies ternary coincidence patterns for pairs.
+We make no priority claim for that observation. The distinction between 27 and 78 matters. On a
+power of three, the positive form of a move below rotates the ternary
+digits and permutes the rotated digit identically for both cards. The
+number of matching columns is invariant, precluding universal placement.
+
+For our non-power pile sizes, eventual reachability already follows
+from \citet[Theorem~1.4]{xia}. In their notation take three piles of
+size $q$. Their generators send $jq+i$ to $3i+\tau(j)$. The inverse
+maps are exactly the positive moves in Section~\ref{sec:gap}. The group
+is two-transitive, and each inverse in a finite permutation group is a
+positive power of its generator. In positive coordinates one can route
+each start to $(0,N-1)$, wait there under the identity pile order to
+equalize arrival times, and follow a fixed word to the target. This
+gives finite $F$, hence finite $R$. The group argument leaves the two
+minimum times undetermined. In the forward direction, $F$ asks for
+the first length at which the words from one source cover every ordered
+pair of distinct positions. Reversing those paths separately would give
+a different word for each start. It need not give consistent actions
+on histories that the performer cannot distinguish.
+
+In finite-state testing, homing identifies the current state, while
+adaptive synchronization drives all possibilities to a common state
+using observations \citep{homing,sync}. Here the state is the ordered
+pair and the problem is exact-horizon reachability of a prescribed
+state under partial observation. In particular, \citet[p.~63]{guo} describes
+homing followed by transfer to the target. Here transfer lengths
+must agree across starts, the first observation precedes the first
+action, and a policy can in principle use the same action for both
+learning and steering. The question is whether this freedom ever
+saves a gather in the worst case for our family.
+
+We know of no earlier determination of the two exact horizons for
+this family. The contribution is the matching pair of bounds.
+The lower bound forces an obstruction after a common report history.
+The upper bound uses a simultaneous placement construction with
+bounded digit carries. The disclosure curve then follows from
+Proposition~\ref{prop:curve}.
+\section{Delaying a separation obstruction}\label{sec:gap}
+
+Unless stated otherwise, fix an integer $k\ge3$ for the remainder of
+the paper and put
+\[
+ P=3^k,\qquad q=P-1,\qquad N=3q,\qquad M=N/2.
+\]
+All intervals of positions include their indicated integer endpoints.
+When the number of remaining rounds is odd, replace each physical
+position $x$ by $N-1-x$. Otherwise keep $x$. This gives the positive
+move, for assigned rank $a$,
+\begin{equation}\label{eq:step}
+ x\longmapsto qa+\fl{x/3}.
+\end{equation}
+Indeed, reflection complements the residue among three labels and the
+row among $q$ rows. If the input is reflected, use physical rank $a$ for
+the corresponding relabeled pile. If the output is reflected, use physical
+rank $2-a$. Both changes depend only on the clock. They preserve the set
+of starts and the information available to the performer, and terminal
+coordinates are physical. In particular, ranks $a,b'$ for the two cards
+are legal precisely when both belong to $\{0,1,2\}$ and
+\begin{equation}\label{eq:legal}
+ (a=b')\quad\Longleftrightarrow\quad (x\bmod3=y\bmod3).
+\end{equation}
+Such a partial assignment extends to a permutation by matching the
+unused labels and ranks.
+
+If a universal guarantee holds at depth $t$, it holds at every greater
+depth. Prepend fixed gathers and ignore their reports. With disclosure,
+compute the new start. This padding argument applies to the two universal
+guarantees and does not require monotonicity for any particular start.
+
+For chronological ranks $a_0,\ldots,a_{t-1}$ put
+$A_t=\sum_{i<t}a_i3^i$. Iterating~\eqref{eq:step} gives
+\begin{equation}\label{eq:word}
+ x_t=\fl{\frac{x+NA_t}{3^t}}.
+\end{equation}
+The induction step divides the previous quotient by three and adds
+$q a_t$, using $N=3q$.
+
+\subsection{A class of targets with separated windows}
+
+For an integer $z$ let $\|z\|_N=\min_{j\in\mathbb Z}|z-jN|$.
+This is the circular distance of its residue from zero. In this
+subsection $F,R,D(r)$ refer to an arbitrary ordered target $(A,B)$.
+
+\begin{theorem}\label{thm:many}
+For $k\ge3$, each target satisfying
+\begin{equation}\label{eq:far}
+ \|P(B-A)\|_N\ge P+2
+\end{equation}
+has $F\ge2k+1$ and $R\ge3k+1$. Exactly $N(P-6)$ ordered targets
+satisfy~\eqref{eq:far}.
+\end{theorem}
+
+\begin{lemma}\label{lem:gap}
+If two positions differ by $P$ or $2P$, no legal word of length $2k$
+takes them to a target satisfying~\eqref{eq:far} in positive coordinates.
+\end{lemma}
+\begin{proof}
+While their difference is divisible by three, the cards occupy the
+same pile and their distance divides by three. After $k$ moves it is
+one or two. This contraction also occurs in the marker constructions
+of \citet[Theorems~52--53]{huang}.
+
+A position $z$ taken to $d$ in $k$ moves satisfies
+$z\equiv Pd+e\pmod N$ for some $0\le e<P$ by~\eqref{eq:word}.
+Thus the two positions just before the last $k$ moves must belong to
+the circular windows starting at $PA$ and $PB$, each of length $P$.
+For offsets $e,f\in[0,P-1]$ their circular distance satisfies
+\[
+ \|P(B-A)+f-e\|_N\ge \|P(B-A)\|_N-|f-e|
+ \ge P+2-(P-1)=3.
+\]
+This is impossible even if one window crosses zero.
+\end{proof}
+
+Taking the start $(0,P)$ and using padding gives $F\ge2k+1$.
+For the report bound we show that the first $k$ decisions cannot
+exclude every such obstruction. Nine consecutive surviving positions
+suffice because two piles then offer the same three rows, one for each
+possible rank. The adversary names those piles before the gather.
+Once the ranks are known, the adversary can select rows witnessing the
+obstruction. To see why this still gives a single original start, we
+keep every ordered distinct pair in the interval consistent with the
+entire report history.
+
+\begin{lemma}\label{lem:delay}
+Against any depth-$3k$ policy there is a history of $k$ reports
+consistent with an original start whose current separation is $P$ or $2P$.
+\end{lemma}
+\begin{proof}
+Maintain a consecutive interval in which every ordered distinct pair is
+still possible. Initially use the whole deck. For $k-1$ rounds, report
+the same residue for both cards, choosing one of maximum multiplicity.
+If the interval has length $L$, the selected $\cl{L/3}$ positions have
+consecutive row numbers. Whatever the gather, one common rank carries
+all their ordered distinct pairs onto all ordered distinct pairs in
+another consecutive interval. Its length after these rounds is at least
+$\cl{N/3^{k-1}}=\cl{9-3^{2-k}}=9$.
+
+Take nine consecutive positions there. Each residue has three consecutive
+rows. The first rows take at most two values, so two different residues
+have identical row sets $\{r,r+1,r+2\}$. Report these two labels in
+order \emph{before} the performer chooses the gather. For ranks $a,b'$
+chosen in response, the rows $r+a,r+b'$ are available simultaneously.
+The new signed difference is
+\[
+ (qb'+r+b')-(qa+r+a)=(b'-a)P.
+\]
+Its absolute value is $P$ or $2P$. The choice of rows identifies a
+witness in the already specified report class. Each admissible pair at
+each stage has a predecessor in the preceding class, so tracing back
+yields a single original start realizing the history.
+\end{proof}
+
+\begin{proof}[\proofof{} Theorem~\ref{thm:many}]
+Lemma~\ref{lem:delay} leaves exactly $2k$ moves. Even disclosure at
+that point cannot secure success by Lemma~\ref{lem:gap}. Padding now
+gives $R\ge3k+1$.
+
+Fix $A$. As $B$ runs through the deck, $B-A$ runs through all residues
+modulo $N$. Since $\gcd(P,N)=3$, multiplication by $P$ hits each
+multiple of three exactly three times. Condition~\eqref{eq:far}
+selects the multiples in $[P+2,N-P-2]$, namely
+\[
+ P+3,\ P+6,\ \ldots,\ 2P-6.
+\]
+There are $(P-6)/3$ of them. None is zero, so the count is $P-6$
+choices of $B$ for each $A$, all distinct from $A$.
+\end{proof}
+
+The fraction of ordered distinct targets covered is
+\[
+ \frac{P-6}{N-1}=\frac13-\frac{14}{3(N-1)}.
+\]
+The count concerns this sufficient condition. Other targets may also
+have these lower bounds. At $N=78$ the condition covers
+$78\cdot21=1638$ targets.
+
+\begin{corollary}\label{cor:delay}
+Let $k\ge3$ and let $(A,B)$ be an ordered target satisfying~\eqref{eq:far}.
+Then for every integer $r\ge0$,
+\[
+ D(r)\ge 2k+1+\min\{r,k\}.
+\]
+If $F=2k+1$, equality holds for every $r$.
+\end{corollary}
+\begin{proof}
+Take any successful horizon $t$ at delay $r$. For $r\le k$, prepend
+$k-r$ fixed gathers as in Proposition~\ref{prop:curve}. This gives a
+procedure of length $t+k-r$ at delay $k$. Since $3^k<N\le3^{k+1}$,
+report $k+1$ identifies the pair before the next decision. Hence the
+procedure can run on reports alone, even if it ends before that report.
+Theorem~\ref{thm:many} gives $t+k-r\ge3k+1$. For $r>k$ the same
+simulation works without prepending any gathers, so $t\ge3k+1$.
+This proves the bound without assuming that a successful horizon exists.
+
+If $F=2k+1$, Proposition~\ref{prop:local} gives $R\le3k+1$.
+Theorem~\ref{thm:many} forces equality, and
+Proposition~\ref{prop:curve} gives the entire curve.
+\end{proof}
+
+\subsection{What the separation condition leaves open}
+
+The lower bounds on $F$ and $R$ do not determine their difference.
+On 78 cards, take $A=0$ and $B=39,13,22$. The residues of $27B$
+modulo 78 are respectively $39,39,48$, all in $[29,49]$. Direct
+calculation in physical coordinates gives
+\[
+\begin{array}{c|rrrr|rr}
+ (A,B)&D(0)&D(1)&D(2)&D(3)&R&R-F\\ \hline
+ (0,39)&7&8&9&10&10&3\\
+ (0,13)&8&9&10&11&11&3\\
+ (0,22)&8&9&9&10&10&2
+\end{array}
+\]
+The last two targets have the same disclosed cost but different gaps.
+The last row also disproves the assertion that a zero increment must
+be followed only by zero increments. Appendix~\ref{app:examples}
+gives the full calculation. These examples play no role in the proof
+of Theorem~\ref{thm:main}.
+
+As a finite check, \texttt{referee\_v3.py} computes attainable targets
+for each horizon from zero through thirteen on this deck. Among the $6006$ ordered distinct
+targets, the $1638$ satisfying~\eqref{eq:far} split into $168$, $750$
+and $720$ with $R-F$ equal to one, two and three respectively. These
+counts describe the 78-card deck only.
+
+We return to $(0,M)$. Since $P$ is odd, $PM\equiv M\pmod N$, and
+$M\ge P+2$. Thus both lower bounds apply. On 78 cards the argument
+keeps nine positions after two gathers. If the third gather uses
+ranks zero and two, the difference can be $2\cdot26+2=54$. Three
+further gathers reduce it to two, whereas the required windows
+$[0,26]$ and $[39,65]$ are 13 apart. The upper bound below uses the
+particular ternary expansion of $M$.
+
+\section{A sufficient condition for the last gathers}
+
+We now construct a word of length $2k+1$ for each disclosed start. The
+first $k$ gathers prepare the pair for a particularly simple finish.
+Write numbers in $[0,3P)$ using $k+1$ ternary digits, including leading
+zeros. Say that two such numbers \emph{differ throughout} if they have
+unequal digits in every column.
+
+\begin{lemma}\label{lem:finish}
+Suppose the current positions are $u,v$ and for some $s\in\{-1,1\}$
+the integer $w=v+sM$ lies in $[0,3P)$ and differs throughout from $u$.
+Then $k+1$ further gathers suffice.
+\end{lemma}
+\begin{proof}
+Use rank zero for the first card. For the second use rank one, except
+that its first rank is two when $s=1$. Initially $v$ and $w$ have
+the same residue since $3\mid M$. The first ranks are therefore legal.
+After $i$ further gathers, for $1\le i\le k+1$, the positions are
+\[
+ \fl{u/3^i},\qquad M+\fl{w/3^i}.
+\]
+For $i=1$ use $q=2M/3$ and the specified first rank. At each subsequent
+decision the residues are the corresponding digits of $u,w$, so the
+unequal ranks are legal. The formula follows by $q+M/3=M$.
+Both quotients vanish when $i=k+1$.
+\end{proof}
+The auxiliary $w$ may exceed the last deck index. Only $u,v$ are card
+positions.
+
+\begin{lemma}[Preparation]\label{lem:prepare}
+For every ordered distinct start $x,y$ there exist $k$ legal gathers
+whose resulting positions satisfy Lemma~\ref{lem:finish}.
+\end{lemma}
+
+For example, take $k=3$ and the obstructed positive start $(0,27)$.
+Use the same successive ranks $0,1,2$ for both cards. The pair moves
+through $(0,9)$ and $(26,29)$ to $(60,61)$. With $s=-1$ we have
+$w=22$, and the comparison is
+\[
+ \begin{array}{c|rrrr}
+ \text{column}&3&2&1&0\\ \hline
+ u&2&0&2&0\\
+ w&0&2&1&1
+ \end{array}
+\]
+The next four pairs are $(20,46),(6,41),(2,39),(0,39)$.
+Thus $u=(2020)_3$ and $w=(0211)_3$ differ in all four columns,
+including the leading zero of $w$. For the physical seven-round
+problem the corresponding initial
+positions are $(77,50)$.
+
+\section{Turning preparation into a finite calculation}\label{sec:digits}
+
+We prove Lemma~\ref{lem:prepare} by constructing a finite recognizer for
+a sufficient set of starts and showing it contains every required start.
+The recognizer guesses rank digits. A set of its states keeps all guesses
+still possible for a given input prefix. The finite calculation concerns
+sets of states, with no deck size parameter.
+
+\subsection{Equations for a witness}\label{sec:witness}
+
+Write $x=\sum_{i=0}^k x_i3^i$ and similarly for $y$.
+For this section write $a_i,b_i$ for the two ranks at step $i$, starting
+at $i=0$. Put $A=\sum_{i<k}a_i3^i$ and $B=\sum_{i<k}b_i3^i$.
+Equation~\eqref{eq:word} and $N=3P-3$ give
+\begin{equation}\label{eq:quot}
+ c=\fl{(x-3A)/P},\quad d=\fl{(y-3B)/P},\qquad
+ u=3A+c,\quad v=3B+d.
+\end{equation}
+We use Euclidean remainders even for negative numbers. For any integer
+$z$ write $[z]=z-3\fl{z/3}$.
+
+The report before step $i<k$ for the first card is digit $i$ of $x-3A$,
+meaning $[\fl{(x-3A)/3^i}]$. Indeed $NA_i\equiv-3A\bmod 3^{i+1}$,
+because $A-A_i$ is divisible by $3^i$ and $3P$ by $3^{i+1}$.
+The same calculation holds for the second card. Thus legality can be
+read from the subtraction columns, including column zero.
+
+For $1\le i\le k$ define
+\[
+ X_i=x_i-a_{i-1}+h_i,\qquad Y_i=y_i-b_{i-1}+j_i,
+ \qquad h_1=j_1=0.
+\]
+For $i<k$ take $h_{i+1}=\fl{X_i/3}$ and $j_{i+1}=\fl{Y_i/3}$.
+These signed borrows belong to $\{-1,0\}$ since the raw values range
+from $-3$ to $2$. Substituting $X_i=[X_i]+3h_{i+1}$ successively yields
+\[
+ x-3A=x_0+\sum_{i=1}^{k-1}3^i[X_i]+P X_k.
+\]
+Consequently $X_k=c$, $Y_k=d$. The ranks at step $i$ must agree exactly
+when $[X_i]=[Y_i]$ for $1\le i<k$. At step zero the test uses $x_0,y_0$.
+
+For addition use $M=3+3^2+\cdots+3^k$. The low digits of $u,w$ are
+$[c],[d]$ and must differ. Start the higher columns with signed carries
+$u_1=\fl{c/3}$ and $w_1=\fl{d/3}$. For $1\le i\le k$ require
+\begin{equation}\label{eq:add}
+ L_i=a_{i-1}+u_i-3u_{i+1},\qquad
+ R_i=b_{i-1}+w_i+s-3w_{i+1}
+\end{equation}
+to be distinct elements of $\{0,1,2\}$, and require
+$u_{k+1}=w_{k+1}=0$. The carry domains are $u_i\in\{-1,0\}$ and
+$w_i\in\{-1,0,1\}$, as the two sums before division lie in $[-1,2]$
+and $[-2,4]$. Multiplying~\eqref{eq:add} by $3^i$ and summing cancels
+the internal carries. With the endpoint conditions the results are
+\[
+ u=[c]+\sum_{i=1}^k3^i L_i,\qquad
+ w=[d]+\sum_{i=1}^k3^i R_i.
+\]
+This proves both the range and the digit condition, including the
+leading column. Hence any solution of these local tests supplies a
+legal witness to preparation.
+
+\subsection{Reading the high columns first}
+
+Reading from column $k$ down to column 1 lets us determine $c,d$ at the
+first transition. We keep only $C=\fl{c/3}$ and $D=\fl{d/3}$ after
+checking $[c]\ne[d]$. Just after column $i$, a state passed downwards is
+\begin{equation}\label{eq:state}
+ (C,D,s,h_i,j_i,u_i,w_i,E),\qquad E=(a_{i-1}=b_{i-1}).
+\end{equation}
+Here $C,D\in\{-1,0\}$ and $E$ is Boolean. Together with the domains above
+this gives $2^7\cdot3=384$ possible states. A special initial symbol
+$\ast$ is used only before the first transition.
+Figure~\ref{fig:transition} follows one choice through these tests.
+The incoming bit checks the preceding choice in scan order. The
+outgoing bit records the new ranks for the next lower column.
+
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[x=.01\linewidth,y=1cm,font=\small,
+  flow/.style={-{Stealth[length=2mm]},line width=.65pt},
+  box/.style={draw,rounded corners=2pt,inner sep=4pt,align=center},
+  wide/.style={box,text width=.82\linewidth},
+  half/.style={box,text width=.404\linewidth}]
+\node[anchor=west,font=\small\bfseries] at (0,0) {A\quad One witness, read from high to low};
+\draw[flow] (3,-.6) -- node[above,fill=white,inner sep=1pt] {scan} (68,-.6);
+\foreach \xx/\yy in {10/k,43/2,61/1}{
+  \node[box,minimum width=.15\linewidth] at (\xx,-1.02) {$(x_{\yy},y_{\yy})$};}
+\node at (26,-1.02) {$\cdots$};
+\draw[densely dashed] (72,-.45) -- (72,-1.68);
+\node[align=center] at (86,-1.02) {$(x_0,y_0)$\\final test only};
+\draw[flow] (68,-1.5) -- node[below,inner sep=1pt] {chronological ranks} (3,-1.5);
+\node[wide,fill=black!5] (guess) at (46,-2.72)
+  {At $i\ge1$ try $a,b'\in\{0,1,2\}$ and $h,j\in\{-1,0\}$.\\
+   $X=x_i-a+h,\quad Y=y_i-b'+j,\quad [z]=z-3\fl{z/3}$};
+\node[half,minimum height=2.15cm] (top) at (23,-4.97)
+  {\textbf{Initial input $\ast$}\quad $i=k$\\[2pt]
+   $U=W=0,\quad s\in\{-1,1\}$\\
+   Require $[X]\ne[Y]$.\\
+   $C=\fl{X/3},\quad D=\fl{Y/3}$};
+\node[half,minimum height=2.15cm] (ordinary) at (69,-4.97)
+  {\textbf{Ordinary input}\quad $i<k$\\
+   $(C,D,s,H,J,U,W,E)$\\
+   Keep $C,D,s$. Require\\
+   $(\fl{X/3},\fl{Y/3})=(H,J)$\\
+   $([X]=[Y])=E$};
+\draw[flow] (guess.south) -- ++(0,-.23) -| (top.north);
+\draw[flow] (guess.south) -- ++(0,-.23) -| (ordinary.north);
+\node[wide,fill=black!5] (test) at (46,-7.14)
+  {Try $\alpha\in\{-1,0\}$ and $\beta\in\{-1,0,1\}$.\\
+   $L_i=a+\alpha-3U,\qquad R_i=b'+\beta+s-3W$\\
+   Require distinct trits $L_i,R_i$. Discard any failed candidate.};
+\draw[flow] (top.south) -- (top.south |- test.north);
+\draw[flow] (ordinary.south) -- (ordinary.south |- test.north);
+\node[wide] (out) at (46,-8.96)
+  {\textbf{Output}\quad $(C,D,s,h,j,\alpha,\beta,E')$\\
+   $E'=(a=b')$ becomes the next equality test.};
+\draw[flow] (test) -- (out);
+\draw[flow] (out.east) -- (98,-8.96) -- node[midway,above,sloped,fill=white]
+  {$i>1$\quad use output as input at $i-1$} (98,-2.72) -- (guess.east);
+\node[wide,densely dashed] (end) at (46,-10.53)
+  {\textbf{After column 1}\quad Accept precisely when\\
+   $h_1=j_1=0,\quad u_1=C,\quad w_1=D,\quad E'=(x_0=y_0)$.};
+\draw[flow] (out) -- (end);
+\end{tikzpicture}
+
+\medskip
+\begin{minipage}{.97\linewidth}
+\small
+\textbf{B\quad One path for $(0,27)$ in positive coordinates.}
+The sign is $-1$. The output order is that of~\eqref{eq:state}.
+\[
+\begin{array}{c@{\quad}c@{\quad}c@{\quad}c}
+ i &(x_i,y_i)&(a,b')&\text{output}\\ \hline
+ 3 &(0,1)&(2,2)&(-1,-1,-1,-1,-1,0,-1,\mathrm{true})\\
+ 2 &(0,0)&(1,1)&(-1,-1,-1,0,0,-1,-1,\mathrm{true})\\
+ 1 &(0,0)&(0,0)&(-1,-1,-1,0,0,-1,-1,\mathrm{true})
+\end{array}
+\]
+At column 2, $X=Y=-1$ gives two borrows $-1$ and equal residues,
+as required by the first output. With $\alpha=\beta=-1$ and
+$(U,W)=(0,-1)$ the digits are $(0,2)$. The last two outputs coincide.
+The low trits $(0,0)$ pass the pending test.
+\end{minipage}
+\caption{One path supplies ranks for one start. Coverage instead takes
+the union of successors for each input prefix and retains minimal sets
+within each flag triple.}\label{fig:transition}
+\end{figure}
+
+Given input trits $x_i,y_i$, enumerate rank digits $a,b'$ and incoming
+borrows $h,j$. Compute $X=x_i-a+h$, $Y=y_i-b'+j$.
+\begin{itemize}
+\item From $\ast$, require $[X]\ne[Y]$, set $C=\fl{X/3}$,
+$D=\fl{Y/3}$, allow either sign and put $U=W=0$.
+\item From $(C,D,s,H,J,U,W,E)$ keep $C,D,s$ and require
+\[
+ (\fl{X/3},\fl{Y/3},[X]=[Y])=(H,J,E).
+\]
+\end{itemize}
+In either case enumerate incoming carries $\alpha,\beta$ in the two
+carry domains. Keep the transition precisely when $a+\alpha-3U$ and
+$b'+\beta+s-3W$ are distinct trits. Its output is
+$(C,D,s,h,j,\alpha,\beta,a=b')$.
+After column 1 require
+\begin{equation}\label{eq:end}
+ h_1=j_1=0,\qquad u_1=C,\qquad w_1=D,\qquad E=(x_0=y_0).
+\end{equation}
+\begin{lemma}[Path invariant]\label{lem:invariant}
+After reading columns $k$ down to $i$, each reachable
+state~\eqref{eq:state} has a witness assigning the ranks at steps
+$k-1$ down to $i-1$, one sign, and the borrows and carries on the
+processed block. The following properties hold.
+\begin{enumerate}
+\item The top raw differences have unequal residues and floor
+quotients $C,D$. The subtraction recurrences hold between every
+two adjacent processed columns.
+\item The addition digits differ in each processed column and the
+outgoing top carries vanish.
+\item Legality has been checked for steps $k-1$ down to $i$.
+The pending equality requirement on the reports at step $i-1$ is $E$.
+\end{enumerate}
+A path satisfying~\eqref{eq:end} therefore gives a legal preparing word.
+\end{lemma}
+\begin{proof}
+At column $k$ the transition from $\ast$ checks both top conditions
+and stores whether the ranks at step $k-1$ agree. There are no
+completed legality tests yet.
+
+Suppose the assertion holds through column $i+1$. Choose a predecessor
+witness for the transition at column $i$. The test against $H,J$ joins
+the subtraction recurrences across the boundary, and the equality
+test against $E$ checks the ranks already chosen for step $i$.
+The required outgoing carries $U,W$ join the addition equations.
+The new ranks, for step $i-1$, determine the next pending bit.
+This extends a single witness through column $i$. If two paths reach
+the same state, either witness suffices because all remaining tests
+use only the stored fields.
+
+At column 1 the final test supplies the zero initial borrows, matches
+the initial carries to $C,D$ and checks the ranks at step zero against
+$x_0,y_0$. The identities in Section~\ref{sec:witness} now give the
+two numbers required in Lemma~\ref{lem:finish}.
+\end{proof}
+
+The direction of this calculation is possible because the start is
+disclosed. To recover the word, retain one predecessor and its two
+ranks per reachable state at each layer. Starting at a passing state,
+follow these pointers back toward the top column. They give the ranks
+in chronological order. The number of states and the work per state
+per digit pair are bounded independently of $k$, so this takes $O(k)$
+bounded-state operations and $O(k)$ storage for the input trits and
+pointers.
+
+In the example $(0,27)$, both rank words have value $21$.
+Figure~\ref{fig:transition} reads the ranks $2,1,0$ in reverse
+chronological order.
+The top input is $(0,1)$, the ranks are $(2,2)$ and both incoming
+borrows are $-1$. Thus $(X,Y)=(-3,-2)$, giving low residues $(0,1)$
+and $C=D=-1$. The sign $-1$ and incoming carries $(0,-1)$ give
+top digits $(2,0)$. This transition passes the state
+$(-1,-1,-1,-1,-1,0,-1,\mathrm{true})$ to column 2.
+
+\subsection{An induction over all lengths}
+
+A node consists of a set $S$ of states and three flags $(e,f,g)$. The
+flags record whether the two high words read so far are equal, whether
+the first contains only twos, and whether the second contains only twos.
+Initially all flags are true and $S=\{\ast\}$. On a trit pair take the
+union of the outputs of all states in $S$ and update the flags by
+conjunction with the corresponding digit tests.
+
+At the end of a high word, $f$ or $g$ means that some card lies outside
+the deck for every choice of its low trit. Indeed the three excluded
+indices below $3P$ are $3P-3,3P-2,3P-1$. Such a node passes the
+terminal test vacuously, but must still be extended when considering
+longer words. Otherwise let $B(S)$ be the set of equality bits of states
+satisfying the first three carry and borrow requirements
+in~\eqref{eq:end}. Require
+\[
+ \mathrm{false}\in B(S),\qquad
+ e\ \text{or}\ \mathrm{true}\in B(S).
+\]
+Unequal low digits are always allowed. Equal low digits are required
+only if the higher words already differ. This covers exactly the
+distinct valid pairs.
+
+Say that $(\phi,S)$ covers $(\psi,T)$ when $\phi=\psi$ and
+$S\subseteq T$. The smaller set is harder to satisfy. A passing node
+certifies every node it covers, and extension by a given trit pair
+preserves coverage because it takes a union over states.
+
+For a layer $\mathcal L$, let $\Phi(\mathcal L)$ extend every node in
+all nine ways and keep the inclusion-minimal sets separately for each
+flag triple. This family is unique regardless of the order of the
+tests. Let $\mathcal L_0$ contain only the initial node and set
+$\mathcal L_{n+1}=\Phi(\mathcal L_n)$. The symbol $\ast$ disappears
+after the first transition.
+
+Each actual node after $n$ letters is covered by a retained node.
+Indeed the claim holds at zero. Extend a covering node by the actual
+next letter. If its extension is discarded, some retained subset with
+the same flags covers that extension and hence the actual successor.
+This is the antichain principle for universality tests
+\citep{antichain}.
+
+The retained node may have arisen from a different word. For a valid
+input, if that node passes, select a state for the required low digits
+in the retained set. Inclusion puts that state in the reachable set
+for the actual input. Lemma~\ref{lem:invariant} then supplies a
+witness on that input, without splicing paths from different words.
+
+\begin{lemma}[Finite calculation]\label{lem:finite}
+All nodes in $\mathcal L_3,\ldots,\mathcal L_{13}$ pass the terminal
+test, and $\mathcal L_{13}=\mathcal L_{11}$.
+\end{lemma}
+\begin{proof}
+Appendix~\ref{app:code} gives the complete exhaustive calculation.
+The function \texttt{below} implements one transition, including the
+special boundary. The function \texttt{advance} processes distinct
+sets in increasing cardinality, so every proper subset is considered
+before a set it could remove. The function \texttt{accepts} tests both
+possible low-digit relations. The intermediate cardinalities are
+\[
+\begin{array}{c|rrrrrrr}
+n&1&2&3&4&5&6&7\\ \hline
+|\mathcal L_n|&9&81&539&1191&1320&1413&1163\\[2pt]
+n&8&9&10&11&12&13\\ \hline
+|\mathcal L_n|&1058&751&794&718&788&718
+\end{array}
+\]
+The final comparison tests equality of the sets of nodes, including
+every flag and state. The two counts of 718 alone would not suffice.
+\end{proof}
+
+\begin{proof}[\proofof{} Lemma~\ref{lem:prepare}]
+Lemma~\ref{lem:finite} and the depth-independent operator give
+$\mathcal L_{13+j}=\Phi^j(\mathcal L_{13})
+=\Phi^j(\mathcal L_{11})=\mathcal L_{11+j}$ for every $j\ge0$.
+Thus every retained node passes at every depth $k\ge3$.
+
+Coverage gives the terminal test for every actual high word. For a
+valid distinct pair the test selects a state matching its low trits,
+and a path to that state gives the required rank words.
+\end{proof}
+
+\begin{proof}[\proofof{} Theorem~\ref{thm:main}]
+Preparation followed by Lemma~\ref{lem:finish} gives $F\le2k+1$.
+The target $(0,M)$ satisfies~\eqref{eq:far}, so Theorem~\ref{thm:many}
+gives $F=2k+1$. Corollary~\ref{cor:delay} now yields the formula
+for every delay. In particular $R=D(k)=3k+1$.
+\end{proof}
+
+\section{Verification and limits}
+
+Lemma~\ref{lem:finite} is the only computational step in
+Theorem~\ref{thm:main}. Neither appendix needs external data.
+Run \texttt{python verify\_all.py} beside the manuscript source to check
+both appendices. The formal results described below require the separate
+Lean project, including \texttt{Count.lean} and \texttt{Audit.lean}.
+The Python runner does not check those proofs.
+
+The optional \texttt{--exhaustive} run includes an unpruned calculation
+in \texttt{referee\_check.py}. Starting with all 722 distinct nodes at
+depth three, the script extends each newly seen node in all nine ways.
+It counts a node (flags and full state set) only once across these
+depths. The loop visited $1{,}949{,}211$ distinct nodes and terminated
+with zero new nodes. This checks the effect of pruning within the same
+digit model. It is separate from the Lean certificate and does not
+independently validate the physical model.
+
+As a second check, the Lean 4.37.1 theorem
+\texttt{Penalty.Replay.intended} uses trees of pile permutations
+indexed by ordered reports. It evaluates play from a fixed start and
+uses the count of later cards in each pile. The formalization proves
+equivalence with recursion on sets of possible positions and verifies
+the reflection argument.
+
+Lean uses the same digit equations but checks a different finite witness.
+There are 1,127 nodes for lengths at least three and $1+9+81$ initial
+nodes. For each node and input the witness names a successor. Every
+required successor state comes with a source state and rank pair
+certifying its transition. The kernel checks these data, and induction
+gives coverage without a periodicity test. The theorem uses only
+propositional extensionality, classical choice and quotient soundness.
+
+The combined theorem \texttt{Penalty.Targets.versionThree} assumes
+only $k\ge3$. It verifies the exact curve at $(0,M)$, the target
+count and both assertions of Corollary~\ref{cor:delay}. For the count,
+Lean checks inverse maps between the eligible targets and the integers
+from zero through $N(P-6)-1$.
+
+The explicit tree equivalence above concerns the two endpoints at
+$(0,M)$. For delayed play the proof recurses on the set of possible
+pairs. Each report admits one common action until disclosure, when
+each surviving pair gets its own continuation. At $(0,M)$ actions
+are represented by two legal ranks. The corollary uses the general
+equal-pile game with permutations. The lemma
+\texttt{Penalty.Targets.toPhysical} restricts each such permutation
+to the two reported labels to apply the reports-only lower bound.
+
+For arbitrary equal piles Lean uses $N\le b^{j+1}$ as the power
+bound. It verifies the endpoint simulation at delay $j$, the increment
+and localization inequalities for the corresponding minima, and
+saturation when $R=F+j$. The transcript count for $H$, the passage
+to limiting density, the numerical comparisons in
+Appendix~\ref{app:examples} and the 78-card gap counts
+in Section~\ref{sec:gap} are separate from the Lean results.
+
+The restriction $k\ge3$ is material. At $k=2$ the physical start
+$(0,15)$ cannot reach $(0,12)$ in five gathers. To check this small
+case directly, start with $T_0=\{(0,12)\}$ and form
+\[
+ T_{j+1}=\{(D_\pi^{-1}(x),D_\pi^{-1}(y)):(x,y)\in T_j,\ \pi\in S_3\},
+\]
+where $S_3$ denotes the six pile orders and
+$D_\pi^{-1}(z)=3(7-(z\bmod8))+\pi^{-1}(\fl{z/8})$.
+The five iterations omit $(0,15)$, $(1,16)$ and $(2,17)$ among ordered
+distinct starts. The first failure is also checked in Lean.
+
+The proof leaves open a structural question. Which pile sizes and
+ordered targets force equality in Proposition~\ref{prop:local}?
+The delayed obstruction uses $q+1=3^k$, while the finishing rule uses
+the particular ternary expansion of $N/2$. Separating these two
+requirements may help identify other extremal families.
+
+\begingroup
+\small
+\setlength{\bibsep}{4pt plus 1pt}
+\begin{thebibliography}{10}
+
+\bibitem[De Wulf et al.(2006)]{antichain}
+M.~De Wulf, L.~Doyen, T.~A. Henzinger and J.-F. Raskin.
+\href{https://doi.org/10.1007/11817963_5}{Antichains: A new algorithm for checking universality of finite automata}.
+In \emph{Computer Aided Verification}, pp.~17--30, 2006.
+
+\bibitem[Diaconis and Graham(2007)]{dg}
+P.~Diaconis and R.~Graham.
+\href{https://doi.org/10.1080/10724117.2007.11974694}{The solutions to Elmsley's problem}.
+\emph{Math Horizons} 14(3), 22--27, 2007.
+\href{https://fanchung.ucsd.edu/ron/papers/07_01_elmsley_old.pdf}{Author version}, Section~6.
+
+\bibitem[Gergonne(1813--1814)]{gergonne}
+J.~D. Gergonne.
+\href{https://www.numdam.org/item/AMPA_1813-1814__4__276_1/}{Recherches sur un tour de cartes}.
+\emph{Annales de math\'ematiques pures et appliqu\'ees} 4, 276--283, 1813--1814.
+
+\bibitem[Guo(2006)]{guo}
+Q.~Guo.
+\href{https://bura.brunel.ac.uk/handle/2438/3064}{Improving fault coverage and minimising the cost of fault identification when testing from finite state machines}.
+PhD thesis, Brunel University, 2006.
+
+\bibitem[Huang et al.(2025)]{huang}
+E.~Huang, T.~Khovanova, T.~Kilybayev, R.~Li, B.~Ni, L.~Seidel,
+S.~Sharma, N.~Sheffield, V.~Varanasi, A.~Yin, B.~Yun and W.~Zelevinsky.
+Card dealing math. \arxivlink{2509.11395}, 2025.
+
+\bibitem[Kushik and Yevtushenko(2015)]{homing}
+N.~Kushik and N.~Yevtushenko.
+Adaptive homing is in P. \arxivlink{1504.02444}, 2015.
+
+\bibitem[P\'erez Buend\'ia(2026)]{perez}
+J.~R. P\'erez Buend\'ia.
+\href{https://www.cimat.mx/~rogelio.perez/media/divulgacion/dos-cartas-applet.html}{Dos cartas en el problema de Gergonne}.
+CIMAT, interactive presentation, 2026.
+\href{https://www.cimat.mx/~rogelio.perez/cv/}{Author's description} under
+\emph{Dos cartas a la vez}.
+
+\bibitem[Xia et al.(2024)]{xia}
+B.~Xia, J.~Zhang, Z.~Zhang and W.~Zhu.
+\href{https://doi.org/10.1017/fms.2024.121}{A complete classification of shuffle groups}.
+\emph{Forum of Mathematics, Sigma} 12, e104, 2024.
+
+\bibitem[Yenig\"un et al.(2017)]{sync}
+H.~Yenig\"un, N.~Yevtushenko and N.~Kushik.
+\href{https://doi.org/10.1016/j.ipl.2017.07.001}{The complexity of checking the existence and derivation of adaptive synchronizing experiments for deterministic FSMs}.
+\emph{Information Processing Letters} 127, 49--53, 2017.
+
+\end{thebibliography}
+\endgroup
+
+\clearpage
+\appendix
+\renewcommand{\theHsection}{app.\Alph{section}}
+\section{Reproducing the finite calculation}\label{app:code}
+
+Run the listings in order as a single Python file (Python 3.9 or later).
+They use only the standard library. The initial symbol is \texttt{None}.
+Integer division rounds down, and the remainder modulo three is
+nonnegative. Memoization saves repeated transition calculations.
+The final line prints \texttt{verified} only after all tests succeed.
+
+\lstset{basicstyle=\small\ttfamily,columns=fullflexible,keepspaces=true,
+ showstringspaces=false,language=Python,keywordstyle=\bfseries,
+ frame=lines,aboveskip=6pt,belowskip=6pt}
+\lstinputlisting[firstline=1,lastline=29]{check.py}
+
+In the first part, the variables \texttt{U,W} hold the required outgoing
+carries, while \texttt{u,w} range over incoming carries. The pair
+\texttt{a,b} gives the ranks at the preceding column. The second part computes the minimal sets separately for each flag
+triple. It tests the current layer before any further extension.
+\newpage
+\lstinputlisting[firstline=30]{check.py}
+
+\clearpage
+\section{Checking the 78-card counterexamples}\label{app:examples}
+
+In this Python 3.9 or later listing, \texttt{back} lists the old positions
+in each possible new order, reversing each pile. Inverting each list gives
+the forward map. From the singleton target, successive inverse images
+give \texttt{pre[t]}, the starts that can reach it in exactly $t$ gathers.
+
+Thus $S\subseteq\texttt{pre[t]}$ is necessary for success on a set $S$
+of possible pairs, and sufficient at disclosure or when $t=0$. Otherwise
+each nonempty report class needs one permutation whose image wins with
+both clocks reduced by one. This proves the recursion by induction on $t$.
+We try horizons zero through eleven in order. Delay twelve gives $R$,
+since disclosure then falls outside every tested horizon.
+
+\lstset{basicstyle=\footnotesize\ttfamily}
+\lstinputlisting{examples.py}
+
+\section*{AI Disclosure}
+OpenAI's Codex drafted all sections and both appendices, wrote the Python
+checks and Lean proofs, and assisted with literature review and revision.
+Its mathematical contributions included finding conjectures and
+counterexamples and developing the separation, disclosure, counting and
+finite-state arguments. It also prepared the transition diagram,
+revised the exposition and implemented the verification runner.
+
+\end{document}
