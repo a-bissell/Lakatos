@@ -9,18 +9,20 @@ Use assertions enabled throughout. Set `PYTHONUTF8=1` for direct scripts.
 
 | Run `python tools/verify.py JOB` | Coverage |
 |---|---|
-| `wheel` | Temporary source copy, wheel, clean isolated environment, public imports and CLI |
+| `wheel` | Temporary source copy, wheel, clean isolated environment, public imports and CLI on Python 3.9 and 3.11 in CI |
 | `fast` | `python -m pytest -q` then `python -X utf8 check_all.py` including both domains and `python -S paper/verify.py` |
 | `windows` | pytest and package, cards and graphs ledgers |
 | `replay` | Frozen clique discovery and validation, independent witnesses, information cover and adversarial controls, certificate source comparison |
-| `full` | pytest, `python -X utf8 check_all.py --slow` (includes fast and both clique checks), `python -S paper/round2-check.py`, `python -S paper/round2_test.py` and remaining replay controls |
-| `proof` | Install Elan and `leanprover/lean4:v4.37.1` first. Runs `lake build` and `lake env lean Information.lean` inside formal, then `python -S paper/check_lean.py` at root |
+| `full` | pytest, `python -X utf8 check_all.py --slow` (includes fast and both clique checks), `python -S paper/adversarial.py`, `python -S paper/round2-check.py`, `python -S paper/round2_test.py` and remaining replay controls |
+| `proof` | Install Elan and `leanprover/lean4:v4.37.1` first. Runs `lake build`, `lake env lean Audit.lean` and `lake env lean Information.lean` inside formal, then `python -S paper/check_lean.py` at root |
 
 For a subset use `python -X utf8 check_all.py --slow --only "clique" -j 1`.
 The runner checks all selected processes for exit status and stdout
 verdicts, with failure markers on either stream. Frontier probes t19 through
 t22 have intentional below-bound failures and use overall verdicts.
-All 63 original checks retain text contracts. The tests also read structured
+The job wrapper checks completion markers and ledger counts, including
+both PR replay entries. Update these counts when intentionally changing
+the inventory. All 63 original checks retain text contracts. The tests also read structured
 refuter and oracle results and verify a valid and a corrupt cut table.
 The [card audit](formal/Audit.lean) permits only `propext`, `Classical.choice`
 and `Quot.sound`. The [paper runner](paper/check_lean.py) requires the exact

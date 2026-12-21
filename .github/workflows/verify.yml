@@ -24,6 +24,8 @@ jobs:
             github.event_name == 'pull_request' && '["wheel","fast","windows","proof","replay"]' ||
             github.event_name == 'push' && '["wheel","fast","windows","proof"]' ||
             '["wheel","full","windows","proof"]') }}
+        include:
+          - task: wheel-min
     runs-on: ${{ matrix.task == 'windows' && 'windows-latest' || 'ubuntu-24.04' }}
     timeout-minutes: 90
     defaults:
@@ -31,16 +33,16 @@ jobs:
         shell: bash
     env:
       PYTHONUTF8: '1'
-      TASK: ${{ matrix.task }}
+      TASK: ${{ matrix.task == 'wheel-min' && 'wheel' || matrix.task }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
       - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
         with:
-          python-version: '3.11'
+          python-version: ${{ matrix.task == 'wheel-min' && '3.9' || '3.11' }}
       - name: Install verification extras
-        if: matrix.task != 'wheel' && matrix.task != 'proof'
+        if: env.TASK != 'wheel' && env.TASK != 'proof'
         run: python -m pip install -e '.[proof,dev]'
       - name: Install pinned Lean
         if: matrix.task == 'proof'
@@ -49,17 +51,24 @@ jobs:
           sudo apt-get install -y elan
           elan toolchain install "$(cat formal/lean-toolchain)"
       - name: Run checks
+        id: checks
         run: |
           mkdir -p .runs
           python tools/verify.py "$TASK" 2>&1 | tee .runs/verification.log
-          git diff --exit-code HEAD --stat
+      - name: Check for generated changes
+        if: always() && steps.checks.outcome != 'skipped'
+        run: |
+          git status --porcelain --untracked-files=all | tee .runs/changes.log
+          test ! -s .runs/changes.log
       - name: Record result
         if: always()
-        run: echo "### $TASK - ${{ job.status }} ($RUNNER_OS)" >> "$GITHUB_STEP_SUMMARY"
+        run: echo "### ${{ matrix.task }} - ${{ job.status }} ($RUNNER_OS)" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: failure()
         with:
           name: failed-${{ matrix.task }}
-          path: .runs/verification.log
+          path: |
+            .runs/verification.log
+            .runs/changes.log
           include-hidden-files: true
           retention-days: 7

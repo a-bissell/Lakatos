@@ -175,6 +175,8 @@ _unit_policy()
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        raise SystemExit('ledgers require assertions enabled')
     print('lakatos/oracle.py unit checks: PASS (log-and-suppress, sampling pin '
           'on/off, multi-match and abstain-only ABSTAIN, refine, NOT_MATCHED '
           'is not novel, drift summary — over stub recognizers, no domain)')

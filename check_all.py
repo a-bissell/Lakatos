@@ -126,7 +126,10 @@ _TRICK_MUST = {
     't21': r'FOUR-PILE LAW VERIFIED',
     't22': r'GENERAL-b LAW VERIFIED',
 }
-_TRICK_FORBID = {k: r'REFUTED' for k in _TRICK_MUST}
+# The frontier rows can contain "law FAIL" and "(predicted FAIL)".
+# Any other failed row still invalidates the aggregate verdict.
+_TRICK_FORBID = {k: r'REFUTED|(?<!law )(?<!predicted )\bFAIL(?:ED)?\b'
+                 for k in _TRICK_MUST}
 
 
 def _trick_key(fn):
@@ -155,6 +158,8 @@ def run(check, timeout=1800):
         out = stdout + '\n' + output(p.stderr)
         if p.returncode:
             why = f'exit {p.returncode}'
+        elif re.search(r'\bFAIL(?:ED)?\b', output(p.stderr)):
+            why = 'forbidden marker on stderr'
         elif not re.search(check['must'], stdout, re.M):
             why = f'no verdict matching /{check["must"]}/'
         elif check['forbid'] and re.search(check['forbid'], out, re.M):

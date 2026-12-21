@@ -45,5 +45,7 @@ def verify(n):
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        raise SystemExit('ledgers require assertions enabled')
     for n in range(8):
         verify(n)

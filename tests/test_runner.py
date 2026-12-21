@@ -25,6 +25,17 @@ def test_child(code, reason):
         assert result['why'].startswith(reason)
 
 
+@pytest.mark.parametrize('message,ok', [
+    ('law FAIL (predicted FAIL)', True),
+    ('FAIL over 100 cases', False),
+    ('REFUTED', False),
+])
+def test_frontier(message, ok):
+    check = next(c for c in runner.CHECKS if c['name'].startswith('tricks/t22_'))
+    code = f"print('GENERAL-b LAW VERIFIED'); print({message!r})"
+    assert runner.run(dict(check, argv=child(code)['argv']))['ok'] is ok
+
+
 def test_timeout():
     result = runner.run(child("print('PASS', flush=True); print('detail', file=sys.stderr, "
                               "flush=True); import time; time.sleep(30)"), timeout=2)
@@ -49,7 +60,8 @@ def test_cli(args, status, message):
     assert p.returncode == status and message.encode() in p.stdout + p.stderr
 
 
-@pytest.mark.parametrize('args', [['check_all.py'], ['-m', 'lakatos']])
+@pytest.mark.parametrize('args', [['check_all.py'], ['-m', 'lakatos'],
+                                  ['-m', 'lakatos.oracle'], ['-S', 'paper/round2_test.py']])
 def test_optimized(args):
     p = subprocess.run([sys.executable, '-O', *args], capture_output=True)
     assert p.returncode and b'require assertions' in p.stderr
@@ -78,3 +90,14 @@ def test_broken_optional_dependency(monkeypatch, capsys):
     monkeypatch.setattr(cli.importlib, 'import_module', broken)
     assert not cli.run_all()
     assert 'FAIL' in capsys.readouterr().out
+
+
+@pytest.mark.parametrize('code', [
+    'pass',
+    "print('DONE', file=sys.stderr)",
+    "print('DONE'); print('FAIL', file=sys.stderr)",
+    "print('DONE'); sys.exit(1)",
+])
+def test_job_rejects_false_pass(code):
+    from tools.verify import checked
+    assert checked(child(code)['argv'], '^DONE$') != 0

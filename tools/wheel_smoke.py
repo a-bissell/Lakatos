@@ -41,9 +41,15 @@ assert importlib.util.find_spec('domains') is None
 """, str(ROOT))
         report = run('-m', 'lakatos')
         print(report)
-        if 'LAKATOS LEDGERS PASS' not in report or report.count('SKIP') != 1:
+        if ('LAKATOS LEDGERS PASS' not in report or report.count('SKIP') != 1
+                or 'lakatos.proof_kernel  SKIP (sympy not installed' not in report
+                or 'FAIL' in report):
             raise SystemExit('Unexpected plain wheel ledger')
-        print(run('-m', 'lakatos', 'refuter'))
+        module = run('-m', 'lakatos', 'refuter')
+        print(module)
+        if 'lakatos/refuter.py unit checks: PASS' not in module or 'FAIL' in module:
+            raise SystemExit('Missing refuter verdict')
+        print('WHEEL PASS')
 
 
 if __name__ == '__main__':
