@@ -1,0 +1,133 @@
+\documentclass{article}
+\usepackage[paperwidth=270mm,paperheight=185mm,margin=0mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,tikz,hyperref}
+\hypersetup{pdftitle={A one-bit magnetic router | Lakatos and the Microfluidic Causal Chamber},colorlinks=true,urlcolor=teal}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{143446}
+\definecolor{blue}{HTML}{2161BA}
+\definecolor{red}{HTML}{C7462C}
+\definecolor{sage}{HTML}{007462}
+\definecolor{mid}{HTML}{456276}
+\definecolor{yellow}{HTML}{A45A06}
+\definecolor{pale}{HTML}{EDF4F4}
+\definecolor{aqua}{HTML}{BDE5EC}
+\definecolor{line}{HTML}{B1C8CC}
+\renewcommand{\familydefault}{\sfdefault}
+\newcommand{\topline}[3]{%
+\fill[white] (0,0) rectangle (270,185);
+\node[anchor=west,sage,font=\bfseries\small] at (12,175){LAKATOS\quad / \quad MICROFLUIDIC CAUSAL CHAMBER};
+\node[anchor=east,mid,font=\small] at (258,175){BENCH CONCEPT\qquad #1 / 02};
+\node[anchor=west,ink,font=\bfseries\fontsize{23}{26}\selectfont] at (12,163){#2};
+\node[anchor=west,mid,font=\large] at (12,153.5){#3};
+\draw[line] (12,14)--(258,14);}
+\newcommand{\para}[4]{\node[anchor=north west,align=left,ink,text width=#3mm,font=\fontsize{10.8}{13.5}\selectfont] at (#1,#2){#4};}
+\newcommand{\hd}[3]{\node[anchor=west,ink,font=\bfseries\large] at (#1,#2){#3};}
+\newcommand{\basepage}{\begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm,shift={(current page.south west)},every node/.style={inner sep=0,outer sep=0,color=ink}]}
+\newcommand{\bead}[3]{\filldraw[draw=white,line width=.4pt,fill=#3] (#1,#2) circle (1.05mm);}
+\newcommand{\chip}[3]{%
+\begin{scope}[shift={(#1,#2)}]
+\pgfmathtruncatemacro{\last}{24+#3}
+\pgfmathtruncatemacro{\exitx}{12+#3}
+\pgfmathtruncatemacro{\blo}{4+#3}
+\pgfmathtruncatemacro{\bhi}{7+#3}
+\filldraw[rounded corners=1mm,fill=pale,draw=line] (-6,-7) rectangle (6+3*\last,12);
+\draw[ink,line width=1.6mm] (0,0)--(3*\last,0);
+\foreach \i in {12,\exitx}{\draw[ink,line width=1.6mm] (3*\i,0)--(3*\i,3);}
+\draw[white,line width=1.05mm] (0,0)--(3*\last,0);
+\foreach \i in {12,\exitx}{\draw[white,line width=1.05mm] (3*\i,0)--(3*\i,3);}
+\foreach \i in {0,...,\last}{\fill[mid!55] (3*\i,0) circle (.21mm);}
+\foreach \i in {4,...,7}{\fill[red] (3*\i,0) circle (.55mm);}
+\foreach \i in {\blo,...,\bhi}{\fill[blue] (3*\i,0) circle (.55mm);}
+\draw[yellow,thick] (34.8,-1.2) rectangle (37.2,1.2);
+\node[red,font=\footnotesize\bfseries] at (36,7.5) {12};
+\node[blue,font=\footnotesize\bfseries] at (3*\exitx,7.5) {\exitx};
+\node[mid,font=\scriptsize,anchor=west] at (-2,-4){0};
+\node[mid,font=\scriptsize,anchor=east] at (3*\last+1,-4){\last};
+\node[red,font=\scriptsize] at (16.5,-4){A};
+\node[blue,font=\scriptsize] at (3*\blo+4.5,-4){B};
+\end{scope}}
+\begin{document}
+\null
+\basepage
+\topline{01}{A one-bit magnetic router}{Two passive beads, two destinations and a single optical window. One moving magnet array drives both beads.}
+\fill[rounded corners=2mm,pale] (12,83) rectangle (258,146);
+\node[anchor=west,mid,font=\small\bfseries] at (17,140){TOP VIEW \quad / \quad GAP 6};
+\node[anchor=east,mid,font=\small] at (253,140){Target slide footprint \quad 75 $\times$ 25 mm};
+\begin{scope}[shift={(39,112)}]
+\draw[ink,line width=3.1mm,line cap=round] (0,0)--(192,0);
+\foreach \i in {12,18}{\draw[ink,line width=3.1mm,line cap=round] (6.4*\i,0)--(6.4*\i,6.4);}
+\draw[white,line width=2.5mm,line cap=round] (0,0)--(192,0);
+\foreach \i in {12,18}{\draw[white,line width=2.5mm,line cap=round] (6.4*\i,0)--(6.4*\i,6.4);}
+\foreach \i in {0,...,30}{\fill[line] (6.4*\i,0) circle (.38mm);}
+\foreach \i in {4,...,7}{\fill[red!55] (6.4*\i,0) circle (.85mm);}
+\foreach \i in {10,...,13}{\fill[blue!55] (6.4*\i,0) circle (.85mm);}
+\foreach \i in {0,4,7,10,12,13,18,30}{\node[font=\footnotesize,mid] at (6.4*\i,-5.3){\i};}
+\draw[yellow,very thick] (74.65,-2.1) rectangle (78.95,2.1);
+\draw[red,dashed,thick] (76.8,6.4) circle (1.3mm);
+\draw[blue,dashed,thick] (115.2,6.4) circle (1.3mm);
+\node[red,font=\bfseries] at (76.8,12){A goal};
+\node[blue,font=\bfseries] at (115.2,12){B goal};
+\draw[<->,mid] (76.8,17)--node[fill=pale,inner sep=1mm,text=mid]{12 mm}(115.2,17);
+\node[red,font=\bfseries] at (35.2,6){A starts};
+\draw[red] (25.6,2.6)--(44.8,2.6);
+\draw[blue] (64,-8.5)--(83.2,-8.5);
+\node[blue,font=\bfseries] at (73.6,-12){B starts};
+\draw[->,thick,yellow] (115,-11)--(103,-11)--(79.5,-2);
+\node[anchor=west,yellow,font=\bfseries] at (117,-11){Read only the rail at 12};
+\draw[->,very thick,sage] (142,7)--(162,7);
+\node[anchor=west,sage,font=\small] at (164,7){Right};
+\end{scope}
+\node[anchor=west,mid,font=\small] at (17,88){Dots are target positions, not holes. Both side branches lie in the plane of the chip. No through-flow during a run.};
+\hd{12}{75}{Cartridge section}
+\begin{scope}[shift={(17,25)}]
+\filldraw[draw=mid,fill=aqua!35] (0,33) rectangle (94,37);
+\filldraw[draw=mid,fill=aqua!60] (0,18) rectangle (94,33);
+\filldraw[draw=mid,fill=mid!20] (0,18) rectangle (16,33);
+\filldraw[draw=mid,fill=mid!20] (39,18) rectangle (94,33);
+\filldraw[draw=ink,fill=ink!70] (27.5,23) circle (5mm);
+\fill[white] (26,25) circle (.9mm);
+\filldraw[draw=mid,fill=aqua!35] (0,15) rectangle (94,18);
+\filldraw[draw=sage,fill=sage!12] (5,0) rectangle (89,6);
+\foreach \x in {21.5,60.5}{\filldraw[draw=sage,fill=sage!70] (\x,6) rectangle (\x+12,11);}
+\draw[->,thick,sage] (52,3)--(68,3);
+\draw[->,thick,sage] (9,9)--(9,1);
+\node[anchor=west,font=\footnotesize,mid] at (0,41){Camera and diffuse light above};
+\node[anchor=west,font=\footnotesize] at (97,35){Clear lid};
+\node[anchor=west,font=\footnotesize] at (97,25){Printed walls};
+\node[anchor=west,font=\footnotesize] at (97,16){Thin floor};
+\node[anchor=west,font=\footnotesize,sage] at (97,5){Moving array};
+\end{scope}
+\node[anchor=west,font=\footnotesize,mid] at (17,19){Section through the rail between turns. Thicknesses exaggerated.};
+\hd{154}{75}{First dimensions to try}
+\para{154}{69}{103}{Use a removable printed spacer between flat transparent faces. Try a 0.5 mm magnetic steel ball in a 0.8 mm square channel. The pitch is 2 mm. The pocket centers sit one pitch off the rail.}
+\hd{154}{45}{How a command might work}
+\para{154}{39}{103}{Translate a shared pattern of magnetic traps by one pitch. Pull the array away to reset, then re-engage. Verify that the return stroke leaves both beads in place and that a trapped bead stays parked.}
+\node[anchor=west,mid,font=\small] at (12,8){Concept drawing only. Dimensions, actuation and tolerances require bench tests.};
+\node[anchor=east,sage,font=\small] at (258,8){LAKATOS \quad / \quad 01};
+\end{tikzpicture}
+\newpage\null
+
+\basepage
+\topline{02}{Move the second turn by two millimeters}{The same optical window should go from matching full visibility to costing one extra command.}
+\hd{12}{140}{Gap 6 \quad / \quad The last shared position}
+\hd{142}{140}{Gap 7 \quad / \quad Two starts look identical}
+\chip{21}{121}{6}
+\chip{151}{121}{7}
+\para{12}{110}{111}{B starts at 10, 11, 12 or 13. A reading at 12 after two, one or zero right steps identifies the first three starts. If the window stays dark through step two, B started at 13 and must turn on right count five.}
+\para{142}{110}{114}{B starts at 11, 12, 13 or 14. Starts 13 and 14 both miss the window. One needs the turn on right count six and the other on five. With A starting at 4, trying both costs one extra command.}
+\fill[ink,rounded corners=1.2mm] (12,72) rectangle (258,87);
+\foreach \x/\lbl/\n in {18/Full visibility/10,64/One bit at gap 6/10,116/One bit at gap 7/11,169/Two turn sensors/10,220/Blind/12}{
+\node[anchor=west,white,font=\small] at (\x,82.5){\lbl};
+\node[anchor=west,white,font=\large\bfseries] at (\x,76.5){\n\ pulses};}
+\node[anchor=west,mid,font=\small] at (12,67.5){Ideal worst case over all 16 start pairs per chip. One physical command includes the entire actuator reset and settling phase.};
+\hd{12}{59}{What to print first}
+\para{12}{53}{109}{Print a short straight channel with a single side pocket alongside the chamber width and height gauges. Try 0.7, 0.8 and 0.9 mm channels with the same bead. Start under a removable lid so you can inspect the floor, load a bead and clear bubbles.}
+\para{12}{31}{109}{Record eight consecutive right steps, a turn, a blocked turn and a right step with the bead parked. Repeat with two beads. Score the entire path, including device resets.}
+\hd{142}{59}{What counts as evidence}
+\para{142}{53}{114}{Use the same command period in every mode. Log the full image independently. Pass the controller only a single occupied or empty bit at rail 12 in the one-bit runs. Never use the full image to correct a magnetic step.}
+\para{142}{31}{114}{Repeat each hidden pair in randomized order. Record correct joint delivery, command count, elapsed time, false readings and unintended motion. Keep failed runs in the results.}
+\node[anchor=west,font=\small,mid] at (12,8){Planning references \quad \href{https://github.com/a-bissell/microfluidic-causal-chamber/blob/main/hardware/microfluidic/print_test/README.md}{MCC print plate}\qquad \href{https://github.com/a-bissell/microfluidic-causal-chamber/blob/main/hardware/microfluidic/chip_bom.md}{MCC hardware list}\qquad \href{https://formlabs.com/support/Cleaning-Internal-Cavities-and-Channels/}{Formlabs channel cleaning}};
+\node[anchor=east,sage,font=\small] at (258,8){LAKATOS \quad / \quad 02};
+\end{tikzpicture}
+\end{document}

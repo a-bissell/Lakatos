@@ -9,6 +9,8 @@
 
 ## Research history
 
+[A hundred instruments into the future](paper/instruments/README.md) · [One-bit magnetic router concept](paper/instruments/one-bit-router.pdf)
+
 [Research paper — Four-clique gains under triangle-constrained switches](paper/switch-maxcut.pdf) · [Source, review and verification](paper/README.md)
 
 [Literature review of the four proofs](LITERATURE.md) · [Search ledger](PROVENANCE.md)
