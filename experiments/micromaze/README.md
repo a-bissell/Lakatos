@@ -1,5 +1,48 @@
 # Magnetic microrobot maze
 
+## When can two junctions share one detector?
+
+Read the [two-junction draft](../../paper/micromaze/two-junctions.pdf) and open
+[the offline explorer](two-junctions.html) in a browser. Choose scale 4 and
+height 1. Try **Last overlap**, **Past overlap** and then gap 8. With one
+detector the worst-case time rises from 10 to 11 to 12 pulses. At gap 7,
+switch to **Both junctions** to recover the full-visibility deadline of 10.
+Each playback command, including stop, is looked up by the bit history.
+
+This extension gives each robot a separate upward branch. The turns are at
+P = 3k and Q = P + g on a rail ending at 6k + g. The branches have height h.
+Each start is independently k+1 through 2k steps before its turn, with g >= k >= 2.
+The one-site penalty over full visibility is min(k-2, max(0, g-k-2)). The
+first junction always attains that bound. A single site matches every
+individual shortest time exactly when it lies in [Q-k-2, P]. If that site must
+always start dark, the only solution is P at g = k.
+
+[The model](twins.py) also supports regular rows of branches and replays a family
+with unequal spacing where temporarily entering the wrong stem saves time.
+[The installed-site study](twins_sites.py) asks how many existing sites
+are needed to preserve the best available deadline. At k=5, g=15, h=1,
+all four sites {5, 16, 20, 31} together give 14 pulses. Every proper subset
+takes 15. Whether four always suffice remains open. The conjecture passed
+all layouts on twelve boards by comparing the smallest and largest placements
+with the same extrema. The 10,820 classes are a finite check.
+
+Run from the checkout or extracted kit root with Python 3.9+ and optionally Node 18+.
+
+```sh
+python -B -S -m experiments.micromaze.twins_audit --check
+python -B -S -m unittest discover -s tests -p "test_micromaze*.py"
+node experiments/micromaze/check_twins.js
+```
+
+The [audit](twins_audit.py) compares the formulas with unrestricted command
+search. Remove `--check` to regenerate [twins-results.json](twins-results.json).
+The array `rail_times` is indexed by x. The array `stem_times` lists pairs
+of sites from the top row downward in A, B order. All entries are optimal
+worst-case pulse counts. Two selected examples are checked a second time
+by [independent finite-horizon recursion](audit.py). The draft contains
+mathematical arguments and finite checks. Physical validation and Lean
+formalization remain open.
+
 ## When is one bit as fast as full visibility?
 
 Read the [eight-page research draft](../../paper/micromaze/one-bit.pdf) or open

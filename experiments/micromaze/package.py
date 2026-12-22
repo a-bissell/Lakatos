@@ -15,16 +15,21 @@ def main():
                                   "viewer.html.in micromaze.html results.json check_viewer.js "
                                   "render_gif.py crossing.gif package.py junction.html "
                                   "junction.py pairwise.py theory.py theory-results.json "
-                                  "check_junction.js"),
-        "paper/micromaze": "one-bit.tex one-bit.pdf",
+                                  "check_junction.js twins.py twins_audit.py twins_sites.py "
+                                  "twins-results.json two-junctions.html check_twins.js"),
+        "paper/micromaze": "one-bit.tex one-bit.pdf two-junctions.tex two-junctions.pdf",
         "lakatos": "__init__.py engine.py oracle.py protocols.py schedule.py refuter.py",
-        "tests": "test_micromaze.py test_micromaze_audit.py test_micromaze_junction.py",
+        "tests": ("test_micromaze.py test_micromaze_audit.py test_micromaze_junction.py "
+                  "test_micromaze_twins.py"),
     }
     files = {f"{folder}/{name}": (ROOT / folder / name).read_bytes()
              for folder, names in sections.items() for name in names.split()}
     files["README.md"] = (
         b"# Lakatos magnetic microrobot maze\n\n"
-        b"Read [the research paper](paper/micromaze/one-bit.pdf), "
+        b"Start with [the two-junction paper](paper/micromaze/two-junctions.pdf) "
+        b"and [the offline explorer](experiments/micromaze/two-junctions.html). "
+        b"Choose scale 4 and height 1. Try Last overlap and Past overlap.\n\n"
+        b"For background, read [the T-junction paper](paper/micromaze/one-bit.pdf), "
         b"open the [T-junction explorer](experiments/micromaze/junction.html) or "
         b"try [the original mazes](experiments/micromaze/micromaze.html) in a browser. "
         b"See [the experiment notes](experiments/micromaze/README.md) for the model, "

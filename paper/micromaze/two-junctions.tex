@@ -1,0 +1,486 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=23pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage{tikz,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{163344}
+\definecolor{jade}{HTML}{006958}
+\definecolor{fog}{HTML}{526D78}
+\definecolor{gold}{HTML}{B26A06}
+\definecolor{coral}{HTML}{C9492E}
+\definecolor{ocean}{HTML}{235BC0}
+\hypersetup{colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade,
+pdftitle={When Can Two Junctions Share One Detector?}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{fog}LAKATOS\qquad / \qquad Microrobot control}
+\fancyhead[R]{\small\sffamily\color{fog}Research draft\quad 21 December 2026}
+\fancyfoot[L]{\small\sffamily\color{fog}Discrete model\quad / \quad The two-junction problem}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{fog!40}\leaders\hrule height .4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.7em}
+\linespread{1.075}\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\R}{\mathsf{R}}\newcommand{\U}{\mathsf{U}}
+\newcommand{\Lft}{\mathsf{L}}\newcommand{\D}{\mathsf{D}}
+\newcommand{\cost}{T(S)}
+\newcommand{\head}[2]{\newpage{\sffamily\small\bfseries\color{jade}#1\par}
+{\sffamily\bfseries\color{ink}\fontsize{19}{22}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\captext}[1]{{\small\color{fog}#1\par}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{ink}#1}\par}
+
+\newcommand{\W}{\mathsf{W}}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{22}{26}\selectfont
+When Can Two Junctions Share One Detector?\par}
+{\color{jade}\sffamily\large The exact cost of hidden starts under a shared control field\par}
+\vspace{7pt}
+Two robots on the same rail must turn into different branches. A single
+detector reports whether either robot occupies its cell. How far apart can
+the turns be before one bit costs time?
+
+\begin{center}
+\begin{tikzpicture}[x=.64cm,y=.62cm,font=\sffamily\small]
+\foreach \i in {1,...,22}{
+\filldraw[fill=fog!5,draw=fog!45] (\i-.48,-.48) rectangle (\i+.48,.48);}
+\foreach \i in {4,...,7}{\fill[coral!22] (\i-.46,-.46) rectangle (\i+.46,.46);}
+\foreach \i in {8,...,11}{\fill[ocean!20] (\i-.46,-.46) rectangle (\i+.46,.46);}
+\foreach \x/\clr/\name in {12/coral/A,16/ocean/B}{
+\filldraw[draw=fog!45,fill=fog!5] (\x-.48,.52) rectangle (\x+.48,1.48);
+\draw[\clr,thick,dashed] (\x,1) circle (.39);
+\node[\clr,font=\sffamily\bfseries] at (\x,1){\name};}
+\draw[gold,line width=1.8pt,rounded corners=2pt] (11.56,-.44) rectangle (12.44,.44);
+\node[coral] at (5.5,1.05){A starts};
+\node[ocean] at (9.5,1.05){B starts};
+\draw[<->,thick,ink] (12,2.17)--node[above]{$g=4$}(16,2.17);
+\foreach \x in {4,7,8,11,12,16}{\node[fog,font=\sffamily\footnotesize] at (\x,-.92){\x};}
+\node[gold,anchor=west] at (13,-1.7){Detector at 12};
+\draw[gold,->] (12.95,-1.7)--(12.45,-.58);
+\draw[ink,->,thick] (2,-1.7)--node[below]{Shared right pulses}(9,-1.7);
+\end{tikzpicture}
+\end{center}
+\captext{Figure 1. The rail continues on both sides. Each robot has four possible starting
+cells. B crosses cell 12 after one to four right pulses. A reaches it after five to eight.
+The right-pulse count at a positive reading identifies the robot.}
+
+\sub{The spacing law}
+Give each robot $k$ independent consecutive starts at distances $k+1$ through
+$2k$ from its own turn. Let $g\ge k\ge2$ be the spacing and $h\ge1$ the common
+branch height. The smallest worst-case delay with a single freely placed
+detector, measured against full visibility, is
+\[
+\boxed{\displaystyle \Delta_1=\min\{k-2,\ \max\{0,g-k-2\}\}.}
+\]
+A detector at the first junction attains this bound. Up through $g=k+2$ it even
+matches the fastest joint trip for \emph{each} start. After that, each extra cell
+of separation costs one pulse until the blind deadline is reached at $g=2k$.
+For $k=2$, blind control already meets that deadline for every gap.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+$k=4$, $h=1$ & $g=4$ & $5$ & $6$ & $7$ & $8$ or more\\\midrule
+Full visibility or two well-placed bits & 10&10&10&10&10\\
+\textcolor{jade}{Best single bit} & \textbf{10}&\textbf{10}&\textbf{10}&\textbf{11}&\textbf{12}\\
+Blind control &12&12&12&12&12\\\bottomrule
+\end{tabular}
+\end{center}
+\captext{The entries are exact worst-case pulse counts. Every row uses the same joint
+motion rule. Readout is free. The results apply to this discrete model.}
+
+\sub{Choosing sites versus using installed ones}
+The spacing rule extends to regularly spaced rows of robots. Two freely placed
+sites always suffice for two robots. If sites are fixed in advance, even four
+can all be necessary to preserve the best time available on that device.
+
+\head{01 \quad / \quad MOTION}{Why the number of distinct turns matters}
+Use $m\ge2$ labeled robots. The horizontal rail contains each integer cell from
+$0$ to $P_{m-1}+3k$, with $P_i=3k+ig$ for $0\le i<m$. A stem of $h$ cells
+rises above each $P_i$. Robot $i$ starts at $P_i-r_i$ on the rail, for
+$r_i\in\{k+1,\ldots,2k\}$, and must finish at the tip above $P_i$. The
+$k^m$ possible starts have disjoint label ranges since $g\ge k$.
+
+A pulse $\R,\Lft,\U$ or $\D$ attempts one grid step for every robot.
+A wall or a robot that stays put blocks a move. A follower can occupy a cell
+vacated in the same pulse. Goals do not trap robots. A detector set $S$ gives
+one anonymous occupancy bit per cell, initially and after every pulse. Equal
+reading histories require equal commands, including stop. The controller
+must place every robot correctly at stop. Write $T(S)$ for the least guaranteed
+time, $F$ for the full-visibility deadline and $B=T(\varnothing)$.
+
+\begin{thm}\label{motion}
+Set $M=\max_i r_i$ and $q=|\{r_i\}|$. The unique shortest word has length
+$M+q+h-1$. In particular
+\[
+ F=2k+\min(m,k)+h-1,\qquad B=3k+h-1.
+\]
+\end{thm}
+\begin{proof}
+Sweep right, pulsing up once at each distinct right count $r_i$ in increasing
+order, then $h-1$ more times. Any robot still waiting at a turn pulse is
+less than $k$ cells short of its own stem, so cannot turn into another.
+Those already inside a stem ignore horizontal pulses. Trying every count
+from $k+1$ to $2k$ gives the blind upper bound.
+
+Consider a successful run of length at most $3k+h-1$. No robot can touch a
+rail endpoint, since the remaining trip from there alone costs at least
+$3k+h$ pulses. Thus every horizontal pulse translates every rail occupant,
+including adjacent trains. Put $\W=\#\R-\#\Lft$. Until its first stem entry
+robot $i$ is at $P_i-r_i+\W$. Even a first entry into the wrong stem
+requires $\W\equiv r_i\pmod g$. Distinct $r_i$ have distinct residues.
+
+We need at least $M$ rights, at least $q$ separate first-entry ups and
+$h-1$ more ups after the last entry. Equality leaves no left or down pulses.
+Consequently every entry is at its assigned turn, at exactly its own right
+count. All other ups follow the last entry. This forces the sweep
+construction. Maximizing over starts gives $F$.
+
+In a common blind word, vary one robot over all $k$ distances. Its $k$
+first entries require separate pulses by the same residue argument across
+runs. The latest requires $h-1$ further ups, and the longest distance needs
+$2k$ rights. This proves the blind lower bound.
+\end{proof}
+
+\sub{Two starts on the same board}
+Take the layout in Figure 1. Distances $(8,5)$ require $\R^5\U\R^3\U$.
+Delivery takes ten pulses. With $(5,5)$ a single up after
+five rights handles both turns, finishing in six pulses. The blind sweep
+tries all four counts even on that start and stops after twelve pulses.
+
+\captext{When $m\ge k$, the blind word already meets the worst-case deadline. It can
+still waste time on individual starts. The next result separates the two objectives.}
+
+\head{02 \quad / \quad PLACEMENT}{Which detectors preserve every shortest trip?}
+An \emph{individual tie} requires a single controller attaining the optimal
+joint time on every start. A \emph{deadline tie} only requires $T(S)=F$.
+
+\begin{thm}\label{placement}
+An individual tie is possible exactly when $S$ hits every closed rail interval
+\[
+ I_i=[P_i-k-2,P_i].
+\]
+When $m<k$ this also characterizes deadline ties. When $m\ge k$ every
+placement achieves a deadline tie.
+\end{thm}
+\begin{proof}
+Hold the other distances at $2k$. Compare $r_i=k+1$ and $r_i=k+2$.
+By Theorem~\ref{motion} the first $k+1$ commands must be rights, then one
+world needs up while the other needs right. Through that decision, including
+the initial and most recent readings, the two possible positions of $i$
+sweep exactly $I_i$. All other robots occupy identical cells outside those
+two positions at each tick. Missing $I_i$ makes the required decision impossible.
+
+For $m<k$ instead fix the other $m-1$ distances at distinct values in
+$[k+3,2k]$, including $2k$. Both starts now require all $F$ pulses, giving
+the same obstruction for a deadline tie. For $m\ge k$ use the blind word.
+
+For sufficiency, follow the shortest sweep. At right count $u$ any robot
+still on the rail occupies its own translated interval
+$[P_i-2k+u,P_i-k-1+u]$. These intervals are disjoint, so a positive
+rail reading identifies its source. Choose a site $x\in S\cap I_i$. A hit
+at $u$ gives $r_i=P_i+u-x$. Each start visits $x$ by its turn except
+possibly when $x=P_i-k-2$ and $r_i=k+1$. In that case every other start
+would have hit by $u=k-2$, so silence identifies the missing start in time.
+At every count the controller therefore knows which robots are due, and
+when all have entered. It sends one up per nonempty group and the final
+$h-1$ ups.
+\end{proof}
+
+\sub{How many bits?}
+One site covers at most $a=1+\lfloor(k+2)/g\rfloor$ consecutive intervals.
+Group them in blocks of $a$, placing a detector at the first turn in each
+block. Thus $\lceil m/a\rceil$ sites are necessary and sufficient.
+For two robots write $P=P_0$, $Q=P_1$. The possible shared sites are
+exactly $[Q-k-2,P]$, empty for $g>k+2$.
+
+\sub{If every detector must start dark}
+Exclude every possible start cell. This shrinks each candidate interval to
+at most $[P_i-k,P_i]$. For $g>k$ these are disjoint and their left endpoints
+are dark, so $m$ sites suffice and are necessary. At $g=k$ two robots share
+the single dark choice $P$. With three or more robots, the first three
+start ranges together cover all of $I_0$. An individual tie is then impossible
+with any number of dark sites.
+
+\head{03 \quad / \quad ONE BIT}{The cost of separating the junctions}
+\begin{thm}\label{cost}
+For two robots the best single detector has worst-case time
+\[
+ \min_{|S|=1}T(S)=F+t,\quad F=2k+h+1,\quad
+ t=\min\{k-2,\max(0,g-k-2)\}.
+\]
+\end{thm}
+\begin{proof}
+Place the detector at $P$. A is seen at its turn. B hits $P$ at right
+count $r_B-g$ if $r_B\ge g$, always by count $k$. Otherwise the possible
+B distances form an initial segment of length $n=\min(k,\max(0,g-k-1))$.
+On silence, try every one of those counts. Include A's turn, merging equal
+counts. At most $\min(k,\max(2,n+1))=2+t$ turn pulses suffice, followed
+by $h-1$ more ups. This proves the upper bound and settles $t=0$.
+
+Suppose $t>0$ and some site guarantees $2k+h+t$ pulses. On runs with
+$r_A=2k$ this allows at most $t$ lefts. On all runs it allows at most
+$2k+t$ rights. A cannot reach $Q$ since $k+1+g>2k+t$.
+Endpoint effects are excluded as before.
+
+\textbf{A stem site or a rail site at or left of $P$.}
+Fix $r_A=2k$ and keep B candidates $k+1,\ldots,k+t+1$. All start strictly
+right of $P$. Remove each on first reaching $P$ by a left or entering $Q$
+by an up. Until removal, B is invisible and cannot affect A. Follow the
+common history of remaining candidates and finish with the last removed
+one. Each removal costs a separate pulse by the distinct displacements.
+A's first up at $\W=2k$ is separate, and $h-1$ ups follow the later of
+that entry and the last removal. With $2k$ rights this exceeds the budget.
+
+\textbf{A rail site $P+d$ with $d>0$.}
+Put $e=\min(d,t+1)$ and $b=t+1-e$. On the main run
+$(r_A,r_B)=(2k,k+1)$ cut immediately after the $2k$-th right.
+We claim that at least $b$ lefts or B-entry ups have occurred. If the
+number $\ell$ of lefts so far is less than $b$, then $d=e$. For
+$j=1,\ldots,b-\ell$ the alternatives $r_B=k+j$ stay strictly right of the
+site through the cut, since $g-k-j-\ell\ge d+1$. They share the prefix.
+Take the smallest $j$ still lacking entry. Earlier candidates already cost
+$j-1$ distinct ups. B is $k-j-\ell$ past $Q$, so finishing takes at least
+\[
+ 2k+\ell+(j-1)+(k-j-\ell)+h=2k+h+k-1
+\]
+pulses, impossible. Hence the claim holds.
+
+Now keep B at $k+1$ and vary A over $2k-e,\ldots,2k$. B stays right of $P$
+on the main run. Until A is detected the robots cannot interact or change
+that history. Detection takes at least $r_A+d\ge2k$ rights, then needs
+$d$ lefts and $h$ ups. With the $b$ earlier charges this is too late.
+All $e+1$ A values therefore share the entire word. Their first ups have
+$\W\ge2k-e>k+b$, separate from the charged B entries. Counting the last
+ascent gives $2k+b+(e+1)+h-1=2k+h+t+1$, a contradiction.
+\end{proof}
+
+\head{04 \quad / \quad INSTALLED DETECTORS}{When can we turn off most of the sensors?}
+Suppose a device already has a set $S$ of detectors. Can a small subset
+preserve $T(S)$? If $T(S)=F$, two always suffice by Theorem~\ref{placement}
+(or zero for $k=2$). Slower deadlines behave differently.
+
+\begin{thm}\label{upstream}
+For two robots suppose there is no rail detector in $(P_i,P_i+k)$ for
+either turn. Let $n_i$ count starts of robot $i$ strictly beyond its
+rightmost rail detector at or before $P_i$, taking $n_i=k$ if none exists.
+With $n=\max_i n_i$,
+\[
+ T(S)=F+\min\{k-2,\max(0,n-1)\}.
+\]
+Keeping just those two rightmost detectors, when present, suffices.
+\end{thm}
+\begin{proof}
+If $n_i=0$, a hit identifies the arrival by the time it matters. If $n_i>0$,
+any possible hit on the approach occurs before right count $k$. On silence
+try all $n_i$ earliest arrivals for that robot. The two lists of unresolved arrivals are nested,
+and a resolved robot needs just one turn. As in Theorem~\ref{cost}, at most
+$\min(k,\max(2,n+1))$ turn pulses suffice.
+
+For the lower bound take $n\ge2$ and fix the other robot at distance $2k$.
+Vary the one attaining $n$ over its first $a=\min(n,k-1)$ arrivals.
+All start beyond its last approach site. In any run beating the blind
+deadline, the variable robot cannot visit a rail detector at least $k$
+past its own turn. Recovery would require $k$ lefts in addition to $2k$
+rights and $h$ ups.
+
+Keep the variable candidates until they first enter any stem, first reach
+the last approach detector (if any) by moving left, or first block the fixed robot
+descending from a stem onto the rail. Charge these events to $\U$, $\Lft$
+and $\D$, respectively. Until removal the variable robot is invisible and
+cannot affect the fixed robot. Horizontal trains move together and a robot
+below another cannot block its ascent. At most one candidate is removed
+per pulse. For entry this follows from distinct residues, and for the other
+events only one translated position can occupy the specified cell.
+
+Follow the last candidate through removal and completion. The fixed
+robot's first entry is separate by its residue $2k\bmod g$. At least
+$h-1$ ups follow the later of this entry and the last removal. We obtain
+$2k+a+1+h-1$ pulses as required.
+\end{proof}
+
+\sub{Four installed detectors can all be indispensable}
+Set $k=5$, $g=15$, $h=1$, so the turns are 15 and 30. Install rail sites
+$\{5,16,20,31\}$. The exact planner gives $F=12$, $T(S)=14$ and
+$T(S')=15$ for \emph{all 15 proper subsets} $S'\subsetneq S$.
+Two sites are just past the turns. The example sets a lower bound of
+four on any universal subset guarantee and is a finite computation.
+
+\begin{center}
+\begin{tikzpicture}[x=.48cm,y=.5cm,font=\sffamily\footnotesize]
+\foreach \i in {4,...,32}{
+\filldraw[draw=fog!45,fill=fog!4] (\i-.48,-.48) rectangle (\i+.48,.48);}
+\foreach \x/\clr/\name in {15/coral/A,30/ocean/B}{
+\filldraw[draw=fog!45,fill=\clr!15] (\x-.48,.52) rectangle (\x+.48,1.48);
+\node[\clr,font=\sffamily\bfseries\footnotesize] at (\x,1){\name};
+\foreach \j in {6,...,10}{\fill[\clr!20] (\x-\j-.46,-.46) rectangle (\x-\j+.46,.46);}}
+\foreach \i in {5,16,20,31}{
+\draw[gold,thick] (\i-.43,-.43) rectangle (\i+.43,.43);
+\node[gold] at (\i,-1.03){\i};}
+\end{tikzpicture}
+\end{center}
+\captext{Gold outlines mark the installed detectors. For each robot, one detector sits at
+its farthest possible start and the other sits one cell beyond its turn.}
+
+\head{05 \quad / \quad UNEQUAL SPACING}{Six robots can profit from a wrong turn}
+Keep the same independent distance ranges, margins and stem heights, but
+let consecutive gaps vary, each at least $k$. The direct sweep still works.
+The common modulus in Theorem~\ref{motion} is lost.
+
+\begin{prop}
+For a known start with $q\le5$ distinct distances the direct time
+$M+q+h-1$ is optimal even with unequal spacing. Six distinct distances
+can already make it suboptimal.
+\end{prop}
+\begin{proof}
+Call a successful down step from a stem to the rail a release. Without a
+release each first entry must be correct, so $q+h-1$ ups are necessary.
+A strictly shorter run has excess $E$ over $M+h$ at most $q-2\le3$.
+As before, all rail robots translate together. Cut immediately after the
+last release. The released robot still needs $h$ ups, so the prefix has at
+most $E$ vertical pulses. Drop vacuous initial downs.
+
+Before the first release, all robots entering on a common up have the
+same displacement. If one enters correctly, all in that group do, with a
+single common distance. Indeed, a wrong entry shifts a distance by at
+least $k$, outside the entire distance range.
+
+If the prefix has vertical pattern $\U\D$, a wrong group must be released
+together. Its members have missed the same horizontal displacement. Along
+with untouched robots there are then at most two offsets from normal rail
+motion. Each offset permits one distance per final entry pulse. At most
+$E-1$ ups of the suffix can be such pulses, allowing for $h-1$ later ups.
+If the group was correct, it contributes just one distance in total and the untouched robots at most $E-1$, again within this bound. Thus
+$q\le2(E-1)$, impossible for $2\le E\le3$ and $q\ge E+2$.
+
+With three prefix verticals, $E=3$ and the suffix has exactly $h$ ups.
+Only its first can be a new permanent entry. For $\U\U\D$, each of the
+two entry groups contributes at most one distance, being correct or released
+together. For $\U\D\D$ a wrong group can have two release times. In either case
+untouched robots add at most one distance. Thus $q\le3$, also impossible.
+\end{proof}
+
+\sub{An explicit improvement of unbounded size}
+Take $m=k=2s$, $s\ge3$. Use distances $(3s+1,2s+1,\ldots,3s,3s+2,\ldots,4s)$.
+For indices $1$ through $s$ set the preceding gap equal to that robot's
+distance. Use $2s+1$ for all remaining gaps. Exactly those $s$ robots start
+at the preceding junctions. Pulse $\U\R^s\D$. The other robots advance
+$s$ cells and leave the release sites clear. Both groups now need the same
+set of distances $2s+1,\ldots,3s$. Sweep those counts. This saves $s-2$
+pulses over the direct sweep. For $s=3,h=1$ the turns are
+$(18,25,33,42,49,56)$ and the time falls from 18 to 17. Any time of 16 or less
+has $E\le3$, which the same release argument rules out for six distances.
+For larger $s$ this construction gives an upper bound.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+Robot index &0&1&2&3&4&5\\\midrule
+Initial rail cell &8&18&25&33&38&44\\
+Distance to assigned turn &10&7&8&9&11&12\\
+Distance after $\U\R^3\D$ &7&7&8&9&8&9\\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{06 \quad / \quad COMPUTATION}{A four-detector conjecture}
+For two turns and an arbitrary installed set $S$, keep the
+rightmost rail site in $[P_i-2k,P_i]$ and the leftmost in $(P_i,P_i+k)$
+for each robot, whenever present. Call their union $C(S)$.
+
+\textbf{Conjecture.} $T(C(S))=T(S)$ for every such board and placement.
+Theorem~\ref{upstream} settles the case without nearby downstream sites.
+The four-site example shows this conjecture would give a sharp constant.
+The unresolved case allows overshooting one turn to learn where a robot is
+while the other robot is still moving.
+
+\sub{Testing every layout on twelve boards}
+Extrema of a union are determined by the extrema of its parts. Start with
+the empty set and process each open cell, branching on inclusion and merging
+identical extrema. Each resulting class has a smallest member $C$ and a
+largest member $L=\{x:C(C\cup\{x\})=C\}$. The implementation verifies
+the class count $2^{|L|-|C|}$. Every member $S$ satisfies
+\[
+ T(L)\le T(S)\le T(C)
+\]
+because a controller can ignore extra bits. Compute $T(C)$, then test
+whether $L$ can beat it. The second search is unnecessary if $T(C)=F$.
+
+For $k=2,\ldots,5$, $g\in\{k,k+3,3k\}$ and $h=1$, all 10,820 classes
+pass, including 4,690 that needed the second search. These classes represent
+284,519,189,053,440 detector sets across the twelve boards. This count
+measures the coverage of the interval argument, with one or two searches
+per class. The general conjecture remains open.
+
+\sub{Independent checks of the spacing law}
+The original two-robot solver computes full distances by reverse breadth-first
+search. For a proposed deadline a common command must work for every state
+with the same readings, recursively for each possible next reading. For
+individual ties, each move must decrease every remaining distance by one.
+All four directions are available. The solver has no spacing rule built in.
+
+\begin{center}\small
+\begin{tabular}{p{.70\linewidth}r}\toprule
+Check & Count\\\midrule
+Boards with $2\le k\le6$, $k\le g\le2k+3$, $h\in\{1,2\}$ &80\\
+Ordered starts checked against full distances &1,600\\
+Single sites, including both stems &2,990\\
+Pairs for $2\le k\le4$, $g\in\{k,k+2,k+3\}$, $h=1$ &3,003\\
+Additional replay traces on 104 regular boards with 3--6 robots &72,468\\
+Irregular constructions, $3\le s\le20$, $h\in\{1,2,3,7\}$ &72\\\bottomrule
+\end{tabular}
+\end{center}
+\captext{All checks passed. The multi-robot replay tests feasibility and agreement
+on observation histories. It does not search the multi-robot state space for optima.}
+
+\head{07 \quad / \quad REPRODUCTION}{A counterexample you can play}
+Open \texttt{two-junctions.html} offline. Set $k=4$ and $h=1$. Use the
+slowest run, with $r_A=8$ and $r_B=5$. Select one detector at $P=12$.
+Compare the following three runs. The same field pulse reaches both robots.
+
+\begin{center}
+\begin{tikzpicture}[x=.75cm,y=.88cm,font=\sffamily\small]
+\foreach \row/\gap/\total/\list in {3/6/10/{R,R,R,R,R,U,R,R,R,U},2/7/11/{R,R,R,R,R,U,R,U,R,R,U},1/8/12/{R,R,R,R,R,U,R,U,R,U,R,U}}{
+ \node[anchor=east,ink] at (-.3,\row) {$g=\gap$};
+ \foreach \act [count=\x from 0] in \list {
+ \def\up{U}
+ \ifx\act\up\def\shade{jade}\else\def\shade{fog}\fi
+ \fill[fill=\shade!12,rounded corners=2pt] (\x-.41,\row-.36) rectangle (\x+.41,\row+.36);
+ \node[\shade,font=\sffamily\bfseries] at (\x,\row){\act};}
+ \node[anchor=west,ink] at (12,\row){\total\ pulses};}
+\foreach \x in {0,...,11}{\node[fog,font=\sffamily\scriptsize] at (\x,3.7){\the\numexpr\x+1\relax};}
+\end{tikzpicture}
+\end{center}
+\captext{Figure 2. Green pulses attempt a turn or continue an ascent. For this particular
+start, the additional green pulses at larger gaps move neither robot. The controller
+needs them to cover other starts that yield the same observations.}
+
+\sub{Why silence stops being enough}
+At $g=6$ only B's distance 5 starts beyond the site. Early silence reveals
+that distance exactly. At $g=7$ both 5 and 6 start beyond it. If the controller
+skips either turn, one possible robot passes its exit. At $g=8$ the silent
+group grows to three, so the worst case takes as long as a blind sweep.
+Switch to detectors at both junctions to restore ten pulses.
+
+The Lakatos refuter starts with the successful gaps 4, 5 and 6 and asks
+whether one bit can match every start for all gaps at this scale. Gap 7
+refutes that claim. All 34 single sites fail. Of 561 pairs, precisely 49 work,
+one choice from each of the disjoint seven-cell intervals. A second recursion checks the winning horizon and the preceding horizon for all 34 sites and for all 16 subsets of the four-site example. It uses independent motion code and no distance table.
+
+\sub{Reproducing the checks}
+From the extracted kit root, use Python 3.9 or newer and optionally Node.js
+18 or newer. The first command includes the installed-set experiment.
+\begin{flushleft}\small\ttfamily
+python -B -S -m experiments.micromaze.twins\_audit -{}-check\\
+python -B -S -m unittest discover -s tests -p "test\_micromaze*.py"\\
+node experiments/micromaze/check\_twins.js
+\end{flushleft}
+The viewer compiles a table from all start histories, rejecting conflicting
+commands or stops. Playback uses the readings as keys. The separate viewer
+check reconstructs 72,720 trajectories across 1,632 configurations.
+
+\captext{This AI-assisted working draft extends the Lakatos note \emph{When Is One Bit
+as Fast as Full Visibility?} The model assumes noiseless readout, exact synchronous
+single-cell steps and isolated stems. Fluid forces, magnetic interactions and readout
+latency remain unmodeled. The arguments have no Lean certification, human peer
+review or claim of discovery priority.}
+\end{document}

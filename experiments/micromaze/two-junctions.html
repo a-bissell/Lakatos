@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two junctions, one detector? · Lakatos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#172f3c;font:15px/1.45 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1110px;margin:auto;padding:24px 25px 45px}h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,35px);line-height:1.2;letter-spacing:-1px;margin:5px 0}h2{font-size:17px;letter-spacing:-.3px}p,small{color:#536774}small{font-size:13px}.brand{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:1.65px;color:#006858}.brand:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#df5031;box-shadow:12px 0 #225ec8;margin-right:22px}
+header,.line,.controls,.presets,.legend,.columns{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,.line{justify-content:space-between}.controls{margin:16px 0;gap:14px}button,select,input{cursor:pointer;font:inherit;color:inherit;accent-color:#006858}button,select{background:white;border:1px solid #c9d4d2;border-radius:8px;font-size:13px;font-weight:600;padding:7px 11px}button:hover,select:hover{border-color:#006858}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #02a48c;outline-offset:2px}button:disabled{opacity:.45;cursor:default}button.on,#play{background:#006858;color:white;border-color:#006858}label{font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px}.presets{gap:6px}
+.summary{display:grid;grid-template-columns:1fr 1fr 1fr 2.25fr;background:#172f3c;color:white;padding:15px 18px;border-radius:14px;align-items:center}.summary div+div{border-left:1px solid #526875;padding-left:17px}.summary small{display:block;color:#cedde3;font-size:12px}.summary strong{font-size:25px;font-weight:650}.summary b,.summary div:nth-child(2) strong{color:#91efd5}.summary .delay{color:#ffcb7c}
+.box{border:1px solid #dae2e0;border-radius:15px;background:white;box-shadow:0 1px 3px #172f3c06;padding:17px 20px;margin-top:14px}.legend{font-size:12px;color:#526574;gap:14px}.legend span{display:flex;align-items:center;gap:5px}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%}.red{background:#df5031}.blue{background:#225ec8}.legend .sensor{border-radius:3px;border:2px solid #cd8a00;background:#ffe8a9}.target{border:2px dashed #556976}
+#viewport{overflow-x:auto;padding:18px 1px 10px}#rail{position:relative;margin:auto;--z:40px;--speed:0ms}.tile,.robot,.tick{position:absolute;width:calc(var(--z) - 3px);height:calc(var(--z) - 3px);display:grid;place-content:center;left:calc(var(--x)*var(--z) + 1px);bottom:calc(var(--y)*var(--z) + 1px)}.tile{border:1px solid #dce5e6;border-radius:6px;background:#eaf0f1;padding:0;font-size:calc(var(--z)*.36)}.tile.marked{background:#fff1c7;border:2px solid #c88300}.tile.marked:after{content:"";position:absolute;width:5px;height:5px;border-radius:100%;right:2px;top:2px;background:#bf7c00}.tile:hover{background:#fbe5ad;border-color:#825800}.tile.goal:before{content:attr(data-label);display:grid;place-items:center;width:calc(var(--z)*.67);height:calc(var(--z)*.67);border:2px dashed;border-radius:50%;color:var(--go)}.tile.hit{background:#ffe294;box-shadow:0 0 0 2px #ffd156}
+.robot{border-radius:50%;width:calc(var(--z)*.68);height:calc(var(--z)*.68);margin:calc(var(--z)*.16 - 1px);font-size:calc(var(--z)*.37);line-height:1;color:white;pointer-events:none;font-weight:700;box-shadow:0 0 0 1.5px white,0 2px 6px #18345a22;transition:left var(--speed),bottom var(--speed)}
+.tick{font-size:11px;bottom:-22px;height:20px;color:#566b79}.tick.vertical{bottom:calc(var(--y)*var(--z));height:var(--z);font-style:italic}#axis{margin:27px auto 0;font-size:11px;position:relative;height:21px}.zone{position:absolute;text-align:center;border-top:2px solid;padding-top:2px;font-weight:650}.zA{color:#be391f}.zB{color:#225ec8}.hint{font-size:13px;color:#526574}.badge{background:#e4f5ee;color:#006858;font-size:13px;font-weight:650;padding:4px 9px;border-radius:6px}
+.playbar{border-top:1px solid #e5ebea;padding-top:12px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}#play{min-width:90px}#time{min-width:80px;flex:1}#clock{font-size:13px;font-weight:650;min-width:90px;text-align:center}#pulses{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0}#pulses button{padding:2px 0;width:25px;font:600 16px/1.4 "Segoe UI Symbol",system-ui,sans-serif;border-radius:5px;border:0;background:#eef2f4}#pulses button.done{color:#006858;background:#d9eee8}#pulses button.now{background:#172f3c;color:white}#pulses button.trigger{box-shadow:inset 0 -3px #efac14}
+.columns{align-items:stretch;gap:14px}.columns .box{flex:1 1 320px}.columns p{font-size:14px;margin-top:7px}.math{background:#eef5f3;color:#006353;padding:10px;border-radius:8px;margin-top:10px;font:14px/1.5 Consolas,monospace}details{font-size:14px;margin-top:14px}summary{cursor:pointer;font-weight:650}details p{margin-top:8px}
+@media(max-width:730px){main{padding:15px 10px}.box{padding:14px 12px}.summary{grid-template-columns:repeat(3,1fr);padding:10px}.summary div+div{padding-left:9px}.summary div:last-child{grid-column:1/-1;border:0;padding:8px 0 0}.controls{gap:8px}.controls label{gap:4px}button,select{padding:6px 8px}.columns{gap:0}.legend{gap:8px}#time{order:6;flex-basis:100%}.summary small{font-size:11px}#clock{min-width:68px}.summary strong{font-size:22px}#play{min-width:75px}}
+@media(prefers-reduced-motion:reduce){.robot{transition:none}}
+
+#gap{width:clamp(80px,14vw,180px)}#g{min-width:18px}#axis{height:74px}.zone{white-space:nowrap}.band{border:0;border-radius:4px;padding:3px 0}.band.zA{background:#ffebe6}.band.zB{background:#e6eeff}
+#pulses button{width:29px}#pulses button small{display:block;font:11px/17px Consolas,monospace;color:inherit}
+#pulses button.trigger small{font-weight:bold;background:#ffde88;color:#5d4000}
+#pulses button.trigger{box-shadow:none}
+.tile:not(.marked):hover{background:#eaf0f1;border-color:#dce5e6}
+#rail .tile.marked:hover{border-color:#c88300;background:#ffe294}
+#rail .tick.junction{font-weight:800;color:#172f3c}
+#reading{font-size:13px;padding-top:6px}
+@media(max-width:730px){#pulses{gap:3px}#pulses button{width:26px}.controls{margin:13px 0}.summary div+div{padding-left:6px}}
+</style></head>
+<body><main>
+<header><div><div class="brand">Lakatos &nbsp; / &nbsp; Robotics</div><h1>Two junctions, one detector?</h1><p>Both robots follow the same field. Move the exits apart to find the limit of a shared sensor.</p></div>
+<div class="presets"><button id="share">Shared site</button><button id="edge">Last overlap</button><button id="split">Past overlap</button></div></header>
+<div class="controls">
+<label>Scale k <select id="k"></select></label>
+<label>Height h <select id="h"></select></label>
+<label>Gap g <input type="range" id="gap"><output id="g" for="gap"></output></label>
+<label class="zA">A starts at <select id="x"></select></label>
+<label class="zB">B starts at <select id="y"></select></label>
+<button id="hardest">Slowest run</button>
+</div>
+<div class="summary"><div><small>Full vision</small><strong id="f"></strong></div><div><small>Selected policy</small><strong id="r"></strong></div><div><small>Blind</small><strong id="blind"></strong></div><div id="status" aria-live="polite"></div></div>
+<section class="box">
+<div class="line"><h2 id="heading"></h2><div class="legend"><span><i class="red"></i>Robot A</span><span><i class="blue"></i>Robot B</span><span><i class="target"></i>Goal</span><span><i class="sensor"></i>Detector</span></div></div>
+<div class="line" style="margin-top:10px"><div class="presets">
+<label>Policy <select id="mode"><option value="single">One detector</option><option value="dark">Initially dark</option><option value="pair">Both junctions</option><option value="blind">Blind sweep</option></select></label>
+<label id="siteLabel">Site <select id="site"></select></label></div>
+<label><input type="checkbox" id="wide">Show full rail</label></div>
+<div id="viewport"><div id="rail"></div><div id="axis"></div></div>
+<div class="playbar"><button id="play">▶ Play</button><button id="prev" aria-label="Previous pulse">←</button><button id="next" aria-label="Next pulse">→</button><input type="range" min="0" value="0" id="time" aria-label="Completed pulses"><span id="clock"></span><select id="speed" aria-label="Speed"><option value="1200">0.5×</option><option value="600" selected>1×</option><option value="300">2×</option></select></div>
+
+<div class="line" id="reading"><span id="read"></span><span id="duration" class="badge"></span></div>
+<div id="pulses"></div>
+<div class="hint" id="key"></div>
+</section>
+<div class="columns"><section class="box"><h2>Where can one detector work?</h2><p id="design"></p><div id="math" class="math"></div><p id="dark"></p></section>
+<section class="box"><h2>What the controller knows</h2><p id="policy"></p><p id="occasion"></p></section></div>
+<details class="box"><summary>Model, timing and guarantees</summary>
+<p>The rail spans 0 to 6k + g. Upward stems of height h meet the rail at P = 3k and Q = P + g. A starts r cells before P and B starts s cells before Q. Each distance independently ranges from k + 1 to 2k. A must reach the first tip and B the second. One pulse moves both at most one cell. Walls block movement. Once a robot climbs off the rail, a right pulse leaves it in place.</p>
+<p>Top row numbers are guaranteed pulse counts over all k² starts. A fully informed controller moves right through the larger distance and sends h upward pulses at the last arrival. Unequal distances require an earlier upward pulse to park the first robot. The worst case costs 2k + h + 1. The blind sweep tries each possible turn from k + 1 through 2k and finishes the climb, costing 3k + h − 1. At k = 2 it ties the deadline even though some individual runs could be shorter.</p>
+<p>With just one detector the best worst-case time is 2k + h + 1 + min(k − 2, max(0, g − k − 2)). A detector at P attains it. When B starts beyond P, all distances from k + 1 through min(2k, g − 1) produce identical readings for B. The controller sends an upward pulse at each possible arrival and at A’s arrival, combining coincident turns. It finishes with h − 1 more upward pulses. For gaps of at least 2k the one-detector deadline equals the blind deadline.</p>
+<p>Each detector gives a single bit before motion, including at time zero. It sees occupancy by either robot. The viewer compiles commands for every possible start, checking that identical reading histories always require identical actions. During replay only the history selects the command. The complete pulse strip previews the chosen run for the viewer. The controller receives no future readings.</p>
+<p>For shortest trips on every start, place a rail detector in each band [P − k − 2, P] and [Q − k − 2, Q]. One site can cover both bands. With the initial reading available, even a start one cell beyond a detector can be distinguished by elimination. The display crops unused rail by default. This idealized grid model omits readout time, noise, drag and slip.</p></details>
+</main>
+<script>
+// Pure model. The controller receives geometry and a sequence of anonymous readings.
+function geometry(k,h,g){
+  const P=3*k,Q=P+g;
+  return {k,h,g,P,Q,end:6*k+g,full:2*k+h+1,blind:3*k+h-1};
+}
+function shortest(r,s,h){
+  return 'R'.repeat(Math.min(r,s))+(r===s?'':'U'+'R'.repeat(Math.abs(r-s)))+'U'.repeat(h);
+}
+function sweep(k,h){
+  return 'R'.repeat(k+1)+'U'+'RU'.repeat(k-1)+'U'.repeat(h-1);
+}
+function atFirstJunction({k,h,g},r,s){
+  // An early hit determines s. Otherwise try every turn for B beyond P.
+  if(s>=g) return shortest(r,s,h);
+  const last=Math.min(2*k,g-1);
+  let word='';
+  for(let d=1;d<=Math.max(r,last);d++){
+    word+='R';
+    if(d===r || (d>=k+1 && d<=last)) word+='U';
+  }
+  return word+'U'.repeat(h-1);
+}
+function read(sites,bots){
+  return sites.map(z=>bots.some(([x,y])=>x===z&&y===0)?'1':'0').join('')||'–';
+}
+function step({P,Q,h,end},bots,cmd){
+  const next=bots.map(([x,y])=>cmd==='R'?[y===0?Math.min(end,x+1):x,y]:
+    [x,(x===P||x===Q)?Math.min(h,y+1):y]);
+  if(next[0][0]===next[1][0]&&next[0][1]===next[1][1]) throw Error('Unexpected collision');
+  return next;
+}
+function finished({P,Q,h},[[a,u],[b,v]]){
+  return a===P&&b===Q&&u===h&&v===h;
+}
+function compile(m,sites){
+  const {k,h,P,Q}=m,table=new Map();
+  let horizon=0;
+  for(let r=k+1;r<=2*k;r++) for(let s=k+1;s<=2*k;s++){
+    const word=!sites.length?sweep(k,h):
+      sites.length===1&&sites[0]===P?atFirstJunction(m,r,s):shortest(r,s,h);
+    let bots=[[P-r,0],[Q-s,0]],prefix='';
+    horizon=Math.max(horizon,word.length);
+    for(let t=0;t<=word.length;t++){
+      prefix+=read(sites,bots);
+      const cmd=word[t]||'stop',row=table.get(prefix);
+      if(row&&row.cmd!==cmd) throw Error('Incompatible actions for '+prefix);
+      if(row) row.count++;
+      else table.set(prefix,{cmd,count:1});
+      if(cmd!=='stop') bots=step(m,bots,cmd);
+    }
+    if(!finished(m,bots)) throw Error('Missed goal');
+  }
+  return {sites,table,horizon};
+}
+function replay(m,policy,x,y){
+  const frames=[];
+  let bots=[[x,0],[y,0]],prefix='';
+  for(let t=0;t<=policy.horizon;t++){
+    const bit=read(policy.sites,bots);
+    prefix+=bit;
+    const {cmd,count}=policy.table.get(prefix);
+    frames.push({bots,cmd,count,bit});
+    if(cmd==='stop'){
+      if(!finished(m,bots)) throw Error('Invalid stop');
+      return frames;
+    }
+    bots=step(m,bots,cmd);
+  }
+  throw Error('Exceeded deadline');
+}
+const $=id=>document.getElementById(id);
+let m,policy,frames,t=0,timer=null,offset;
+function options(id,lo,hi,value){
+  const sel=$(id);
+  sel.replaceChildren();
+  for(let i=lo;i<=hi;i++) sel.add(new Option(i,i));
+  sel.value=value;
+}
+function configure(k,h,g,r,s,mode,z){
+  m=geometry(k,h,g);
+  const {P,Q}=m;
+  $('k').value=k;$('h').value=h;
+  $('gap').min=k;$('gap').max=3*k;$('gap').value=g;$('g').textContent=g;
+  options('x',P-2*k,P-k-1,P-r);options('y',Q-2*k,Q-k-1,Q-s);
+  options('site',Math.min(P,Q-k-2),P,z>=Q-k-2&&z<=P?z:P);
+  $('mode').value=mode;
+  reset();
+}
+function reset(){
+  pause();
+  const {k,h,g,P,Q,full,blind}=m;
+  const x=+$('x').value,y=+$('y').value,mode=$('mode').value;
+  const scan=mode==='single'&&g>k+2;
+  $('siteLabel').style.display=mode==='single'?'flex':'none';
+  $('site').disabled=$('site').options.length===1;
+  const sites=mode==='single'?[+$('site').value]:mode==='blind'?[]:
+    mode==='dark'?(g===k?[P]:[P-k,Q-k]):[P,Q];
+  policy=compile(m,sites);
+  frames=replay(m,policy,x,y);
+  t=0;
+  $('time').max=frames.length-1;
+  $('f').textContent=full;$('r').textContent=policy.horizon;$('blind').textContent=blind;
+  const delay=policy.horizon-full;
+  const verdict=delay?'Deadline +'+delay+(delay===1?' pulse':' pulses')+' vs full vision':
+    scan||!sites.length?'Same deadline, slower on some starts':'Every start matches full vision';
+  $('status').innerHTML='<b class="'+(delay?'delay':'')+'">'+verdict+'</b><small>Worst of '+k*k+' starts · '+sites.length+(sites.length===1?' detector':' detectors')+'</small>';
+  $('heading').textContent='Exits at '+P+' and '+Q+' · '+(sites.length?'Sensing at '+sites.join(' and '):'No sensing');
+  const all=shortest(P-x,Q-y,h).length;
+  const extra=frames.length-1-all;
+  $('duration').textContent='This run '+(frames.length-1)+' · Full vision '+all+' · +'+extra+(extra===1?' pulse':' pulses');
+  const singleDelay=Math.min(k-2,Math.max(0,g-k-2));
+  $('design').textContent=g>k+2?'The bands are disjoint. Matching every start requires two sites. With one at '+P+', the best deadline is '+(full+singleDelay)+' pulses'+(singleDelay?' (+'+singleDelay+' vs full vision).':' (equal to full vision).'):
+    g===k+2?'The bands touch only at '+P+'. The nearest B start is already beyond that site. Silence can still reveal its position.':
+    'The bands share '+(k+3-g)+' sites. A single detector anywhere in their overlap can match every shortest trip.';
+  $('math').textContent='A ['+(P-k-2)+', '+P+']   ∩   B ['+(Q-k-2)+', '+Q+'] = '+(g>k+2?'∅':g===k+2?'{'+P+'}':'['+(Q-k-2)+', '+P+']');
+  $('dark').textContent='One site matches every start through g = k + 2 = '+(k+2)+'. '+
+    (k===2?'At k = 2 even a blind sweep matches the full-vision deadline. ':'Each extra cell adds one pulse to the deadline until it reaches the blind time at g = 2k = '+(2*k)+'. ')+
+    'With initially dark detectors, only g = k = '+k+' permits sharing in this range.';
+  $('policy').textContent=!sites.length?'Sweep right and try an upward pulse at every possible turn. The sequence ends only when both robots are guaranteed to have arrived.':
+    scan?(g>2*k?'Every B start is beyond the detector. ':'An early hit at '+P+' identifies B’s start. Without one, B started beyond the detector. ')+
+      'For unseen B starts, try each turn from '+(k+1)+' through '+Math.min(2*k,g-1)+' right pulses, plus A’s turn when it reaches '+P+'. One upward pulse covers both when turns coincide.':
+    sites.length===1?'Any hit from B comes before A can reach the shared site. Timing identifies the robot. '+(Q-k-1>sites[0]?'If no early hit occurs, B must have started one cell past the detector.':'Counting right pulses from each hit tells the controller when to turn.'):
+    'Each bit reports occupancy at one site. The policy counts right pulses after detection, turns at the first arrival and finishes both climbs together. Equal arrival distances need only one climb.';
+  $('key').textContent=sites.length?'Each arrow shows its pre-pulse reading below. Gold means occupied. '+(sites.length===1?'The bit is anonymous.':'Bit order follows sites '+sites.join(', ')+'.')+' Select an arrow to jump to that pulse.':'Select an arrow to jump to that pulse. Dashes indicate no readings.';
+  $('pulses').replaceChildren();
+  frames.slice(0,-1).forEach(({cmd,bit},i)=>{
+    const b=document.createElement('button');
+    b.title='Pulse '+(i+1)+' · '+(cmd==='R'?'Right':'Up')+' · '+bit;
+    b.setAttribute('aria-label',b.title);
+    b.innerHTML=(cmd==='R'?'→':'↑')+'<small>'+bit+'</small>';
+    b.classList.toggle('trigger',bit.includes('1'));b.onclick=()=>seek(i+1);
+    $('pulses').append(b);
+  });
+  board();
+}
+function board(){
+  const {P,Q,k,h,end}=m,wide=$('wide').checked;
+  offset=wide?0:P-2*k-1;
+  const last=wide?end:Q+1,n=last-offset+1;
+  const z=Math.max(19,Math.min(48,Math.floor(($('viewport').clientWidth-6)/n)));
+  const rail=$('rail'),axis=$('axis');
+  rail.replaceChildren();axis.replaceChildren();
+  rail.style.setProperty('--z',z+'px');
+  rail.style.width=axis.style.width=n*z+'px';rail.style.height=(h+1)*z+'px';
+  function place(cls,x,y,label=''){
+    const el=document.createElement('div');el.className=cls;el.textContent=label;
+    el.style.setProperty('--x',x-offset);el.style.setProperty('--y',y);
+    rail.append(el);return el;
+  }
+  for(let x=offset;x<=last;x++){
+    const j=x===P||x===Q;
+    const tile=place('tile',x,0);
+    tile.title='Rail '+x;
+    if(policy.sites.includes(x)){tile.classList.add('marked');tile.id='sensor'+x}
+    place('tick'+(j?' junction':''),x,0,x);
+    if(j) for(let y=1;y<=h;y++){
+      const cell=place('tile'+(y===h?' goal':''),x,y);
+      cell.dataset.label=x===P?'A':'B';cell.style.setProperty('--go',x===P?'#df5031':'#225ec8');
+    }
+  }
+  for(const [a,x] of [['A',P],['B',Q]]){
+    const bot=place('robot '+(a==='A'?'red':'blue'),x,0,a);bot.id='bot'+a;
+    function band(start,length,row,label){
+      const el=document.createElement('div');
+      el.className='zone z'+a+(row?' band':'');
+      el.style.left=((start-offset)*z+1)+'px';el.style.width=(length*z-3)+'px';
+      el.style.top=row*24+'px';el.textContent=label;axis.append(el);
+    }
+    band(x-2*k,k,0,k*z<73?a+' init':a+' starts');
+    band(x-k-2,k+3,a==='A'?1:2,a+' sites');
+  }
+  draw(false);
+}
+function draw(animated){
+  const {bots,bit,count,cmd}=frames[t];
+  $('rail').style.setProperty('--speed',animated?Math.round(+$('speed').value*.65)+'ms':'0ms');
+  bots.forEach(([x,y],i)=>{
+    const el=$(i?'botB':'botA');
+    el.style.setProperty('--x',x-offset);el.style.setProperty('--y',y);
+  });
+  policy.sites.forEach((z,i)=>$('sensor'+z).classList.toggle('hit',bit[i]==='1'));
+  $('clock').textContent=t+' / '+(frames.length-1);
+  $('time').value=t;$('prev').disabled=t===0;$('next').disabled=t===frames.length-1;
+  Array.from($('pulses').children).forEach((b,i)=>{
+    b.classList.toggle('done',i<t);b.classList.toggle('now',i===t-1);
+  });
+  const next=cmd==='stop'?'Stop':cmd==='R'?'Next → right':'Next ↑ up';
+  $('read').textContent=(policy.sites.length?'Reading '+bit:'Blind')+' · '+next;
+  $('occasion').textContent='After '+t+' pulses, '+count+' of '+m.k*m.k+' initial pairs '+(count===1?'fits':'fit')+' the reading history. '+(cmd==='stop'?'Both robots have reached their goals.':'All compatible starts call for the same '+(cmd==='U'?'upward':'rightward')+' pulse.');
+  if(cmd==='stop') pause();
+}
+function pause(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function seek(i){pause();t=i;draw(false)}
+function play(){
+  if(t===frames.length-1) seek(0);
+  $('play').textContent='Ⅱ Pause';
+  timer=setInterval(()=>{t++;draw(true)},+$('speed').value);
+}
+$('play').onclick=()=>timer?pause():play();
+$('prev').onclick=()=>seek(t-1);$('next').onclick=()=>seek(t+1);
+$('time').oninput=()=>seek(+$('time').value);
+$('speed').onchange=()=>{if(timer){pause();play()}};
+$('wide').onchange=board;
+for(const id of ['x','y','mode','site']) $(id).onchange=reset;
+$('hardest').onclick=()=>{$('x').value=m.P-2*m.k;$('y').value=m.Q-m.k-1;reset()};
+$('gap').oninput=$('h').onchange=()=>configure(m.k,+$('h').value,+$('gap').value,m.P-$('x').value,m.Q-$('y').value,$('mode').value,+$('site').value);
+$('k').onchange=()=>{
+  const k=+$('k').value;
+  configure(k,m.h,Math.min(k+m.g-m.k,3*k),2*k,k+1,$('mode').value);
+};
+$('share').onclick=()=>configure(m.k,m.h,m.k,2*m.k,m.k+1,'single');
+$('edge').onclick=()=>configure(m.k,m.h,m.k+2,2*m.k,m.k+1,'single');
+$('split').onclick=()=>configure(m.k,m.h,m.k+3,2*m.k,m.k+1,'single');
+window.addEventListener('resize',board);
+options('k',2,9,4);options('h',1,4,2);
+configure(4,2,4,8,6,'single');
+</script></body></html>
