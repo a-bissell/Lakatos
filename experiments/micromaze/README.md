@@ -1,5 +1,55 @@
 # Magnetic microrobot maze
 
+## Can four installed detectors always preserve the deadline?
+
+**No.** The [new research draft](../../paper/micromaze/indispensable.pdf)
+gives a five-site counterexample and a proof that the number of essential
+installed sites is unbounded. It supersedes the conjecture on page 7 of
+the earlier two-junction note. The spacing law for freely chosen sites
+still holds.
+
+Open [the five-detector simulator](four-detectors.html) offline. In **Wrong
+stem**, B temporarily enters A's goal. Watch the compatible starts fall
+from 70 to one as B waits and A moves left. **Two blanks** and **Early
+alert** use the same controller on different starts. Toggle sites to
+switch between optimal controllers for all 32 subsets of the installed set.
+
+The rail extends from 0 to 79. A starts at 10 through 19, B at 29 through
+38. Their goals are the cells above 30 and 49 respectively. Each detector
+gives one anonymous occupancy bit. Every combination of starts counts.
+
+| Enabled sites | Worst-case pulses |
+| --- | ---: |
+| Full visibility or rail detectors at both turns | 22 |
+| Rail 10, 11, 15, 52 and the stem above 30 | 28 |
+| Drop just rail 10, rail 11 or the stem from that set | 29 |
+| Drop just rail 15 or rail 52 from that set | 30 |
+| Blind | 30 |
+
+The 32 policy records in the HTML and [summary](installed-results.json)
+use bit positions 0 through 4 in the listed order. The 100 words in
+each record use ascending A start, then ascending B start. The controller
+looks up each command by observation history, including stop.
+
+The [family construction](indispensable.py) gives r+3 essential sites
+at k = 5 × 2^r + 3 for each positive integer r. It is a separate family
+from the small example above. The [audit](installed_audit.py) checks
+every one of the 32 finite optima with an independent shorter-deadline
+test and a policy replay. It also runs the Lakatos refutation, checks
+the original selection rule at k = 9, and exercises the family through
+r = 4. The proof of necessity for arbitrary r is in the draft.
+
+Run at the repository or extracted kit root with Python 3.9+ and optionally Node 18+.
+
+```sh
+python -B -S -m experiments.micromaze.installed_audit --check
+python -B -S -m unittest discover -s tests -p "test_micromaze*.py"
+node experiments/micromaze/check_four.js
+```
+
+Remove `--check` to refresh the summary and the policies embedded in
+the viewer. All experiments are in the idealized discrete model.
+
 ## When can two junctions share one detector?
 
 Read the [two-junction draft](../../paper/micromaze/two-junctions.pdf) and open
@@ -22,9 +72,10 @@ with unequal spacing where temporarily entering the wrong stem saves time.
 [The installed-site study](twins_sites.py) asks how many existing sites
 are needed to preserve the best available deadline. At k=5, g=15, h=1,
 all four sites {5, 16, 20, 31} together give 14 pulses. Every proper subset
-takes 15. Whether four always suffice remains open. The conjecture passed
-all layouts on twelve boards by comparing the smallest and largest placements
-with the same extrema. The 10,820 classes are a finite check.
+takes 15. The conjecture passed all layouts on twelve small boards by
+comparing the smallest and largest placements with the same extrema.
+The 10,820 classes are a finite check. The larger examples above resolve
+the general conjecture negatively.
 
 Run from the checkout or extracted kit root with Python 3.9+ and optionally Node 18+.
 

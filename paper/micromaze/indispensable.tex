@@ -1,0 +1,476 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=23pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage{tikz,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{163344}
+\definecolor{jade}{HTML}{006958}
+\definecolor{fog}{HTML}{526D78}
+\definecolor{gold}{HTML}{B26A06}
+\definecolor{coral}{HTML}{C9492E}
+\definecolor{ocean}{HTML}{235BC0}
+\hypersetup{colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade,
+pdftitle={Two Robots, Arbitrarily Many Essential Detectors}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{fog}LAKATOS\qquad / \qquad Microrobot control}
+\fancyhead[R]{\small\sffamily\color{fog}Research draft\quad 21 December 2026}
+\fancyfoot[L]{\small\sffamily\color{fog}Discrete model\quad / \quad Installed detectors}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{fog!40}\leaders\hrule height .4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.7em}
+\linespread{1.045}\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\R}{\mathsf{R}}\newcommand{\U}{\mathsf{U}}
+\newcommand{\Lft}{\mathsf{L}}\newcommand{\D}{\mathsf{D}}
+\newcommand{\cost}{T(S)}
+\newcommand{\head}[2]{\newpage{\sffamily\small\bfseries\color{jade}#1\par}
+{\sffamily\bfseries\color{ink}\fontsize{19}{22}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\captext}[1]{{\small\color{fog}#1\par}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{ink}#1}\par}
+
+\newcommand{\W}{\mathsf{W}}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{19}{23}\selectfont
+Two Robots, Arbitrarily Many Essential Detectors\par}
+{\color{jade}\sffamily\large A counterexample to the four-detector conjecture\par}
+\vspace{6pt}
+
+\textbf{Abstract.} Two robots share a control field and must turn into different
+branches of a rail. How many installed occupancy detectors can we switch off
+while preserving the fastest guaranteed delivery time? On this geometry,
+a designer who can choose sensor locations needs at most two. With locations
+fixed in advance, there is no constant bound. For every integer $r\ge1$ we
+construct a placement with $r+3$ detectors, all indispensable. The proof uses
+a temporary wrong turn as a test. The time available to decide whether to run
+that test forces detector locations at a sequence of increasing distances.
+
+\sub{Five sites that all matter}
+In the example below, A starts in one of the ten cells 10--19 and B in one of
+29--38. A must enter the stem above 30 and B the stem above 49. Initially
+neither can be in a stem. Every command acts on both robots.
+
+\begin{center}
+\begin{tikzpicture}[x=.325cm,y=.34cm,font=\sffamily\footnotesize]
+\foreach \i in {8,...,54}{
+\filldraw[draw=fog!48,fill=fog!5] (\i-.49,-.49) rectangle (\i+.49,.49);}
+\foreach \i in {10,...,19}{\fill[coral!26] (\i-.46,-.46) rectangle (\i+.46,.46);}
+\foreach \i in {29,...,38}{\fill[ocean!22] (\i-.46,-.46) rectangle (\i+.46,.46);}
+\foreach \i/\clr/\txt in {30/coral/A,49/ocean/B}{
+\filldraw[draw=fog!45,fill=\clr!12] (\i-.49,.51) rectangle (\i+.49,1.49);
+\node[\clr,above] at (\i,1.65){Goal \txt};}
+\foreach \i in {10,11,15,52}{\draw[gold,very thick] (\i-.43,-.43) rectangle (\i+.43,.43);}
+\draw[gold,very thick] (29.56,.56) rectangle (30.44,1.44);
+\node[coral] at (14.5,1.7){A starts};
+\node[ocean] at (35.5,1.7){B starts};
+\foreach \i/\lbl in {10/9,11/12,15/15,30/30,49/49,52/52}{
+\draw[fog,thin] (\i,-.6)--(\lbl,-1.3);
+\node[fog] at (\lbl,-2){\i};}
+\end{tikzpicture}
+\end{center}
+\captext{Gold outlines show the five installed detectors. The rail continues from 0 to 79.
+One detector sits in A's goal. Its first useful reading can come from B.}
+
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Available information & Worst case & Delay from all five\\\midrule
+All five installed detectors & \textbf{28}&0\\
+Remove 10, 11 or the sensor in A's goal &29&1\\
+Remove 15 or 52 &30&2\\
+No detectors &30&2\\\bottomrule
+\end{tabular}
+\end{center}
+
+Full visibility takes 22 pulses in the worst case. Two newly placed
+detectors at 30 and 49 attain that time. The table asks what can be retained
+from the five existing sites. It rules out every subset of size at most four
+because removing still more detectors cannot improve the guarantee.
+
+\sub{The move that changes the answer}
+Suppose a first up pulse moves B from 30 into A's goal. The sensor there
+identifies B's starting cell. While B waits, three left pulses narrow
+A's possible starts using the rail detectors. A down pulse then frees B. In the simulation, starting at $(19,30)$, the
+controller can identify both starts after just four pulses.
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+ & Start & $\U$ & $\Lft$ & $\Lft$ & $\Lft$\\\midrule
+Compatible starts &70&7&5&3&1\\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{01 \quad / \quad MODEL}{Two different detector budgets}
+For integers $g\ge k\ge2$, put $P=3k$ and $Q=P+g$. The rail consists of all
+integer cells from 0 through $Q+3k$. A single cell above each of $P,Q$
+forms a stem. The ordered goals are those two cells, respectively. Write
+the starts as
+\[
+ x_A=P-(k+i)=k+u,\qquad x_B=Q-(k+j),\qquad
+ 1\le i,j\le k,\quad u=k-i.
+\]
+Each of $k^2$ pairs is possible. A pulse $\R,\Lft,\U$ or $\D$ attempts
+one step for both robots. Walls and stationary occupants block moves.
+A robot may follow into a cell vacated on the same pulse. All pulses cost
+one. Occupied goals can be vacated. Each installed site reports one bit
+indicating occupancy by either robot before the first command and after
+each pulse. Readout is noiseless and free.
+
+A controller may use the whole reading history. Equal histories must give
+equal actions, including stop. Stop must leave both robots at their assigned
+goals. Let $T(S)$ be the minimum worst-case number of pulses using a fixed
+set $S$ of detectors. We ask for
+\[
+ c(S)=\min\{|D|:D\subseteq S,\ T(D)=T(S)\}.
+\]
+A sensor can always be ignored. Showing $T(S\setminus\{s\})>T(S)$ for
+every $s\in S$ therefore proves $c(S)=|S|$.
+
+\sub{Baseline bounds}
+With full visibility, sweep right and pulse up at each distinct arrival
+distance $k+i,k+j$. Each robot still waiting at an up pulse is less than
+$k$ cells short of its own turn. One already in a stem stays there. This
+also works with two rail detectors at $P,Q$ by checking only at right
+counts $k+1$ through $2k$. The worst case takes $2k+2$ pulses.
+A blind sweep attempts every count in that range and takes $3k$.
+
+For lower bounds, no successful run of length at most $3k$ can touch an
+endpoint. From there alone the remaining trip costs at least $3k+1$.
+Thus every horizontal pulse translates all rail occupants. Before a robot
+enters its first stem, its position equals its start plus
+$W=\#\R-\#\Lft$. Its first entry, even a wrong one, requires
+$W$ congruent to its distance modulo $g$. Distinct distances have distinct
+residues. A start with distances $2k$ and $2k-1$ therefore needs $2k$ rights
+and two ups. A blind word needs $k$ separate first-entry ups across all
+starts of a single robot, plus $2k$ rights. Both upper bounds are sharp.
+
+\sub{What failed in the earlier conjecture}
+The earlier note proposed keeping the last approach detector and first
+nearby downstream detector for each robot. At $k=g=9$, sites 13 and 39
+take 27 pulses. Adding the stem above 27 gives 26. That example refutes
+the selection rule. The five-site example on page 1 refutes the stronger
+claim that some four always suffice. We next remove the constant altogether.
+
+\head{02 \quad / \quad CONSTRUCTION}{An unbounded family}
+\begin{thm}\label{main}
+For every integer $r\ge1$ there is a two-junction board with
+$k=5\cdot 2^r+3$ starts per robot and an installed set $S$ satisfying
+\[
+ |S|=c(S)=r+3,\qquad T(S)=3k-(2^r-1).
+\]
+\end{thm}
+
+Put
+\[
+ q=2^r-1,\qquad d=2q+3,\qquad k=2d+q+2,\qquad g=2k-q+1.
+\]
+Use the abbreviations $a=2d-q=k-2q-2$ and $H=3k-q=2k+2d+2$.
+The set consists of the following sites.
+\begin{center}
+\begin{tabular}{lll}\toprule
+Role & Location & Count\\\midrule
+Early warning for A & $k+z$, where $z=2^{t+1}-2$, $0\le t<r$ & $r$\\
+Later reading for A & $k+2q+1$ & 1\\
+Detect B after overshoot & $Q+d$ & 1\\
+Test B at the wrong turn & Stem above $P$ & 1\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Why those early sites?}
+For each $0\le u<q$, some early offset $z$ satisfies $u\le z\le2u$.
+Indeed $2^t-1\le u\le2^{t+1}-2$ gives such a $z$.
+Robot A starting at $k+u$ then hits the site after $w=z-u\le u$ rights.
+Robot A starting with $u\ge q$ visits none of these sites on a rightward sweep.
+The proof below shows that these precise time limits are forced.
+
+\begin{center}
+\begin{tikzpicture}[x=.82cm,y=.6cm,font=\sffamily\small]
+\foreach \x in {0,...,14}{
+  \filldraw[draw=fog!45,fill=fog!4] (\x-.48,-.48) rectangle (\x+.48,.48);
+  \node[fog,font=\sffamily\footnotesize] at (\x,0) {\x};}
+\foreach \x in {0,2,6,14}{
+  \draw[gold,very thick] (\x-.44,-.44) rectangle (\x+.44,.44);}
+\foreach \x/\u in {0/0,2/1,6/3,14/7}{
+ \draw[jade,line width=2pt] (\u-.32,.9)--(\x+.32,.9);
+ \node[ink,above,font=\sffamily\footnotesize] at ({(\x+\u)/2},1.1){$u=\u$};}
+\end{tikzpicture}
+\end{center}
+\captext{Offsets from $k$ for $r=4$. The green segments mark four disjoint intervals
+$[u,2u]$ that must each contain a detector. The gold outlines are the chosen sites.}
+
+\sub{Why test the wrong turn?}
+While both robots are on the rail, B reaches $P$ at displacement
+$W=k+j-g$. The final $q$ possible B distances $g,\ldots,2k$
+therefore pass $P$ at counts $0,\ldots,q-1$. A is far to the left then.
+An up pulse at one of these counts tests exactly one B distance.
+A positive stem reading identifies B. Silence rules that distance out.
+
+For example, $r=2$ gives $k=23$, $P=69$, $Q=113$. The early
+sites are 23 and 25. The other three are 30, 122 and the stem above 69.
+The B starts at 69, 68 and 67 can be tested in that order.
+
+We first give a controller meeting $H$, then show that this probing
+schedule is compulsory on one history. We use that history to prove
+necessity for every detector.
+
+\head{03 \quad / \quad UPPER BOUND}{A controller using only the installed bits}
+At each right count $w=0,\ldots,q-1$, check the early rail sites first.
+If A is seen, stop testing and use case 3. Otherwise pulse up and read
+the stem above $P$. If it lights, use case 1. On a miss take one right
+step and repeat. If all tests miss, use case 2. Record any reading at
+$k+2q+1$ along the way. Write $A_0=k+i=2k-u$ and $B_0=k+j$
+for the two true distances.
+
+\sub{1. B enters the wrong stem}
+The hit gives $B_0=g+w$. Pulse down immediately. The robots are again
+on the rail at displacement $w$. The site $k+2q+1$ identifies A by count
+$2q+1$ if $u\le2q+1$. Otherwise silence implies $i\le a$. No B start
+can generate that reading during this sweep.
+
+Send up at the known B distance and either the known A distance or every
+A candidate in $k+1,\ldots,k+a$. Use one up for coincident counts. None
+of the remaining turn attempts can enter a wrong stem. The total is at
+most
+\[
+ 2k+(w+1)+1+a+1\le 2k+q+a+2=H.
+\]
+
+\sub{2. All early tests miss and A gives no warning}
+Then $u\ge q$ and $B_0<g$, so both distances are at most $2k-q$.
+Sweep every turn count from $k+1$ to $2k-q$. Including the $q$ earlier
+tests, this takes $(2k-q)+(k-q)+q=H$ pulses.
+
+\sub{3. A is identified after $w\le u<q$ misses}
+Now $A_0$ is known. Continue right, watching $Q+d$.
+If B is detected by count $A_0$, go left $d$, pulse up for B, resume
+right to $A_0$ and pulse up for A. This costs
+$w+A_0+2d+2\le H$.
+
+Otherwise pulse up for A at $A_0$ and continue to at most $2k$.
+A later hit by that count costs at most $w+2k+d+2\le H$ after reversing
+$d$ and turning B. B may instead have entered simultaneously with A.
+
+On continued silence, any B still on the rail has distance in
+$[2k-d+1,2k]$. From count $2k$ sweep back through this interval. Try
+up at each count except $g,\ldots,g+w-1$, which the failed probes already
+excluded. All $w$ exclusions lie in the interval since $d\ge q$. Even if
+B is already at its goal this is harmless. The total is at most
+\[
+ w+2k+1+(d-1)+(d-w)=2k+2d.
+\]
+Every branch depends only on past bits and commands, proving $T(S)\le H$.
+
+\head{04 \quad / \quad LOWER BOUND}{A history that forces all the early tests}
+\begin{lem}\label{dark}
+Any controller meeting $H$ with the installed set has a history of zero
+readings through the first $W=k$. Along it, the commands are exactly
+$(\U\R)^q\R^{k-q}$.
+\end{lem}
+\begin{proof}
+Follow the zero readings. Whenever an up at $P$ would park a B candidate,
+discard that candidate. Such a test requires $W=k+j-g\le q-1$.
+Let $p$ count distinct such tests, and $m$ be the largest depth below
+$W=0$ seen so far, including zero. Thus $p\le q+m$.
+
+\textbf{Reaching the first cut.}
+Before $W=k$, the path cannot reach $W=-(d+1)$. Through a first such
+visit, A with $i=1$ stays beyond the last approach site, and every
+untested B stays invisible. There is at least one such B because
+$p\le q+d+1<k$. Its largest index $n$ is at least $k-p$.
+For this pair at least $d+1$ lefts and $p$ ups have been used. B still
+needs $k+n+d+1$ rights and a final up. This costs at least
+$2k+2d+3=H+1$. These sets of surviving choices are nonempty at every prefix before either boundary, and prevent an earlier stop.
+Thus the zero history reaches $W=k$ with $m\le d$.
+
+Fix $m,p$ at this cut. All A indices $1,\ldots,a-m$ remain possible
+because even at $W=-m$ their starts translate strictly beyond $k+2q+1$.
+The largest untested B index satisfies $n\ge k-p\ge k-q-m>a-m$.
+
+\textbf{Reaching the second cut.}
+Use B index $n$. At each up that would turn a remaining A candidate,
+discard that candidate while keeping any others still on the rail. Once
+only one is left, follow it even if it enters its stem. Before entry, A cannot revisit an approach
+detector. Going below $W=0$ after reaching $k$ and then finishing would
+cost more than $3k$. A cannot reach $Q$ and return. B cannot enter $P$
+after the first cut since $k+g>H$. Its first entry must therefore occur
+at $W=k+n$. Cut on first reaching this displacement, before the up.
+Only counts up to that cut will be used for the next estimate.
+
+\textbf{Counting required pulses.}
+Include indices $1,\ldots,a-m$ for A, and every untested B index
+$j>k-d$. Any such B still unentered has not reached $Q+d$ through this
+cut, since $W\le2k$. It can therefore replace B index $n$ until its
+first entry. These
+replacements cannot affect A. The two index ranges cover $1,\ldots,k$
+except for the gap between $a-m$ and $k-d+1$, and at most $p$ discarded
+B choices. Their union has size at least
+\[
+ k-p-\max(0,k-d-a+m)=k-p-\max(0,m-1).
+\]
+Each index needs an up at $W=k+j$ on a common history until served.
+If any are missing at the cut, take the smallest missing $j$. Its
+unentered robot is still compatible with the history and needs $n-j$
+lefts and an up. There are at most $n-j+1$ missing indices. Thus these remaining pulses cover them all.
+The cost includes $k+n$ net rights, at least $2m$ extra horizontal
+pulses and the $p$ prior probes. Hence
+\[
+ H\ge k+n+2m+p+k-p-\max(0,m-1)
+   \ge H+m-\max(0,m-1).
+\]
+Thus $m=0$, $n=k-q$, $p=q$ and there is no slack for any other command
+before the first cut. This proves the lemma and $T(S)=H$.
+\end{proof}
+
+\head{05 \quad / \quad EARLY INFORMATION}{Why the warning sites are indispensable}
+Any policy using a subset of $S$ can be run with the full set by ignoring
+extra readings. Lemma~\ref{dark} applies to it on that same zero history.
+
+\begin{lem}\label{early}
+For every $0\le u<q$, a subset retaining deadline $H$ must include a
+rail detector in $[k+u,k+2u]$.
+\end{lem}
+\begin{proof}
+Suppose the interval is empty of retained sites. Set $A_0=2k-u$ and
+restrict B to the first $b=k-q=2d+2$ indices. B starts strictly to
+the right of $P$. Through the up at $W=u$, A moves from $k+u$ to $k+2u$
+and B gives no signal. Thus the policy spends $p=u+1$ early ups on this
+history. None of them turns either robot.
+
+Continue with this A. Keep the B candidates until their first entry into
+either stem or the first downstream detection of a remaining candidate.
+We may grant the reading at $Q+d$ even if omitted. Before entry B cannot reach an A detector to the left. This would require at
+least $2k-2q$ lefts from its start at or beyond $P+1$, whereas
+$H-A_0=k-q+u<k$. Nor can it interfere with A. Blocking A's descent
+would require B at $P$ after A first reached $P$, a drop from
+$W=A_0$ to $W\le-1$. Horizontal motion of a train is unaffected.
+Thus, up to removal, all candidates yield the same history.
+
+If all $b$ candidates enter without a downstream detection, follow the
+last one. Their first entries require distinct ups, separate from A's
+by the residue argument. With the wasted ups this costs at least
+$A_0+p+b+1>H$.
+
+Otherwise let $j$ be the first remaining candidate detected, at
+$W=k+j+d$. All $j-1$ smaller indices have already paid distinct entry
+ups, since their detection levels would have been crossed first.
+Follow the detected candidate. B must return at least $d$ steps left
+and cannot go to $P$ and still finish in time.
+
+If B first enters before A, A is still on the rail during that return.
+Thus reaching $A_0$ requires at least $A_0+2d$ horizontal pulses.
+With $p$ wasted ups and two entries this gives $A_0+2d+p+2=H+1$.
+
+If A first enters before B, the unentered B must eventually return from
+$W=A_0$ to $k+j$. Counting $A_0$ rights, that return, the earlier
+$j-1$ entries and the two actual entries gives at least
+\[
+ A_0+(A_0-k-j)+p+(j-1)+2=3k-u+2>H.
+\]
+The two first entries cannot be simultaneous. This proves the claim.
+\end{proof}
+
+Take $u=2^t-1$ for $0\le t<r$. The resulting $r$ intervals are disjoint,
+each containing just its own early site $k+2^{t+1}-2$. Thus the number
+of indispensable sites is already unbounded.
+
+\head{06 \quad / \quad THE OTHER THREE SITES}{Every installed site earns its place}
+It remains to show that each of the three additional sites is also
+indispensable. In each case we grant all remaining readings.
+
+\sub{The stem above the first turn}
+Without this site the up at $W=0$ in Lemma~\ref{dark} can silently
+capture B. Choose the start $x_B=P$ and the low index $i=1$ for A.
+All retained readings match the zero history through $W=k$. In
+particular no down pulse has freed B. B still needs $g$ rights after
+$k$ have already been used. Since $k+g=H+1$, delivery is too late.
+
+\sub{The later A detector at $k+2q+1$}
+Without this site the rightmost A detector is $k+q-1$.
+Fix B at distance $2k$ and vary A over $i=1,\ldots,k-q$.
+These starts all lie strictly beyond the retained A detectors. A cannot
+reach $Q$ and return in time.
+
+Follow the common history, removing an A candidate on any of three
+events. It enters the stem at $P$ on an up, reaches the last early site
+from the right on a left, or blocks the descent of B from the wrong stem
+on a down. Until such an event A produces no signal and cannot affect
+B. Each event removes at most one candidate, since all unentered A
+positions are translated by the same displacement. The fixed B requires
+$2k$ rights and a first up separate from every charged pulse. In particular
+its first entry has residue $2k\bmod g$, distinct from every A distance.
+Following the last candidate costs at least
+\[
+ 2k+(k-q)+1=H+1.
+\]
+
+\sub{The downstream detector at $Q+d$}
+Now fix A at distance $2k$ and retain B indices $1,\ldots,k-q$.
+Before first entry B is invisible. As in Lemma~\ref{early}, it cannot
+reach any A detector or interfere with A before entry. Follow the last
+candidate to enter. Each of the $k-q$ first entries in this family costs
+a separate up, and A needs $2k$ rights and its own first up. This again
+exceeds $H$.
+
+These arguments complete Theorem~\ref{main}. The result gives a
+logarithmic lower bound in the number of starts per robot along the
+constructed sequence. A matching universal upper bound remains open.
+
+\sub{Design implication}
+In this family two detectors at the turns achieve $2k+2$. Even with
+all $r+3$ installed sites the controller spends $2d$ more pulses.
+An essential detector is essential relative to its particular installation.
+The distinction matters whenever a controller must reuse a fixed layout.
+
+\head{07 \quad / \quad VALIDATION}{What was checked computationally}
+\sub{The finite counterexamples}
+The Lakatos experiment considers $g=2k-1$ with rail sites
+$k,k+1,k+5,Q+3$ and the stem above $P$. At $k=7,8,9$ at least one
+detector can be dropped. At $k=10$ the exact planner refutes the claim.
+The five single deletions give $29,29,30,30,29$ pulses in the order above.
+This replays an exploratory result. No claim of minimal board size is made.
+
+For every one of the 32 subsets, the original solver searches deadlines
+from the full-visibility time upward. It uses reverse graph distances on
+ordered pairs and branches on readings. The exported policy gives an
+upper bound. A second procedure moves the leading robot first and searches
+forward using only Manhattan distance for pruning. It rejects the deadline
+one pulse below the exported time for each subset. We also applied both
+procedures to the three-site example on page 2.
+
+\sub{The infinite family}
+The proof applies to all $r$. For each of the first four members, the code
+also compiles the constructed commands for every hidden pair, checks that
+identical bit histories prescribe identical commands including stop, and
+replays every trajectory to the assigned goals.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}\toprule
+$r$ & Sites & $k$ & Gap & Starts & $T(S)$ & Blind\\\midrule
+1 &4&13&26&169&38&39\\
+2 &5&23&44&529&66&69\\
+3 &6&43&80&1,849&122&129\\
+4 &7&83&152&6,889&234&249\\\bottomrule
+\end{tabular}
+\end{center}
+The unrestricted planner additionally confirmed 38 and all four
+single-deletion optima of 39 for the first member. The five-site board on
+page 1 is a separate, smaller example.
+
+\sub{Reproduce the experiment}
+Open \texttt{four-detectors.html} offline. Select \textbf{Wrong stem},
+then try \textbf{Two blanks} and \textbf{Early alert}. Each checkbox
+selects a new optimized policy. From the kit root run
+\begin{flushleft}\small\ttfamily
+python -B -S -m experiments.micromaze.installed\_audit -{}-check\\
+python -B -S -m unittest discover -s tests -p "test\_micromaze*.py"\\
+node experiments/micromaze/check\_four.js
+\end{flushleft}
+The viewer test checks 3,200 runs and all 26,568 ordered state transitions.
+The kit includes the earlier notes and their original conjecture for context.
+
+\captext{This AI-assisted Lakatos research draft supersedes the conjecture on page 7 of
+\emph{When Can Two Junctions Share One Detector?} It concerns ideal discrete control.
+Magnetic and fluid interactions, step errors and sensing latency are outside the model.
+These arguments await independent human review and have not been formalized in Lean.
+No priority claim is made.}
+\end{document}

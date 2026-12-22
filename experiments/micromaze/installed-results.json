@@ -1,0 +1,416 @@
+{
+  "lakatos": {
+    "name": "four_suffice",
+    "disposition": "REFUTED",
+    "oracle": null,
+    "repairs": 0,
+    "detail": "killed at (10,), witness {'k': 10, 'gap': 19, 'all_five': 28, 'deletions': [29, 29, 30, 30, 29]}"
+  },
+  "extrema": {
+    "k": 9,
+    "g": 9,
+    "sites": [
+      [
+        13,
+        0
+      ],
+      [
+        39,
+        0
+      ],
+      [
+        27,
+        1
+      ]
+    ],
+    "core": [
+      [
+        13,
+        0
+      ],
+      [
+        39,
+        0
+      ]
+    ],
+    "installed": 26,
+    "reduced": 27
+  },
+  "five": {
+    "sites": [
+      [
+        10,
+        0
+      ],
+      [
+        11,
+        0
+      ],
+      [
+        15,
+        0
+      ],
+      [
+        52,
+        0
+      ],
+      [
+        30,
+        1
+      ]
+    ],
+    "profiles": [
+      {
+        "mask": 0,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 31
+      },
+      {
+        "mask": 1,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 62
+      },
+      {
+        "mask": 2,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 92
+      },
+      {
+        "mask": 3,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 93
+      },
+      {
+        "mask": 4,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 202
+      },
+      {
+        "mask": 5,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 207
+      },
+      {
+        "mask": 6,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 210
+      },
+      {
+        "mask": 7,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 211
+      },
+      {
+        "mask": 8,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 31
+      },
+      {
+        "mask": 9,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 141
+      },
+      {
+        "mask": 10,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 253
+      },
+      {
+        "mask": 11,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 245
+      },
+      {
+        "mask": 12,
+        "starts": 100,
+        "horizon": 29,
+        "decisions": 371
+      },
+      {
+        "mask": 13,
+        "starts": 100,
+        "horizon": 29,
+        "decisions": 376
+      },
+      {
+        "mask": 14,
+        "starts": 100,
+        "horizon": 29,
+        "decisions": 433
+      },
+      {
+        "mask": 15,
+        "starts": 100,
+        "horizon": 29,
+        "decisions": 434
+      },
+      {
+        "mask": 16,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 130
+      },
+      {
+        "mask": 17,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 181
+      },
+      {
+        "mask": 18,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 228
+      },
+      {
+        "mask": 19,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 429
+      },
+      {
+        "mask": 20,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 319
+      },
+      {
+        "mask": 21,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 347
+      },
+      {
+        "mask": 22,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 372
+      },
+      {
+        "mask": 23,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 782
+      },
+      {
+        "mask": 24,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 130
+      },
+      {
+        "mask": 25,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 277
+      },
+      {
+        "mask": 26,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 303
+      },
+      {
+        "mask": 27,
+        "starts": 100,
+        "horizon": 30,
+        "decisions": 525
+      },
+      {
+        "mask": 28,
+        "starts": 100,
+        "horizon": 29,
+        "decisions": 414
+      },
+      {
+        "mask": 29,
+        "starts": 100,
+        "horizon": 29,
+        "decisions": 468
+      },
+      {
+        "mask": 30,
+        "starts": 100,
+        "horizon": 29,
+        "decisions": 564
+      },
+      {
+        "mask": 31,
+        "starts": 100,
+        "horizon": 28,
+        "decisions": 740
+      }
+    ]
+  },
+  "family": [
+    {
+      "r": 1,
+      "q": 1,
+      "d": 5,
+      "k": 13,
+      "g": 26,
+      "a": 9,
+      "full": 28,
+      "blind": 39,
+      "sites": [
+        [
+          13,
+          0
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          70,
+          0
+        ],
+        [
+          39,
+          1
+        ]
+      ],
+      "starts": 169,
+      "horizon": 38,
+      "decisions": 691
+    },
+    {
+      "r": 2,
+      "q": 3,
+      "d": 9,
+      "k": 23,
+      "g": 44,
+      "a": 15,
+      "full": 48,
+      "blind": 69,
+      "sites": [
+        [
+          23,
+          0
+        ],
+        [
+          25,
+          0
+        ],
+        [
+          30,
+          0
+        ],
+        [
+          122,
+          0
+        ],
+        [
+          69,
+          1
+        ]
+      ],
+      "starts": 529,
+      "horizon": 66,
+      "decisions": 3960
+    },
+    {
+      "r": 3,
+      "q": 7,
+      "d": 17,
+      "k": 43,
+      "g": 80,
+      "a": 27,
+      "full": 88,
+      "blind": 129,
+      "sites": [
+        [
+          43,
+          0
+        ],
+        [
+          45,
+          0
+        ],
+        [
+          49,
+          0
+        ],
+        [
+          58,
+          0
+        ],
+        [
+          226,
+          0
+        ],
+        [
+          129,
+          1
+        ]
+      ],
+      "starts": 1849,
+      "horizon": 122,
+      "decisions": 25466
+    },
+    {
+      "r": 4,
+      "q": 15,
+      "d": 33,
+      "k": 83,
+      "g": 152,
+      "a": 51,
+      "full": 168,
+      "blind": 249,
+      "sites": [
+        [
+          83,
+          0
+        ],
+        [
+          85,
+          0
+        ],
+        [
+          89,
+          0
+        ],
+        [
+          97,
+          0
+        ],
+        [
+          114,
+          0
+        ],
+        [
+          434,
+          0
+        ],
+        [
+          249,
+          1
+        ]
+      ],
+      "starts": 6889,
+      "horizon": 234,
+      "decisions": 179454
+    }
+  ],
+  "first_member_search": {
+    "all_sites": 38,
+    "deletions": [
+      39,
+      39,
+      39,
+      39
+    ]
+  }
+}

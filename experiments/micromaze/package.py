@@ -16,17 +16,24 @@ def main():
                                   "render_gif.py crossing.gif package.py junction.html "
                                   "junction.py pairwise.py theory.py theory-results.json "
                                   "check_junction.js twins.py twins_audit.py twins_sites.py "
-                                  "twins-results.json two-junctions.html check_twins.js"),
-        "paper/micromaze": "one-bit.tex one-bit.pdf two-junctions.tex two-junctions.pdf",
+                                  "twins-results.json two-junctions.html check_twins.js "
+                                  "indispensable.py installed_audit.py installed-results.json "
+                                  "four-detectors.html check_four.js"),
+        "paper/micromaze": ("one-bit.tex one-bit.pdf two-junctions.tex two-junctions.pdf "
+                            "indispensable.tex indispensable.pdf"),
         "lakatos": "__init__.py engine.py oracle.py protocols.py schedule.py refuter.py",
         "tests": ("test_micromaze.py test_micromaze_audit.py test_micromaze_junction.py "
-                  "test_micromaze_twins.py"),
+                  "test_micromaze_twins.py test_micromaze_installed.py"),
     }
     files = {f"{folder}/{name}": (ROOT / folder / name).read_bytes()
              for folder, names in sections.items() for name in names.split()}
     files["README.md"] = (
         b"# Lakatos magnetic microrobot maze\n\n"
-        b"Start with [the two-junction paper](paper/micromaze/two-junctions.pdf) "
+        b"Start with [the installed detector result](paper/micromaze/indispensable.pdf) "
+        b"and [the five-site simulator](experiments/micromaze/four-detectors.html). "
+        b"Try Wrong stem, then Two blanks. The result refutes the conjecture on page 7 "
+        b"of the earlier two-junction draft.\n\n"
+        b"See [the two-junction paper](paper/micromaze/two-junctions.pdf) "
         b"and [the offline explorer](experiments/micromaze/two-junctions.html). "
         b"Choose scale 4 and height 1. Try Last overlap and Past overlap.\n\n"
         b"For background, read [the T-junction paper](paper/micromaze/one-bit.pdf), "
