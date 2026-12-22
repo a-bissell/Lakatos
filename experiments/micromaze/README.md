@@ -1,5 +1,38 @@
 # Magnetic microrobot maze
 
+## When is one bit as fast as full visibility?
+
+Read the [eight-page research draft](../../paper/micromaze/one-bit.pdf) or open
+[the T-junction explorer](junction.html) directly in a browser. Set the scale to 4 and
+the height to 1. Choose **Two-site example** and toggle sites 4 and 13. The best
+worst-case times are 12 pulses blind, 10 with either detector alone and 9 with both.
+Nine is the full-vision deadline. Selecting site 9 alone also matches the shortest
+time of every individual start. A positive reading at site 4 can occur at startup.
+
+The paper gives a general finite criterion based on the first differing command,
+a six-cell example where checking starts in pairs fails, and an exact formula for
+arbitrary detector sets on a family of T-junctions. The theorem concerns the
+specified start intervals, goals and movement rule. It does not rank arbitrary
+T-shaped devices with other start sets. All results are for the discrete model.
+
+Run the following at the repository or extracted kit root.
+
+```sh
+python -B -S -m experiments.micromaze.junction
+python -B -S -m experiments.micromaze.pairwise
+python -B -S -m experiments.micromaze.theory --check
+node experiments/micromaze/check_junction.js
+```
+
+The [theory checks](theory.py) compare the [constructive policy](junction.py) with
+the original exact solver. [Recorded results](theory-results.json) use nonnegative
+numbers for rail cells and negative numbers for stem heights. In the separate
+six-cell example, paper cell 5 has grid index 7 because the row-major indexing
+includes two intervening walls. Regenerate the manuscript by running
+`pdflatex -no-shell-escape -halt-on-error one-bit.tex` twice in `paper/micromaze`.
+
+## Original four mazes
+
 **One fixed occupancy detector matches full visibility on every one of 16 hidden starts in the Crossing maze.** The two robots finish together in 9–15 pulses. With the same actuator and no observations the shortest guaranteed sequence takes 19 pulses.
 
 Open [micromaze.html](micromaze.html) locally in a browser. Everything it needs is embedded. Choose **Crossing**, select A at B3 and B at A4, and step through pulse 3. The limited controller still considers three possible pairs while the camera knows the exact pair. The two controllers choose different routes and both finish in 13 pulses. Click a new detector cell to rerun the comparison.

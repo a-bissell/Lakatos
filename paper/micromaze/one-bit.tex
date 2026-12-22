@@ -1,0 +1,494 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=23pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage{tikz,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{163344}
+\definecolor{jade}{HTML}{006958}
+\definecolor{fog}{HTML}{526D78}
+\definecolor{gold}{HTML}{B26A06}
+\definecolor{coral}{HTML}{C9492E}
+\definecolor{ocean}{HTML}{235BC0}
+\hypersetup{colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade,
+pdftitle={When Is One Bit as Fast as Full Visibility?}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{fog}LAKATOS\qquad / \qquad Microrobot control}
+\fancyhead[R]{\small\sffamily\color{fog}Research draft\quad 21 December 2026}
+\fancyfoot[L]{\small\sffamily\color{fog}Discrete model\quad / \quad Two robots, one field}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{fog!40}\leaders\hrule height .4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\R}{\mathsf{R}}\newcommand{\U}{\mathsf{U}}
+\newcommand{\Lft}{\mathsf{L}}\newcommand{\D}{\mathsf{D}}
+\newcommand{\cost}{T(S)}
+\newcommand{\head}[2]{\newpage{\sffamily\small\bfseries\color{jade}#1\par}
+{\sffamily\bfseries\color{ink}\fontsize{19}{22}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\captext}[1]{{\small\color{fog}#1\par}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{ink}#1}\par}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{23}{27}\selectfont
+When Is One Bit as Fast as Full Visibility?\par}
+{\color{jade}\sffamily\large Exact sensor placement for two robots under a shared field\par}
+\vspace{7pt}
+\textbf{Abstract.} A single field pulse moves two labeled robots in the same direction.
+Their initial positions are hidden. Can fixed detectors that report occupancy
+without identity preserve the time needed to deliver both robots? We give a
+finite criterion for arbitrary grids and an explicit optimum for every detector
+set on a family of T-junctions. With $k^2$ starts, a well-placed bit saves
+$k-1$ pulses over blind control and matches every individual shortest path.
+Two detectors can also save an unbounded number of pulses over the better
+of the two alone. A six-cell example explains why testing pairs of starts
+separately can give the wrong answer.
+
+\sub{A detector on the way to a decision}
+Consider a junction where A must turn and B must keep going. A can turn
+only while aligned with the stem. The detector below tells the controller
+when that turn is coming. A wall holds B at its destination during the climb.
+\begin{center}
+\begin{tikzpicture}[x=.695cm,y=.695cm,font=\sffamily\small]
+\foreach \x in {0,...,20}{
+  \filldraw[fill=fog!5,draw=fog!50] (\x-.49,-.49) rectangle (\x+.49,.49);}
+\foreach \x in {4,...,7}{\fill[coral!22] (\x-.47,-.47) rectangle (\x+.47,.47);}
+\foreach \x in {16,...,19}{\fill[ocean!19] (\x-.47,-.47) rectangle (\x+.47,.47);}
+\foreach \y in {1,2}{\filldraw[fill=fog!5,draw=fog!50] (11.51,\y-.49) rectangle (12.49,\y+.49);}
+\draw[gold,line width=1.7pt,rounded corners=2pt] (8.57,-.43) rectangle (9.43,.43);
+\draw[coral,line width=1.6pt,dashed] (12,2) circle (.38);
+\draw[ocean,line width=1.6pt,dashed] (20,0) circle (.38);
+\node[coral] at (12,2) {\textbf{A}};\node[ocean] at (20,0) {\textbf{B}};
+\node[coral] at (5.5,1.05) {A starts};\node[ocean] at (17.5,1.05) {B starts};
+\node[gold] at (9,1.05) {sensor};
+\foreach \x in {0,4,7,9,12,16,19,20}{\node[font=\sffamily\scriptsize,text=fog] at (\x,-.95) {\x};}
+\end{tikzpicture}
+\end{center}
+\captext{\textbf{Figure 1.} For $k=4$, $h=2$, the detector at 9 is initially dark.
+Move right until it lights, then send three more right pulses and two up pulses.
+The worst time is ten pulses. Blind control needs thirteen.}
+
+\sub{What counts as a tie?}
+The known board is a finite set of grid cells. Robots occupy different cells.
+Before moving, the controller receives one bit per detector indicating whether
+either robot occupies that cell. It may stop or command one step right, left,
+up or down. Both robots obey. A wall or a stationary leader blocks motion.
+A follower may enter a vacated cell. Goals are labeled and do not latch.
+Both robots must occupy their own goals at the same stop.
+
+Let $I$ be the allowed ordered starts, $d_i$ the shortest joint time from $i$
+with full visibility, and $F=\max_{i\in I}d_i<\infty$. Write $\cost$ for the
+least worst-case time of a single policy using sites $S$, with value infinity
+if impossible. A \textbf{deadline tie} means $\cost=F$.
+An \textbf{individual tie} means one policy achieves $d_i$ for every $i$.
+Both refer to the time when the pair finishes.
+
+\sub{From simulation to a design rule}
+In the original $5\times6$ Crossing experiment, we tried each of the 27
+possible sites for a single detector. Five matched the full-visibility
+deadline of 15 pulses. Two of those matched all 16 individual shortest
+times. The best blind word took 19 pulses. This motivates a stronger
+question. Given a shape, a start set and goals, can we decide which
+sites preserve speed without solving the planning problem from scratch?
+
+\head{01 \quad / \quad GENERAL GRIDS}{Which observations separate the required actions?}
+For each start $i$, choose a successful word $w_i$ of field commands and
+append a stop symbol. Write $O_i(t)$ for the unordered set of two occupied
+cells after $t$ pulses. For two different words let $\tau_{ij}$ be the
+zero-based index of their first different symbol. Form the set
+\[
+ H_{ij}=\bigcup_{t=0}^{\tau_{ij}}\bigl(O_i(t)\mathbin{\triangle}O_j(t)\bigr).
+\]
+Here $\triangle$ is symmetric difference. These are exactly the detector
+sites that could distinguish the two runs in time to make that choice.
+Identical words impose no constraint. The last reading matters when one
+run must stop and the other must move.
+
+\begin{thm}[First differing command]\label{criterion}
+A policy using sites $S$ can meet a separate time limit $b_i$ for every
+start if and only if one can choose successful words of lengths at most
+$b_i$, excluding stop, such that $S\cap H_{ij}\ne\varnothing$ for every
+pair of different words.
+\end{thm}
+\begin{proof}
+Extract the words from a winning policy. At a first different action the
+command histories agree, so some reading through that instant must have
+differed. The corresponding detector lies in $H_{ij}$.
+
+Conversely, prescribe each word's next symbol at its observed history.
+If a history prescribed conflicting symbols, the two runs would have a
+first different command no later than this instant, without an earlier
+or simultaneous distinguishing reading. That contradicts the intersection
+condition. This defines a consistent policy on every realized history.
+Arbitrary choices elsewhere complete it.
+\end{proof}
+
+Set all $b_i=F$ to test a deadline tie, or set $b_i=d_i$ to test an
+individual tie. This is a finite characterization, potentially exponential.
+For fixed words it is a hitting-set problem. For one detector the admissible
+sites are the intersection of all required sets for those words, followed
+by a union over compatible choices of words. A single choice must serve
+all starts at once.
+
+\sub{A six-cell obstruction}
+\begin{minipage}[c]{.36\linewidth}
+\centering
+\begin{tikzpicture}[x=.97cm,y=.97cm,font=\sffamily]
+\foreach \x in {0,...,4}{
+ \filldraw[draw=fog!55,fill=fog!5] (\x-.49,-.49) rectangle (\x+.49,.49);
+ \node at (\x,0) {\x};}
+\filldraw[draw=fog!55,fill=fog!5] (1.51,-1.49) rectangle (2.49,-.51);
+\node at (2,-1) {5};
+\draw[gold,thick] (.58,-.42) rectangle (1.42,.42);
+\draw[coral,thick,dashed] (2,0) circle (.38);
+\draw[ocean,thick,dashed] (2,-1) circle (.38);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.61\linewidth}
+The goals are $(2,5)$, the site is 1, and the starts are
+$x=(2,0)$, $y=(2,4)$ and $z=(5,4)$.
+Enumerating the four directions through length five gives all shortest words
+below. The symbol D moves into the lower cell.
+\end{minipage}
+\[
+\begin{array}{c|ll}
+ x&\mathtt{LRRDL}&\mathtt{RRDLL}\\
+ y&\mathtt{LLDRR}&\mathtt{RLLDR}\\
+ z&\mathtt{LULDR}&
+\end{array}
+\]
+
+\head{02 \quad / \quad GEOMETRY}{A family with an exact sensor cost}
+With site 1, each pair in the six-cell board ties separately.
+For $x,y$ use the two right-first words. For a pair including $z$, use
+the left-first words. Each pair separates after its first command.
+For all three, the initial bit is zero and $z$ forces left.
+Then $x$ and $y$ both read one, yet need opposite next moves.
+Six pulses suffice by first moving up, which merges $z$ with $y$,
+then following the two right-first words. Thus pairwise feasibility
+does not imply a five-pulse policy. Of all 64 sensor sets on the board,
+52 attain five and 11 of them are two-site sets. No single site suffices.
+
+\sub{The T-junction}
+For integers $k\ge2$ and $h\ge1$, take horizontal cells $0,\ldots,5k$
+at height zero, and add $h$ cells above the junction at $3k$.
+A starts at $x\in[k,2k-1]$ and B at $y\in[4k,5k-1]$, independently.
+Intervals in this draft contain integers. A must reach the top of the
+stem and B the right endpoint. The unique shortest word is
+$\R^{3k-x}\U^h$. A needs every one of these moves, and B reaches its
+end before the turn. Hence $F=2k+h$.
+
+Only rail sites enter the next two definitions. Let $u$ be the rightmost
+detector in $[k,3k]$, or $k-1$ if there is none. Put
+\[
+ a=\min(2k,u+1),\quad b=a-k,\quad n=2k-a,\qquad
+ d=\min\bigl(\{k\}\cup\{s-3k:s\in S,\ s>3k\}\bigr).
+\]
+There are $b$ possible A starts that will pass $u$ on the direct path,
+including a possible initial hit. The remaining $n=k-b$ start beyond it.
+The nearest downstream detector is $d$ steps beyond the turn, with
+distance capped at $k$.
+
+\begin{thm}[Complete placement law]\label{main}
+For every set of sites with separately reported occupancy bits,
+\[
+\boxed{\displaystyle
+ \cost=2k+h+\max\{0,\ \min(n-1,\,2d-1)-b\}.}
+\]
+An individual tie holds exactly when a rail detector belongs to
+$[2k-2,3k]$. Blind control costs $3k+h-1$.
+\end{thm}
+
+\begin{proof}[Individual ties]
+Compare A at $2k-2$ and $2k-1$ with B fixed. Their unique shortest
+words first diverge after $k+1$ right steps. The union of differing
+occupied cells through that reading is exactly $[2k-2,3k]$.
+Conversely, any site in that interval either lies on every approach
+or misses only the rightmost start. In the latter case, absence of a
+hit through $k-2$ right steps identifies that start before its turn.
+In every case one can issue exactly the shortest word.
+\end{proof}
+
+\head{03 \quad / \quad CONSTRUCTION}{How to achieve the bound}
+Write $P=3k-a=2k-b$. The slowest remaining A needs $P$ right
+steps. If $b>0$, watch $u$ while moving right. At its first hit send
+$\R^{3k-u}\U^h$ and stop. These runs are individually shortest.
+B cannot trigger $u$. If $n=0$ all runs are covered.
+
+Suppose $n>0$. The $b$ possible upstream hits have all occurred by
+right step $b-1$ if $b>0$. The following routines start at time zero
+and share this initial motion. They handle the $n$ starts $x=a+i$,
+$0\le i<n$, that never encounter $u$ en route.
+
+\sub{Option 1. Sweep the junction}
+The first of the $n$ positions arrives after $k+1$ right pulses. Move up
+to capture it. A robot in the stem ignores further horizontal pulses.
+Continue alternating to capture each remaining position, then finish
+the climb. In symbols, issue
+\[
+ \R^{k+1}\U(\R\U)^{n-1}\U^{h-1}.
+\]
+The total is $P+h+n-1$. B is already home by the first up pulse.
+This routine also gives the blind upper bound when $n=k$.
+
+\sub{Option 2. Detect an overshoot}
+Use this option only when $2d<n$, so the detector at $3k+d$ exists
+strictly to the left of every B start. Sweep only the last $2d$ positions
+to arrive at the junction. The default word becomes
+\[
+ \R^{P-2d+1}\U(\R\U)^{2d-1}\U^{h-1}.
+\]
+On the first downstream hit replace the remaining word by
+$\Lft^d\U^h\R^d$. This brings A back to the junction, sends it up,
+then restores B. During recovery ignore further readings.
+
+The default word captures $i=0,\ldots,2d-1$ in descending order.
+For $i\ge2d$, A passes the turn before the sweep begins.
+It hits the detector after $P-i+d$ right commands and
+$\max(0,3d-i-1)$ earlier up commands. Its total cost above $P+h$ is
+\[
+ 3d-i+\max(0,3d-i-1)\ \le\ 2d-1.
+\]
+The default word reaches this bound. Taking the better routine together
+with the upstream cases gives
+\[
+ \cost\ \le\ \max\{F,\ P+h+\min(n-1,2d-1)\}.
+\]
+This equals the expression in Theorem~\ref{main}. The construction uses
+at most two selected sites, however many are installed.
+
+\sub{Example with both observations}
+Take $k=4$, $h=1$ and sites 4 and 13. When A starts at 7, the controller
+sends six rights. A passes the turn and triggers site 13. The final
+commands are left, up, right. It takes nine pulses, although a camera
+would need only six from this start. When A starts at 4, the first
+reading identifies it immediately and eight rights followed by one up are
+already shortest. The nine-pulse deadline covers both.
+
+\head{04 \quad / \quad LOWER BOUND}{What an unseen start forces}
+We prove the matching lower bound. Only $P+h+q>F$ needs an argument,
+where $q=\min(n-1,2d-1)$. Assume a policy finishes by
+$P+h+q-1\le 3k+h-2$. Restrict attention to B initially at $5k-1$
+and A at the $q+1$ sites $a,\ldots,a+q$. This restriction can only
+help the controller.
+
+\sub{Motion before the first entry}
+Every run needs at least $k+1$ rights and $h$ ups, so at most $2k-3$
+lefts are available. B stays at or to the right of $3k+2$. A cannot
+reach 0, since it would then need $3k+h$ more pulses. A cannot reach
+$5k-1$ either, since that takes at least $3k$ rights. Thus before A
+first enters the stem its coordinate is its start plus rights minus
+lefts. Indeed, the horizontal gap can shrink only if B is held at the
+right end, and becoming adjacent there requires A to reach $5k-1$.
+B follows the same known motion on any common prefix.
+
+Before first entry, a start $x$ can spend at most $k-2$ lefts.
+Each costs two horizontal pulses beyond $3k-x$, and the available
+extra time is at most $x-2\le2k-3$.
+Follow the common commands for starts that have neither entered nor
+triggered a detector with A. Any readings caused by B are common.
+A first entry removes at most one such start because their horizontal
+positions are distinct.
+
+\sub{Count the starts revealed to the left}
+Call an A hit to the left of $a$ a west hit. Until entry, every possible
+A hit is either west or strictly downstream of the junction, by the choice
+of $a$ and $n>0$. Before the first entry or downstream hit, west hits
+can only remove a prefix of the selected starts, one at a time. They
+reach the closest western site in increasing order of their starting
+coordinate. No further west hit is possible for the remaining unentered
+starts after either event. The common prefix then contains at least
+$k+1$ rights, so reaching a site left of the start would exceed the
+pre-entry left budget.
+
+Let $m$ starts have been removed this way. The common prefix reaching
+the last removal used at least $m$ lefts. We cannot remove all $q+1$,
+since the last would need at least $P-q+2(q+1)+h$ pulses.
+The remaining starts are $a+m+i$, $0\le i\le r=q-m$.
+They share those $m$ lefts. From here on we count only prefixes
+through first entry or first downstream hit, whichever comes first.
+
+\sub{A concrete count}
+For $k=8$ and a single detector at 9, we have $a=10$, $b=2$,
+$n=6$ and $q=5$. Starts 8 and 9 are read on the way. The six remaining
+starts would all need their own turn pulse in a blind sweep. Moving left
+to identify some of them sacrifices pulses that must be recovered on
+the way back. The next page makes this trade precise even when a second
+site can detect an overshoot.
+
+\head{05 \quad / \quad LOWER BOUND}{Turning late cannot evade the count}
+If none of the remaining starts hits a downstream detector before entry,
+the latest first-entry prefix includes at least $P$ rights. Indeed, $i=0$
+must gain $P-m$ places despite the $m$ lefts. This prefix also includes
+$m$ lefts and $r+1$ distinct entry pulses. The last robot to enter still
+needs $h-1$ ups. The total is at least $P+h+q$, a contradiction.
+
+Otherwise let $j$ be the \emph{smallest index} hitting a downstream site
+before entry on its run. Write $v$ for its up count through that hit.
+Before reaching the site it needs at least $P-j+d$ rights since the
+first $m$ lefts have already occurred. It then needs at least $d$ lefts
+to return, $h$ ups, and at least $d$ rights to restore B. In fact the
+return to $3k$ has net left displacement at least $d$. B takes every
+left pulse up to that return and then has coordinate at most $5k-d$. Thus the deadline gives
+\[
+             r-1\ \ge\ 3d-j+v. \tag{1}
+\]
+Since $r\le2d-1$, this forces $v<j$.
+
+The $j$ smaller indices never hit a downstream detector before entry.
+Their prefixes through first entry are nested, since B is common and
+unentered A positions have caused no hit. At most
+$v$ of them could have entered by the hit on the $j$ run. Thus some
+$i\ge j-1-v$ is still unentered at that instant and shares its prefix.
+Its displacement at entry must equal $P-m-i$. It has already seen
+at least $P-j+d$ rights, so its left count by entry is at least
+\[
+ (P-j+d)-(P-m-i)\ \ge\ m+d-1-v.
+\]
+Among the $j$ lower indices the latest first-entry prefix contains that
+many lefts, at least $P$ rights from index zero, and $j$ entry pulses.
+Finishing requires another $h-1$ ups. Consequently
+\[
+             r-1\ \ge\ d+j-2-v. \tag{2}
+\]
+Adding (1) and (2) gives $r\ge2d$, impossible. This completes Theorem~\ref{main}. \hfill$\square$
+
+\sub{Why the counting argument works}
+We never assume that a robot stays in the stem after first entry.
+Different runs may behave differently once they receive a distinguishing
+reading. We count only the commands that still-unentered starts must
+share, then charge the final climb to the last such run.
+
+\sub{How much can a pair save?}
+Let $G$ be the time saved by a detector pair over its better member.
+Two sites on the same side give $G=0$, because only the
+rightmost upstream and nearest downstream sites affect the formula. A stem site has no effect.
+Put $L=k-1$. In a mixed pair the separate delays are
+$A=[L-2b]_+$ and $C=\min(L,2d-1)$, with $[v]_+=\max(0,v)$.
+The joint delay is $\min(A,[C-b]_+)$. Thus
+$G\le\min(A,b)\le\lfloor L/3\rfloor$.
+
+In fact put $t=\lfloor L/3\rfloor$. For $t>0$, take $b=t$ and choose
+$2d-1$ odd in $[t,L-2t]$. This gives $G=t$. The interval lacks an odd
+integer only when $L=3t$ and $t$ is even. Then $G=t$ would force $b=t$
+and $C=t$, impossible since $C<L$ must be odd. Choosing $b=2d-1=t-1$
+gives $G=t-1$ instead. Thus the maximum saving is $t$, reduced by one
+exactly for positive multiples of six in $L$.
+
+\head{06 \quad / \quad DESIGN RULES}{Where a single detector helps}
+For one rail site $s$, substitution in Theorem~\ref{main} gives the delay
+\[
+ T(\{s\})-F=
+ \begin{cases}
+ k-1 & s<k,\\
+ \max(0,3k-3-2s) & k\le s\le3k,\\
+ \min(k-1,2(s-3k)-1) & s>3k.
+ \end{cases}
+\]
+A detector in the stem alone gives the blind time. If every detector must
+be dark at every allowed start, a tie of either type requires and suffices
+that one rail site lie in $[2k,3k]$. In that regime the best single site
+always matches the whole set's deadline.
+
+\begin{center}
+\begin{tikzpicture}[x=.428cm,y=.34cm,font=\sffamily\small]
+\fill[jade!9] (13.55,-.35) rectangle (24.45,7.6);
+\fill[gold!14] (10.55,-.35) rectangle (13.55,7.6);
+\foreach \v in {0,1,3,5,7}{
+ \draw[fog!24] (-.45,\v)--(32.45,\v);
+ \node[left,text=fog] at (-.6,\v) {\v};}
+\foreach \s in {0,...,32}{
+ \pgfmathtruncatemacro{\delay}{\s<8 ? 7 : (\s<25 ? max(0,21-2*\s) : min(7,2*(\s-24)-1))}
+ \draw[ink!65,line width=1.25pt] (\s,0)--(\s,\delay);
+ \fill[ink] (\s,\delay) circle (2.1pt);}
+\foreach \s in {0,4,8,11,14,18,21,24,28,32}
+ \node[below,text=fog] at (\s,-.55) {\s};
+\node[jade,font=\sffamily\bfseries\small] at (19,5.4) {Every start ties};
+\node[gold,align=center,font=\sffamily\bfseries\scriptsize] at (12,4.0) {Only\\worst\\case};
+\node[anchor=west,text=fog] at (-.6,8.65) {Extra pulses};
+\node[text=fog] at (16,-3) {Rail detector site};
+\end{tikzpicture}
+\end{center}
+\captext{\textbf{Figure 2.} At $k=8$ the worst-case tie begins at site 11.
+Matching every start requires a site between 14 and 24. The penalty is
+independent of stem height. At site 25 a single missed turn costs one pulse.}
+
+\sub{Two ordinary sites can outperform either alone}
+With $k=4$, $h=1$, full visibility takes nine pulses. The example below
+uses one bit per site. A detector at 4 can fire at startup.
+
+\begin{center}
+\begin{tabular}{lccccc}\toprule
+Sites & $b$ & $n$ & $d$ & Worst time & Delay\\\midrule
+None & 0&4&4&12&3\\
+4 only &1&3&4&10&1\\
+13 only &0&4&1&10&1\\
+4 and 13 &1&3&1&9&0\\
+9 only &4&0&4&9&0\\\bottomrule
+\end{tabular}
+\end{center}
+Sites 4 and 13 together match the deadline. Only site 9 among the listed
+choices preserves every individual optimum.
+More generally let $b$ be positive and odd, set $k=3b+1$, and choose
+$k+b-1$ and $3k+(b+1)/2$. Each alone costs $F+b$. Their pair costs $F$.
+The benefit is unbounded across sizes and meets the bound on page 6.
+A designer free to relocate one detector could choose the junction itself.
+
+\head{07 \quad / \quad CHECKS AND SCOPE}{Evidence and open questions}
+\sub{Two complementary computations}
+The planner builds the graph of ordered pairs and computes distances by
+reverse breadth-first search. At each possible observation history, the
+planner tries a common command, splits successor positions by reading,
+and requires every resulting group to finish within the remaining time.
+For individual ties it allows only commands that reduce every remaining
+distance by one. The constructive checker instead executes the explicit
+words of Section 03 and advances the leading robot first. It compares
+endpoints, worst-case times and individual ties against the planner.
+
+\begin{center}
+\begin{tabular}{p{.59\linewidth}rr}\toprule
+Test suite & Site sets & Mismatches\\\midrule
+Single site, $k=2,\ldots,10$, $h\in\{1,2,4\}$ &900&0\\
+All pairs, $k=2,\ldots,7$, $h=1$ &1,946&0\\
+Every subset at $k=2$, $h=1$ &4,096&0\\
+Selected larger sets including irrelevant sites &340&0\\\bottomrule
+\end{tabular}
+\end{center}
+The suites overlap. The six-cell test separately enumerates all words
+through length five, applies Theorem~\ref{criterion} to all four choices
+of shortest routes and checks all 64 placements against the planner.
+The Lakatos refuter tests the conjecture that one member of every pair
+preserves its deadline. It passes the two initial sizes and fails at
+$k=4$, sites $\{4,13\}$. This replays an exploratory finding.
+
+\sub{Prior work and limits}
+Uniform single-step motion appears in Caballero et al.~\cite{unit}.
+Zhang and Shell~\cite{maps} study which sensing abstractions suffice for
+a task. Konsta et al.~\cite{oop} study observability budgets and optimal
+expected reward. Theorem~\ref{criterion} applies the nonanticipativity
+principle~\cite{anticipate} to spatial occupancy. Our focus is the explicit
+worst-case law for a particular geometry under history-dependent control.
+
+Pulses have equal duration and readout is free. There are no missed steps,
+magnetic interactions, fluid forces or sensor errors. This is a mathematical
+model with computational checks. Hardware validation, independent human
+review and a broader priority assessment remain open. The next structural
+question is whether boards with two successive junctions still admit an
+optimal policy using a bounded number of the installed detectors.
+
+{\footnotesize
+\textbf{Reproduction.} Run \texttt{python -B -S -m experiments.micromaze.theory --check}
+from the kit root. The working draft and code were developed with AI assistance in
+the Lakatos project. No formal proof assistant was used for these results.\par}
+\begingroup\footnotesize
+\renewcommand{\refname}{\normalsize References}
+\begin{thebibliography}{4}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{unit} D. Caballero et al. \href{https://vga.usask.ca/cccg2020/papers/Relocating\%20Units\%20in\%20Robot\%20Swarms\%20with\%20Uniform\%20Control\%20Signals.pdf}{Relocating Units in Robot Swarms with Uniform Control Signals is PSPACE-Complete}. CCCG, 2020.
+\bibitem{maps} Y. Zhang and D. A. Shell. \href{https://arxiv.org/abs/2005.10994}{Abstractions for computing all robotic sensors that suffice to solve a planning problem}. ICRA, 2020.
+\bibitem{oop} A.-M. Konsta, A. Lluch Lafuente and C. Matheja. \href{https://arxiv.org/abs/2405.10768}{What should be observed for optimal reward in POMDPs?} CAV, 2024.
+\bibitem{anticipate} O. Herrala, T. Ekholm and F. Oliveira. \href{https://doi.org/10.1007/s10287-025-00543-4}{Solving decision problems with endogenous uncertainty and conditional information revelation using influence diagrams}. Computational Management Science.
+\end{thebibliography}
+\endgroup
+\end{document}

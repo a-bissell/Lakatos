@@ -13,15 +13,20 @@ def main():
         "domains/micromaze": "__init__.py __main__.py cases.py campaign.py solver.py",
         "experiments/micromaze": ("README.md audit.py certify.py build.py "
                                   "viewer.html.in micromaze.html results.json check_viewer.js "
-                                  "render_gif.py crossing.gif package.py"),
+                                  "render_gif.py crossing.gif package.py junction.html "
+                                  "junction.py pairwise.py theory.py theory-results.json "
+                                  "check_junction.js"),
+        "paper/micromaze": "one-bit.tex one-bit.pdf",
         "lakatos": "__init__.py engine.py oracle.py protocols.py schedule.py refuter.py",
-        "tests": "test_micromaze.py test_micromaze_audit.py",
+        "tests": "test_micromaze.py test_micromaze_audit.py test_micromaze_junction.py",
     }
     files = {f"{folder}/{name}": (ROOT / folder / name).read_bytes()
              for folder, names in sections.items() for name in names.split()}
     files["README.md"] = (
         b"# Lakatos magnetic microrobot maze\n\n"
-        b"Open [micromaze.html](experiments/micromaze/micromaze.html) locally in a browser. "
+        b"Read [the research paper](paper/micromaze/one-bit.pdf), "
+        b"open the [T-junction explorer](experiments/micromaze/junction.html) or "
+        b"try [the original mazes](experiments/micromaze/micromaze.html) in a browser. "
         b"See [the experiment notes](experiments/micromaze/README.md) for the model, "
         b"results and reproduction commands. This kit contains only the required "
         b"parts of Lakatos.\n"
