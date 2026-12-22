@@ -1,0 +1,97 @@
+# Magnetic microrobot maze
+
+**One fixed occupancy detector matches full visibility on every one of 16 hidden starts in the Crossing maze.** The two robots finish together in 9–15 pulses. With the same actuator and no observations the shortest guaranteed sequence takes 19 pulses.
+
+Open [micromaze.html](micromaze.html) locally in a browser. Everything it needs is embedded. Choose **Crossing**, select A at B3 and B at A4, and step through pulse 3. The limited controller still considers three possible pairs while the camera knows the exact pair. The two controllers choose different routes and both finish in 13 pulses. Click a new detector cell to rerun the comparison.
+
+![One-bit control of the Crossing maze](crossing.gif)
+
+## The experiment
+
+A and B have distinct goals. A pulse moves both robots by up to one square in the same cardinal direction. Walls and stationary robots block motion. A follower may enter a cell the leader vacates. Neither robot can be controlled separately. A robot may leave its goal. Both must occupy their assigned goals when the controller stops. Each run may stop at a different time.
+
+The full controller knows the ordered pair of starting positions. A blind controller has no readings. A limited controller reads its detector before each pulse and before stopping. It knows the maze and the set of allowed starts and can remember previous readings. The displayed true locations are available to the viewer. The limited policy chooses commands using only the sensor history.
+
+We count equal-duration pulses. Readout has zero cost. This deterministic grid model assumes exact motion and sensing. It omits drag, diffusion, magnetic interactions, actuation error, and any delay while the sensor settles. The numbers describe simulated control time. Physical validation remains open.
+
+The shared-field idea is related to [Becker, Demaine, Fekete and McLurkin, ICRA 2014](https://erikdemaine.org/papers/Tilt_ICRA2014/). Their tilt model runs until blocked. Here each pulse is limited to one cell.
+
+## Two meanings of equal speed
+
+For a start pair s, let d(s) be the shortest joint path under full visibility. F is the largest d(s). R is the smallest deadline one observation-based policy can guarantee across the entire start set. Every limited controller is also a candidate for the fully informed controller, so R ≥ F.
+
+- **Worst-case tie** means R = F. Some easy starts may pay a penalty.
+- **Every-start tie** requires a single policy taking exactly d(s) pulses for each s. A green cell in the placement map shows this stronger property. The search checks whether such a policy exists independently of how it breaks ties among worst-case-optimal policies.
+
+| Maze | Ordered starts | Full F | Best one-bit R | Blind | Sites matching F | Sites matching every start |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Crossing | 16 | 15 | 15 | 19 | 5 of 27 | 2 of 27 |
+| Pocket | 9 | 7 | 7 | 9 | 4 of 16 | 1 of 16 |
+| All positions | 156 | 13 | 13 | Impossible | 1 of 13 | 0 of 13 |
+| One wall | 16 | 14 | 15 | 15 | 0 of 29 | 0 of 29 |
+
+Crossing, Pocket and One wall use an anonymous bit reporting whether **either** robot covers the detector. All positions requires a different one-bit sensor that responds **only to robot B**. Its 13 open cells admit all 13 × 12 ordered starts. If the sensor cannot distinguish labels, exchanging the two robots initially gives identical observation and command histories forever. Their positions stay exchanged. They cannot both satisfy the same two distinct labeled destinations. This also rules out blind control on that maze.
+
+## Why D4 works
+
+Coordinates use columns A–F and rows 1–5 from the top. Crossing has walls E1, D2 and E3. Robot A starts in B2, B3, C3 or C4 and must reach F1. Robot B starts in A4, A5, B5 or C5 and must reach A1. Every combination is included.
+
+With the detector at D4 every start initially gives zero. The controller first moves right. Walls can hold one robot in place while the other advances, merging possible states. In the successful policy A crosses the detector first and B second on every run. The bit never identifies them directly. The times of those two events distinguish the remaining choices on the way to the goals.
+
+Each entry is the number of shared pulses taken by **both** full and one-bit controllers.
+
+| A start / B start | A4 | A5 | B5 | C5 |
+| --- | ---: | ---: | ---: | ---: |
+| B2 | 14 | 14 | 15 | 15 |
+| B3 | 13 | 13 | 14 | 14 |
+| C3 | 11 | 11 | 12 | 13 |
+| C4 | 9 | 10 | 11 | 12 |
+
+For the animated example the initial pair is B2 and B5. The one-bit commands are `RDRDRRULLLUUULL`. Before pulses 5 and 10 the sensor returns one. After eight pulses the current pair is already known. Detection and positioning happen on the same route.
+
+## What Lakatos tested
+
+[The campaign](../../domains/micromaze/campaign.py) enumerates all subsets of four wall cells E1, D2, E3 and D3 using the same starts and goals as Crossing. The bit mask uses weights 1, 2, 4 and 8 respectively. Four of 16 geometries have an unreachable start under full visibility. Across the remaining 12 geometries the search evaluates all 332 one-detector placements. Eleven geometries admit a worst-case tie and three admit an every-start tie. These counts apply only to this family, which was selected after exploration.
+
+The Lakatos engine schedules two explicit conjectures and returns counterexamples for both.
+
+1. Moving the detector west from D4 to C4 preserves the stronger property. B4 still ties the deadline but no matching policy can be individually fastest for every start.
+2. Removing D2 preserves the possibility of a one-bit worst-case tie. Removing E1 as well leaves only E3. None of its 29 one-site detectors can attain the 14-pulse full deadline. Of 406 pairs of distinct detectors, 49 attain it. Try B2 and D4 together in **One wall**. Each gives a separate occupancy bit.
+
+These are finite computational results. The engine checks proposed claims on the stated families. This experiment gives no estimate of the fraction of arbitrary mazes that permit a tie and makes no discovery-priority claim.
+
+## How the simulator checks a claim
+
+[The solver](../../domains/micromaze/solver.py) computes full-vision distances by reverse breadth-first search over ordered position pairs. It partitions the initial possibilities by their readings. For each group the controller must find a common action such that every new reading leads to a solvable group with one less pulse. Equal positions are merged. A group can stop only when it contains just the ordered goal. Searching deadlines from F upward gives an exact first success. The every-start test admits only moves decreasing every remaining pair's full-vision distance by one.
+
+[The independent checker](certify.py) recomputes motion by advancing the leading particle first. It validates every observation, command prefix, possible-pair count and stop in the two principal examples. It separately computes the blind optimum by breadth-first search over sets of positions. [Differential tests](../../tests/test_micromaze_audit.py) compare 1,920 moves and 7,182 deadline decisions on small boards with [a second recursion](audit.py). No Lean proof is claimed here.
+
+## Reproduce from the repository or extracted kit root
+
+Python 3.9+ with the standard library suffices for the simulation, search and report. The viewer opens offline. Node.js 18+ runs the optional viewer check. Regenerating the included GIF uses Windows and .NET Framework 4.
+
+```sh
+python -B -S -m domains.micromaze
+python -B -S -m domains.micromaze --spots B4
+python -B -S -m domains.micromaze --maze single --spots B2 D4
+python -B -S -m domains.micromaze --maze unknown --mode B --spots A2 --json
+python -B -S -m domains.micromaze.campaign
+python -B -S -m unittest discover -s tests -p "test_micromaze*.py"
+python -B -S -m experiments.micromaze.build --check
+node experiments/micromaze/check_viewer.js
+```
+
+Remove `--check` to regenerate [results.json](results.json) and [micromaze.html](micromaze.html). To render the animation run `python -B -S experiments/micromaze/render_gif.py`. The JSON uses zero-based row-major cells counting walls. A null full or blind time in the retained results indicates a proven obstruction. For custom requests exhausting `--extra` returns an unresolved deadline with exit code 2. The number of possible groups can grow exponentially. Use small grids.
+
+### Define another maze
+
+```python
+from domains.micromaze import Maze
+
+m = Maze(["..#..", "..#..", ".....", "..##."], (12, 14),
+         [(a, b) for a in (1, 5, 6) for b in (11, 15, 16)])
+r = m.controller("binary", [11]).solve()
+assert (m.full, r.horizon, r.pointwise) == (7, 7, True)
+```
+
+Omit the start list for all distinct ordered pairs. Modes `A` and `B` detect one label, `binary` detects either, and `tagged` distinguishes empty, A and B. Each site has its own output. Modes `blind` and `full` take no site list.
