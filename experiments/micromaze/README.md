@@ -1,5 +1,66 @@
 # Magnetic microrobot maze
 
+## When is sensor latency free?
+
+Open [the latency map](latency.html) offline. Select **Shared window** and
+increase the delay by one pulse. Then try **Downstream rescue** and **Go to
+crossing** in the replay. The map lets you change the geometry and delay.
+The replay follows a fixed start so you can see when the detector fires
+and when the controller learns about it.
+
+The [research draft](../../paper/micromaze/latency.pdf) extends the
+two-junction spacing law. Each robot starts between k+1 and 2k cells before
+its goal column. The gap g is at least k, the height h is positive, and
+the two robots receive identical pulses. One freely placed detector reports
+anonymous occupancy. Its sample after u pulses is first available at decision
+u+d, including the initial sample at u=0. All parameters are integers.
+
+* **Full visibility.** The best worst-case time is 2k+h+1 exactly when
+  g+d ≤ k+2 or k=2. To preserve every individual shortest time, place the
+  detector from Q−k−2 through P−d inclusive, with turns P=3k and Q=P+g.
+  This interval can be empty even when k=2 ties by blind control.
+* **Instantaneous sensing.** Put c=g−k. For positive delay the optimum
+  stays unchanged in the full-speed cases, when g ≥ 2k (blind is already
+  optimal), or in one reversal regime. That regime requires 3 ≤ c < k,
+  d=1, and either c ≥ 6 or (k,c)=(6,5). Its sole winning site is P+1.
+  The comparison allows each controller to choose its own fixed site.
+
+At k=4, g=6, h=1, d=2, treating delay as extra gap predicts 12 pulses.
+An up pulse buys time for the return of a reading and 11 suffice. At
+k=8, g=11, h=1, d=3, the best right/up policy takes 22 but unrestricted
+motion takes 21. The draft gives the forward formula and an exact finite
+search for the unrestricted cost outside the two equality tests.
+
+Run the following commands at the repository or kit root with Python 3.11.
+The first command recomputes the [audit](latency-results.json), including
+the Lakatos refutation, all-site searches, and constructed policy replays.
+The second runs the maze tests. Both use only the standard library.
+
+```sh
+python -B -S -m experiments.micromaze.latency_audit --check
+python -B -S -m unittest discover -s tests -p "test_micromaze*.py"
+```
+
+Run `node experiments/micromaze/check_latency.js` for an optional check
+of the map against the recorded audit and the replay against the paper.
+Striped bars mark bounds when the exact unrestricted cost needs further
+search. The classification of free latency is exact at every map cell.
+
+For a quick calculation in Python, use [the closed tests and exact
+optimizer](latency.py). The residual search can be exponential. The
+[delayed controller](delay_solver.py) accepts row-major maze cell indices
+for experiments with a fixed installation, including stem detectors.
+
+```python
+from experiments.micromaze.twins import Comb
+from experiments.micromaze.latency import best_time, downstream_witness
+
+board = Comb(6, 11, 1)
+policy = downstream_witness(board)
+assert (board.full, board.best_single, best_time(board, 1), board.blind) == (14, 17, 17, 18)
+assert policy.site == 19 and policy.check(board, 1) == 17
+```
+
 ## Can four installed detectors always preserve the deadline?
 
 **No.** The [new research draft](../../paper/micromaze/indispensable.pdf)

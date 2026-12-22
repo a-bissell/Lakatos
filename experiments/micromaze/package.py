@@ -18,18 +18,25 @@ def main():
                                   "check_junction.js twins.py twins_audit.py twins_sites.py "
                                   "twins-results.json two-junctions.html check_twins.js "
                                   "indispensable.py installed_audit.py installed-results.json "
-                                  "four-detectors.html check_four.js"),
+                                  "four-detectors.html check_four.js "
+                                  "delay_solver.py latency.py latency_audit.py "
+                                  "latency-results.json latency.html check_latency.js"),
         "paper/micromaze": ("one-bit.tex one-bit.pdf two-junctions.tex two-junctions.pdf "
-                            "indispensable.tex indispensable.pdf"),
+                            "indispensable.tex indispensable.pdf latency.tex latency.pdf"),
         "lakatos": "__init__.py engine.py oracle.py protocols.py schedule.py refuter.py",
         "tests": ("test_micromaze.py test_micromaze_audit.py test_micromaze_junction.py "
-                  "test_micromaze_twins.py test_micromaze_installed.py"),
+                  "test_micromaze_twins.py test_micromaze_installed.py "
+                  "test_micromaze_latency.py"),
     }
     files = {f"{folder}/{name}": (ROOT / folder / name).read_bytes()
              for folder, names in sections.items() for name in names.split()}
     files["README.md"] = (
         b"# Lakatos magnetic microrobot maze\n\n"
-        b"Start with [the installed detector result](paper/micromaze/indispensable.pdf) "
+        b"Start with [When Is Sensor Latency Free?](paper/micromaze/latency.pdf) "
+        b"and [the latency map](experiments/micromaze/latency.html). Try Downstream "
+        b"rescue and Go to crossing. See [the audit instructions](experiments/micromaze/README.md) "
+        b"to reproduce the computations with Python.\n\n"
+        b"For fixed installations, see [the installed detector result](paper/micromaze/indispensable.pdf) "
         b"and [the five-site simulator](experiments/micromaze/four-detectors.html). "
         b"Try Wrong stem, then Two blanks. The result refutes the conjecture on page 7 "
         b"of the earlier two-junction draft.\n\n"
@@ -48,7 +55,7 @@ def main():
     target = HERE / "micromaze-kit.zip"
     with ZipFile(target, "w") as archive:
         for k, v in sorted(files.items()):
-            info = ZipInfo(k, date_time=(2026, 12, 21, 0, 0, 0))
+            info = ZipInfo(k, date_time=(2026, 12, 22, 0, 0, 0))
             info.external_attr = 0o100644 << 16
             archive.writestr(info, v, compress_type=ZIP_DEFLATED)
     with ZipFile(target) as archive:

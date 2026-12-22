@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#133240">
+<title>When is latency free? · Lakatos</title>
+<style>
+:root{--ink:#153341;--muted:#536b72;--line:#d8e3e1;--jade:#007467;--paper:#f2f5f2;--violet:#61469e;--gold:#ffd282;--a:#f28d70;--b:#77b9ff}
+*{box-sizing:border-box}
+body{background:var(--paper);margin:0;color:var(--ink);font:15px/1.48 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1170px;margin:auto;padding:28px 26px 42px}
+h1,h2,p,figure{margin:0}
+h1,h2{line-height:1.15;letter-spacing:-.04em;font-weight:650}
+h1{font-size:clamp(36px,4.7vw,58px);margin:11px 0}
+h2{font-size:clamp(23px,2.4vw,29px)}
+p{color:var(--muted)}
+button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{background:white;border:1px solid var(--line);border-radius:8px;padding:8px 13px;font-size:14px;font-weight:600}
+button:hover:not(:disabled){border-color:var(--jade);color:var(--jade)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #007add;outline-offset:3px}
+a{color:var(--jade);font-weight:650;text-decoration-thickness:1px;text-underline-offset:.21em}
+.flex,.between,.buttons,.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.brand,.label{font-weight:700;color:var(--jade);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.brand svg{width:26px}
+.brand span{border-left:1px solid #a7bebb;padding-left:12px;color:var(--muted)}
+header p{font-size:16px;max-width:850px}
+header a{font-size:14px}
+.controls{margin:23px 0 17px}
+.settings{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:16px 23px;border-radius:16px;background:var(--ink);color:white}
+.settings label{display:block;font-size:14px;font-weight:500}
+.settings b{color:#a3d3d1;font-weight:500;margin-left:4px;font-family:Georgia,serif;font-style:italic}
+output{font-size:21px;font-weight:600;line-height:1.3;color:#fff}
+input[type=range]{accent-color:#91dfc8;display:block;width:100%;height:25px;margin:7px 0 0}
+.buttons{margin-top:12px;gap:7px}
+.buttons button{padding:6px 12px;border-radius:20px;font-size:13px}
+.buttons button[aria-pressed=true]{background:#dfefe9;color:#005a50;border-color:#82b7a8}
+.buttons .label{margin-right:5px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:1.08fr 1fr;gap:17px}
+.card{background:white;border-radius:17px;border:1px solid var(--line);padding:23px;min-width:0}
+.small{font-size:13px}
+#board .between{margin-bottom:6px}
+#coord{font:600 13px Consolas,monospace;color:var(--muted);background:var(--paper);padding:4px 7px;border-radius:5px}
+.map{display:grid;grid-template-columns:18px 25px 1fr;align-items:stretch;gap:4px;margin-top:15px;font-size:12px;color:var(--muted)}
+.yname{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;align-self:center}
+#ys,#xs,#grid{display:grid;gap:3px}
+#ys,#xs{align-items:center;text-align:center}
+#ys{contain:size;min-height:0;line-height:1}
+#grid{--r:9;--c:6;grid-template-columns:repeat(var(--c),1fr);grid-template-rows:repeat(var(--r),1fr);height:clamp(242px,25vw,272px);border-radius:5px}
+#xs{grid-column:3}
+#ys .here,#xs .here{font-weight:800;color:var(--ink)}
+.xname{grid-column:3;text-align:center}
+.tile{border:0;border-radius:4px;position:relative;min-width:0;padding:0}
+.tile[aria-pressed=true]{box-shadow:inset 0 0 0 2px white,0 0 0 2px var(--ink);z-index:1}
+.tile:focus-visible{outline-offset:2px;z-index:2}
+.tile:hover{filter:brightness(.87)}
+.tile::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+.tile[aria-pressed=true]::after{background:currentColor}
+.tie{background:#138676;color:white}
+.rescue{background:#7752b5;color:white}
+.base{background:#d5dfdf}
+.cost{background:#f5d7ab}
+.blind{background:repeating-linear-gradient(-45deg,#c2d7e8,#c2d7e8 3px,#dce8f2 3px,#dce8f2 6px)}
+.legend{display:flex;gap:7px 16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:14px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px}
+#verdict{display:flex;flex-direction:column;gap:10px}
+#verdict[data-status=cost] .label{color:#965014}
+#verdict[data-status=rescue] .label{color:var(--violet)}
+#verdict[data-status=blind] .label,#verdict[data-status=base] .label{color:#416283}
+#why{font-size:14px;min-height:3em}
+#rail{background:#f2f6f4;border-radius:10px;display:block;width:100%}
+svg{max-width:100%;display:block;overflow:visible}
+#sensor{font-size:13px;margin-top:5px;color:var(--muted)}
+#sensor strong{font-weight:650;color:var(--ink)}
+.comparison{margin-top:auto;padding-top:3px}
+.comparison .label{font-size:10px;color:var(--muted)!important;margin-bottom:3px}
+.row{display:grid;grid-template-columns:104px 1fr 48px;align-items:center;gap:12px;min-height:26px;font-size:13px}
+.row strong{text-align:right}
+.track{background:#f1f4f4;border-radius:3px;overflow:hidden;height:9px;display:flex}
+.track i{height:100%;background:#a7baba}
+.row:nth-child(2) .track i{background:#30576f}
+.row:nth-child(3) .track i{background:#138676}
+.row.active{font-weight:700}
+.row.active .track i{background:#61469e}
+.track .uncertain{flex:1;background:repeating-linear-gradient(-45deg,#edb76d,#edb76d 3px,#f7deb2 3px,#f7deb2 6px)}
+details{margin:15px 0 23px;border-block:1px solid var(--line);padding:13px 3px}
+summary{cursor:pointer;font-weight:600;font-size:14px;color:#314f5c}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:12px 0 2px;font-size:14px}
+.details p+p{margin-top:9px}
+#replay{scroll-margin:16px;background:#122e3b;border-radius:18px;padding:25px 30px;color:#f6faf9}
+#replay h2{margin:8px 0 6px;font-size:clamp(27px,3vw,36px)}
+#replay .label{color:#92dbc5}
+#replay .small,#replay p{color:#c3d6dc}
+#replay button{border-color:#52717d;background:#1b3d4d;color:#edf7f5}
+#replay button:hover:not(:disabled){border-color:#92dbc5;color:#a4ebd8}
+#replay #play{background:#a5ead5;color:#153341;border-color:transparent;min-width:91px}
+#replay #play:hover{background:#c5ffef;color:#153341}
+#replay button:focus-visible{outline-color:#90e9d3}
+#replay .scene{display:grid;grid-template-columns:1fr 255px;gap:21px;align-items:center;padding:16px 0}
+#field{width:100%}
+#beadA,#beadB{transition:transform .26s ease-in-out}
+#readout{background:#0e2633;padding:12px 17px;border-radius:13px}
+.read{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#c4d5da;padding-block:7px}
+.read b{font-size:14px;color:#fff}
+.read b.on{color:var(--gold)}
+.read+.read{border-top:1px solid #27434f}
+#sequence{display:grid;grid-template-columns:repeat(17,1fr);gap:4px}
+#sequence button{font:600 15px Consolas,monospace;color:#bdcfd4;padding:7px 0;min-width:0;border-radius:5px}
+#sequence button.past{background:#285c64;border-color:#45797e;color:white}
+#sequence button[aria-pressed=true]{background:#ffda92;color:#172f3b;border-color:#ffda92}
+#replay .playbar{margin-top:14px;gap:10px}
+#time{flex:1;min-width:110px;margin:0}
+#clock{font:600 14px Consolas,monospace;white-space:nowrap}
+#caption{margin:16px 0;border-left:3px solid var(--gold);padding:4px 0 4px 14px;min-height:2.6em;color:white}
+#replay .footer{font-size:13px;border-top:1px solid #31505c;padding-top:12px;line-height:1.55}
+@media(max-width:900px){
+ main{padding:19px 15px}.cards{gap:12px;grid-template-columns:1fr 1fr}.settings{gap:20px}.card{padding:16px}
+ .row{grid-template-columns:96px 1fr 46px;gap:7px}#grid{height:266px}#replay .scene{grid-template-columns:1fr 205px}
+}
+@media(max-width:760px){
+ main{max-width:590px}.cards,.details{grid-template-columns:1fr}#verdict{grid-row:1}.settings{grid-template-columns:1fr 1fr;gap:12px 19px;padding:15px}
+ #why{min-height:0}.buttons .label{display:none}.buttons button{font-size:12px;padding:6px 10px}.buttons{gap:5px}
+ header p{font-size:14px}.brand{letter-spacing:.09em;font-size:10px}header a{font-size:12px}
+ #replay{padding:20px 16px}#replay .scene{grid-template-columns:1fr;gap:12px}#readout{display:grid;grid-template-columns:repeat(3,1fr);padding:10px 0}
+ .read{display:block;text-align:center;padding:0;font-size:12px}.read b{display:block;font-size:14px}.read+.read{border-top:0;border-left:1px solid #27434f}
+ #sequence{gap:2px}#replay #sequence button{font-size:12px;padding:9px 0}#replay button{font-size:12px;padding:9px 11px}
+ #clock{margin-left:auto}#replay .playbar{gap:7px}#time{flex-basis:100%;order:1}.map{grid-template-columns:13px 20px 1fr;font-size:11px}
+ #ys,#xs,#grid{gap:2px}#grid{height:280px}.tile{border-radius:2px}.tile[aria-pressed=true]::after{width:3px;height:3px}
+ #replay .footer,#caption{font-size:13px}.details{gap:10px}
+}
+@media(max-width:400px){
+ main{padding:16px 10px}.card{padding:14px}.settings{gap:8px 14px}.settings label{font-size:12px}output{font-size:17px}
+ .settings .between{gap:5px}.buttons button{font-size:11px}#replay #play{min-width:68px}.row{font-size:12px}
+ .brand span{padding-left:8px}#replay .playbar button{padding:8px}#replay #clock{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="between"><div class="brand"><svg viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M0 21H30M8 21V6M21 21V6"/><circle cx="8" cy="5" r="3.5"/><circle cx="21" cy="5" r="3.5"/></svg>Lakatos <span>Two junctions</span></div><a href="#replay">Watch the reversal ↓</a></div>
+ <h1>When is latency free?</h1>
+ <p>Two beads share every magnetic pulse. A single detector reports whether either bead is present. Can delayed readings match the best instantaneous detector?</p>
+</header>
+<section class="controls" aria-label="Maze settings">
+ <div class="settings">
+  <label><span class="between"><span>Starts per bead <b>k</b></span><output for="k"></output></span><input type="range" min="2" max="14" id="k" value="6" aria-label="Starts per bead"></label>
+  <label><span class="between"><span>Turn gap <b>g</b></span><output for="g"></output></span><input type="range" min="6" max="13" id="g" value="11" aria-label="Gap between turns in cells"></label>
+  <label><span class="between"><span>Branch height <b>h</b></span><output for="h"></output></span><input type="range" min="1" max="4" id="h" value="1" aria-label="Branch height in cells"></label>
+  <label><span class="between"><span>Delay <b>d</b></span><output for="d"></output></span><input type="range" min="0" max="12" id="d" value="1" aria-label="Sensor delay in pulses"></label>
+ </div>
+ <div class="buttons" id="presets"><span class="label">Try a case</span>
+  <button data-case="4 5 1 1">Shared window</button><button data-case="4 6 1 1">One pulse too late</button>
+  <button data-case="6 11 1 1">Downstream rescue</button><button data-case="8 14 2 1">Wider rescue</button>
+  <button data-case="4 8 1 5">Blind plateau</button>
+  <button data-case="4 6 1 2">Delay plateau</button><button data-case="8 11 1 3">Reversal saves one</button>
+ </div>
+</section>
+<div class="cards">
+ <section class="card" id="board" aria-labelledby="boardtitle">
+  <div class="between"><h2 id="boardtitle">Latency map</h2><span id="coord"></span></div>
+  <p class="small">Choose a cell or use the arrow keys to change the gap and delay.</p>
+  <div class="map">
+   <div class="yname">Delay in pulses</div><div id="ys"></div>
+   <div id="grid" role="group" aria-label="Gap and delay combinations"></div>
+   <div id="xs"></div><div class="xname">Gap in cells</div>
+  </div>
+  <div class="legend"><span><i class="tie"></i>Full visibility tie</span><span><i class="rescue"></i>Downstream rescue</span>
+   <span><i class="cost"></i>Delay costs time</span><span><i class="blind"></i>Blind plateau</span><span><i class="base"></i>Instant baseline</span></div>
+ </section>
+ <section class="card" id="verdict" aria-live="polite" aria-atomic="true">
+  <div id="status" class="label"></div><h2 id="finding"></h2><p id="why"></p>
+  <figure><svg id="rail" role="img" viewBox="0 0 510 126"></svg><figcaption id="sensor"></figcaption></figure>
+  <div class="comparison">
+   <div class="label">Worst-case deadline · pulses</div>
+   <div id="bars"></div>
+  </div>
+ </section>
+</div>
+<details>
+ <summary>How to read the map and check the rules</summary>
+ <div class="details">
+  <div><p><strong>Model.</strong> The rail runs from 0 to 6k + g. Each bead starts independently k + 1 to 2k cells before its turn, shown by the two colored bands. The left turn P is at 3k and the right turn Q is at P + g. The two goals are h cells up their respective branches.</p>
+   <p>Each pulse moves both beads one cell right, left, up or down where possible. They can follow each other but cannot occupy the same cell. A sample taken after t pulses arrives after t + d pulses. The first d decisions receive no reading.</p></div>
+  <div><p><strong>Free latency.</strong> Compare the best worst-case deadlines over all starts, allowing a different detector position for each delay. Full visibility takes 2k + h + 1 pulses. The instant detector adds the smaller of k − 2 and max(0, g − k − 2). A blind sweep adds k − 2.</p>
+   <p>For k &gt; 2, a shared detector matches full visibility when g − k + d ≤ 2. With k + 3 ≤ g &lt; 2k, one pulse of delay can still be free at P + 1 if g − k ≥ 6 or if k = 6 and g = 11. At g ≥ 2k the instant detector already ties blind control. At k = 2 every case ties.</p>
+   <p>The map always resolves whether latency is free. Exact deadlines use the two tests, matching bounds or a recorded all-site search. Stripes mark the remaining range between a lower bound and the best right/up guarantee.</p></div>
+ </div>
+</details>
+<section id="replay" aria-labelledby="replaytitle">
+ <div class="between"><div class="label">Pulse replay · fixed example</div><button id="load">Show on map ↑</button></div>
+ <h2 id="replaytitle">Overshoot, then reverse</h2>
+ <p>A starts at 8 and B starts at 22. The detector sits one cell past A’s turn. Its reading arrives one pulse late.</p>
+ <div class="scene">
+  <svg id="field" viewBox="0 0 760 180" role="img"></svg>
+  <div id="readout"><div class="read">Sampled now <b id="sample"></b></div><div class="read">Received now <b id="receive"></b></div><div class="read">Next command <b id="next"></b></div></div>
+ </div>
+ <div id="sequence" role="group" aria-label="Step to the end of a command"></div>
+ <div class="playbar flex">
+  <button id="play">▶ Play</button><button id="back" aria-label="Step back">←</button>
+  <button id="step" aria-label="Step forward">→</button><button id="cross">Go to crossing</button>
+  <input type="range" id="time" min="0" max="17" value="0" aria-label="Replay pulse">
+  <span id="clock"></span>
+ </div>
+ <p id="caption" aria-live="polite"></p>
+ <p class="footer">This trace follows one of 36 starts at k = 6, g = 11, h = 1 and d = 1. The controller guarantees delivery within 17 pulses across all starts. The full-visibility deadline is 14. The replay illustrates one route in the discrete model.</p>
+</section>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const controls = ["k","g","h","d"];
+const notes = {tie:"Full visibility tie",rescue:"Downstream rescue",base:"Instant baseline",cost:"Delay costs time",blind:"Blind plateau"};
+
+function classify(k,g,d){
+  const c=g-k;
+  if(k===2 || g>=2*k) return "blind";
+  if(c+d<=2) return "tie";
+  if(d===0) return "base";
+  if(d===1 && c>=3 && (c>=6 || k===6 && c===5)) return "rescue";
+  return "cost";
+}
+
+// A right/up policy is always an upper bound. The recorded all-site
+// audits pin down additional unrestricted optima on a finite set of boards.
+function deadlines(k,g,h,d){
+  const c=g-k, full=2*k+h+1, blind=full+k-2;
+  const instant=full+Math.min(k-2,Math.max(0,c-2));
+  const status=classify(k,g,d);
+  let r=2;
+  for(;r<k;r++){
+    const u=r-c;
+    if(u>=0 && d<=u+Math.max(0,Math.min(r-2,u+1-(k-r)))) break;
+  }
+  const forward=full+r-2;
+  let site=r===k ? null : 3*k-(r-c);
+  let low=instant, high=instant;
+  const audited=(k<=5 && h<=2 && d<=2*k && g<=2*k+1) ||
+      (h===1 && (d===1 || d===2) && ["6,10","6,11","7,12","7,13","8,13","8,14"].includes([k,g].join()));
+  if(status==="cost"){
+    low=instant+1;
+    high=forward;
+    if(k===8 && h===1 && g===11 && d===3){ low=high=21; site=23; }
+    else if(k===8 && h===1 && g===13 && d===2){ low=high=22; site=24; }
+    else if(audited) low=high;
+  }
+  return {full,blind,instant,forward,low,high,site,status};
+}
+
+function map(k,g,d){
+  const grid=$("grid"), n=k+2;
+  $("coord").textContent="g = "+g+" · d = "+d;
+  if(grid.dataset.k!==String(k)){
+    grid.dataset.k=k;
+    grid.style.setProperty("--c",n);
+    grid.style.setProperty("--r",2*k+1);
+    $("ys").style.gridTemplateRows="repeat("+(2*k+1)+",minmax(0,1fr))";
+    $("xs").style.gridTemplateColumns="repeat("+n+",1fr)";
+    $("ys").innerHTML=Array.from({length:2*k+1},()=>"<span></span>").join("");
+    $("xs").innerHTML=Array.from({length:n},(_,i)=>"<span>"+(k+i)+"</span>").join("");
+    grid.replaceChildren();
+    for(let y=0;y<=2*k;y++) for(let x=k;x<=2*k+1;x++){
+      const button=document.createElement("button");
+      button.className="tile "+classify(k,x,y);
+      button.title="Gap "+x+", delay "+y+" · "+notes[classify(k,x,y)];
+      button.setAttribute("aria-label",button.title);
+      button.addEventListener("click",()=>setPoint(x,y));
+      grid.append(button);
+    }
+  }
+  const index=d*n+g-k, old=grid.querySelector('[aria-pressed=true]');
+  if(old){old.setAttribute("aria-pressed","false");old.tabIndex=-1}
+  if(!old) for(const b of grid.children){b.tabIndex=-1;b.setAttribute("aria-pressed","false")}
+  grid.children[index].tabIndex=0;
+  grid.children[index].setAttribute("aria-pressed","true");
+  for(const [i,el] of Array.from($("ys").children).entries()){
+    const stride=k>=11?3:k>=7?2:1;
+    el.textContent=i===d || i%stride===0 && (stride===1 || Math.abs(i-d)>1) ? i : "";
+    el.className=i===d?"here":"";
+  }
+  for(const [i,el] of Array.from($("xs").children).entries())el.className=i+k===g?"here":"";
+}
+function setPoint(g,d){
+  $("g").value=g;
+  $("d").value=d;
+  update();
+}
+$("grid").addEventListener("keydown",event=>{
+  const deltas={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+  if(!Object.hasOwn(deltas,event.key)) return;
+  event.preventDefault();
+  const [dx,dy]=deltas[event.key];
+  setPoint(+$("g").value+dx,+$("d").value+dy);
+  $("grid").querySelector('[aria-pressed=true]').focus({preventScroll:true});
+});
+
+function rail(k,g,h,site){
+  const p=3*k,q=p+g, pitch=464/(q+k+1), x=i=>23+pitch*i, y=84, end=q+k+1;
+  const top=y-17-7*h;
+  let shapes='<path d="M13 84H497 M'+x(p)+' 84V'+top+' M'+x(q)+' 84V'+top+'" fill="none" stroke="#cad9d8" stroke-width="11" stroke-linecap="round"/>';
+  for(const [j,color,name] of [[p,"#d86c54","A"],[q,"#347fd2","B"]]){
+    shapes+='<path d="M'+x(j-2*k)+' 84H'+x(j-k-1)+'" stroke="'+color+'" stroke-width="11" stroke-linecap="round"/>';
+    shapes+='<circle cx="'+x(j)+'" cy="'+top+'" r="8" fill="'+color+'"/>';
+    shapes+='<text x="'+x(j)+'" y="'+(top-14)+'" fill="#173441" font-weight="650">'+name+' · '+j+'</text>';
+    for(let r=1;r<h;r++)shapes+='<circle cx="'+x(j)+'" cy="'+(y+(top-y)*r/h)+'" r="1.6" fill="white"/>';
+  }
+  for(let i=0;i<=end;i++)shapes+='<circle cx="'+x(i)+'" cy="84" r="1.8" fill="white"/>';
+  if(site!==null){
+    shapes+='<rect x="'+(x(site)-5.5)+'" y="72" width="11" height="24" rx="3" fill="#ffd28299" stroke="#80531c" stroke-width="2"/>';
+    shapes+='<text x="'+x(site)+'" y="116" fill="#80531c" font-weight="600">Site '+site+'</text>';
+  }
+  $("rail").innerHTML='<g font-size="15" text-anchor="middle">'+shapes+'</g>';
+  $("rail").setAttribute("aria-label","Rail detail. A starts from "+(p-2*k)+" through "+(p-k-1)+" and turns at "+p+". B starts from "+(q-2*k)+" through "+(q-k-1)+" and turns at "+q+". Branch height "+h+"."+(site===null?"":" Detector at "+site+"."));
+}
+
+function update(){
+  const k=+$("k").value;
+  $("g").min=k;$("g").max=2*k+1;$("d").max=2*k;
+  const g=+$("g").value,h=+$("h").value,d=+$("d").value;
+  for(const id of controls)document.querySelector('output[for="'+id+'"]').textContent=$(id).value;
+  for(const b of $("presets").children)if(b.dataset.case)b.setAttribute("aria-pressed",b.dataset.case===[k,g,h,d].join(" "));
+  map(k,g,d);
+  const p=3*k, q=p+g, c=g-k;
+  const {status,full,instant,blind,low,high,site:placed,forward}=deadlines(k,g,h,d);
+  let site=null, title, why, sensor;
+  if(status==="tie"){
+    const lo=q-k-2, hi=p-d;
+    site=hi;
+    title="One bit matches full visibility";
+    why="The gap exceeds k by "+c+". Add the delay and the total is "+(c+d)+", within the two-cell allowance. One detector can serve both turns.";
+    sensor=lo===hi?"<strong>Only site "+lo+" works.</strong> The two windows meet at one cell.":"<strong>Shared sites "+lo+" through "+hi+".</strong> Any one of these works.";
+  }else if(status==="rescue"){
+    site=p+1;
+    title="A reversal saves the deadline";
+    why="One pulse of delay is free here. A detector just beyond the first turn lets the controller recover from an overshoot and keep the instant deadline.";
+    sensor="<strong>Only site "+site+" works.</strong> One cell past A’s turn.";
+  }else if(status==="blind"){
+    title=k===2?"Blind control matches full visibility":"A detector cannot save time";
+    why=k===2?"With two possible starts per bead, trying both turn times already meets the full-visibility deadline. No delay changes it.":"At a gap of at least 2k, even an instant detector ties the blind sweep. The controller can ignore every delayed reading.";
+    sensor="<strong>Any detector site works.</strong> The readings are optional.";
+  }else if(status==="base"){
+    site=p;
+    title="The reference deadline";
+    why="There is no delay. The turns are too far apart for one detector to match full visibility. The first junction attains the best one-bit time.";
+    sensor="<strong>Site "+site+" works.</strong> Try adding one pulse of delay.";
+  }else{
+    title="Latency costs time";
+    site=placed;
+    if(low===high){
+      const loss=low-instant;
+      why="The best delayed controller takes "+low+" pulses, "+loss+" more than the instant detector.";
+      if(high<forward) why+=" Allowing reversals beats the best right/up policy by "+(forward-high)+".";
+      if(k===4 && g===6 && d===2) why+=" The second pulse of delay adds no cost beyond the first. An up pulse buys time for the reading.";
+      sensor=site===null?"<strong>Blind control is optimal.</strong> No site improves it.":"<strong>Site "+site+" works.</strong> This position attains the delayed optimum.";
+    }else{
+      why="Every site needs at least "+low+" pulses. A right/up policy guarantees "+high+". The exact time within this range requires a search.";
+      sensor=site===null?"<strong>Blind sweep.</strong> This gives the upper bound.":"<strong>Site "+site+" guarantees "+high+".</strong> It attains the upper bound.";
+    }
+  }
+  $("verdict").dataset.status=status;
+  $("status").textContent=notes[status]+" · "+k*k+" start pairs";
+  $("finding").textContent=title;
+  $("why").textContent=why;
+  $("sensor").innerHTML=sensor;
+  rail(k,g,h,site);
+  $("bars").innerHTML=[["Full visibility",full],["Instant bit",instant],["Delayed bit",low],["Blind sweep",blind]].map(([name,time],i)=>{
+    const unknown=i===2 && low<high;
+    const stripe=unknown?'<span class="uncertain" style="flex:0 0 '+100*(high-low)/blind+'%"></span>':'';
+    return '<div class="row '+(i===2?"active":"")+'"><span>'+name+'</span><div class="track" aria-hidden="true"><i style="width:'+100*time/blind+'%"></i>'+stripe+'</div><strong>'+time+(unknown?'–'+high:'')+'</strong></div>';
+  }).join("");
+}
+function preset(values){
+  $("k").value=values[0];
+  $("g").min=values[0];$("g").max=2*values[0]+1;$("d").max=2*values[0];
+  controls.forEach((id,i)=>$(id).value=values[i]);
+  update();
+}
+for(const id of controls)$(id).addEventListener("input",update);
+for(const b of document.querySelectorAll("[data-case]"))b.onclick=()=>preset(b.dataset.case.split(" ").map(Number));
+update();
+
+// This fixed example has disjoint trajectories, with B parked before A
+// crosses the detector. The sampled bit belongs to the rail, not the stem.
+const word="RRRRRRRURURURRULU", names={R:"Right",U:"Up",L:"Left"};
+const sample=s=>s.some(([x,y])=>x===19 && y===0);
+const path=[[[8,0],[22,0]]];
+for(const action of word){
+  const state=path.at(-1);
+  const next=state.map(([x,y])=>{
+    if(y===1)return [x,y];
+    if(action==="U")return [x,Number(x===18||x===29)];
+    return [x+(action==="R"?1:-1),0];
+  });
+  if(String(next[0])===String(next[1]))throw Error("Replay collision");
+  path.push(next);
+}
+if(String(path.at(-1))!=="18,1,29,1" || !sample(path[14]) || sample(path[13]))throw Error("Invalid replay");
+const fx=x=>35+30*(x-7), fy=y=>108-58*y;
+const track='<path d="M16 108H744 M365 108V50 M695 108V50" stroke="#395667" fill="none" stroke-width="24" stroke-linecap="round"/>';
+let dots="";
+for(let i=7;i<=30;i++)dots+='<circle cx="'+fx(i)+'" cy="108" r="3" fill="#8ca3ae"/>';
+$("field").innerHTML=track+dots+
+ '<g font-size="19" font-weight="600" text-anchor="middle">'+
+ '<text x="365" y="20" fill="#ffab94">A · 18</text><text x="695" y="20" fill="#8bc6ff">B · 29</text>'+
+ '<circle cx="365" cy="50" r="13" fill="#122e3b" stroke="#f28d70" stroke-width="3"/>'+
+ '<circle cx="695" cy="50" r="13" fill="#122e3b" stroke="#77b9ff" stroke-width="3"/>'+
+ '<rect id="beam" x="383" y="86" width="24" height="44" rx="5" stroke="#ffd282" stroke-width="2"/>'+
+ '<path d="M395 132V143" stroke="#ffd282" stroke-width="2"/><text x="395" y="165" fill="#ffd282">Detector 19</text>'+
+ ["A","B"].map((name,i)=>'<g id="bead'+name+'"><circle r="15" stroke="#122e3b" stroke-width="2" fill="'+(i?"#77b9ff":"#f28d70")+'"/><text y="6" fill="#112938">'+name+'</text></g>').join("")+'</g>';
+let tick=0,timer;
+function pause(){
+  clearInterval(timer);timer=null;
+  $("play").textContent=tick===word.length?"↺ Replay":"▶ Play";
+}
+function sampleLabel(id,bit){
+  $(id).textContent=bit===null?"Pending":bit?"1 · Hit":"0 · Clear";
+  $(id).classList.toggle("on",Boolean(bit));
+}
+function show(i){
+  tick=i;
+  const state=path[tick], bit=sample(state), delivered=tick?sample(path[tick-1]):null;
+  state.forEach(([x,y],j)=>$("bead"+(j?"B":"A")).style.transform="translate("+fx(x)+"px,"+fy(y)+"px)");
+  $("field").setAttribute("aria-label","After "+tick+" pulses. A at "+state[0][0]+(state[0][1]?" in the branch":" on the rail")+". B at "+state[1][0]+(state[1][1]?" in the branch":" on the rail")+".");
+  $("beam").setAttribute("fill",bit?"#ffd282":"#ffd28227");
+  sampleLabel("sample",bit);
+  sampleLabel("receive",delivered);
+  $("next").textContent=names[word[tick]]||"Stop";
+  $("time").value=i;$("clock").textContent=i+" / "+word.length;
+  $("back").disabled=!i;$("step").disabled=i===word.length;
+  for(const [j,b] of Array.from($("sequence").children).entries()){
+    b.classList.toggle("past",j<i);
+    b.setAttribute("aria-pressed",j+1===i);
+  }
+  $("caption").textContent=i===0?"At startup the first sample is still in transit. The controller sends a blind right pulse.":
+    i<7?"Both beads move right together. The detector is still clear.":
+    i===7?"B has reached its turn at cell 29. The next upward pulse takes B into the branch.":
+    i===8?"B is parked. Further right pulses move only A.":
+    i<13?"The controller tries upward pulses at possible arrival times. A stays on the rail.":
+    i===13?"A is at cell 18. From the readings received so far the controller cannot tell. It sends one more right pulse.":
+    i===14?"A is on the detector at 19. The bit sampled now is 1, but the controller still sees 0. An upward pulse leaves A in place.":
+    i===15?"The hit from pulse 14 arrives. The controller reverses, bringing A back one cell.":
+    i===16?"A is back at 18. The second hit describes the previous state. The controller sends A up.":
+    "Both beads are home on pulse 17. The delay has cost no additional pulses against the best instant detector.";
+  if(i===word.length||!timer)pause();
+}
+function jump(i){pause();show(i)}
+for(const [j,a] of Array.from(word).entries()){
+  const b=document.createElement("button");b.textContent=a;
+  b.title="Pulse "+(j+1)+" · "+names[a];
+  b.setAttribute("aria-label",b.title);
+  b.onclick=()=>jump(j+1);
+  $("sequence").append(b);
+}
+$("time").oninput=()=>jump(+$("time").value);
+$("cross").onclick=()=>jump(14);
+$("back").onclick=()=>jump(Math.max(0,tick-1));
+$("step").onclick=()=>jump(Math.min(word.length,tick+1));
+$("play").onclick=()=>{
+  if(timer){pause();return}
+  if(tick===word.length)show(0);
+  $("play").textContent="Ⅱ Pause";
+  timer=setInterval(()=>show(tick+1),980);
+};
+$("load").onclick=()=>{pause();preset([6,11,1,1]);$("k").focus({preventScroll:true});document.querySelector(".controls").scrollIntoView()};
+show(0);
+</script>
+</body>
+</html>

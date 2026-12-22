@@ -1,0 +1,472 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=23pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs}
+\usepackage{tikz,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{163344}
+\definecolor{jade}{HTML}{006958}
+\definecolor{fog}{HTML}{526D78}
+\definecolor{gold}{HTML}{A46300}
+\definecolor{coral}{HTML}{B43E2D}
+\definecolor{ocean}{HTML}{235BC0}
+\hypersetup{colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade,
+pdftitle={When Is Sensor Latency Free?}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{fog}LAKATOS\qquad / \qquad Microrobot control}
+\fancyhead[R]{\small\sffamily\color{fog}Research draft\quad 22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{fog}Two junctions\quad / \quad Delayed observations}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{fog!40}\leaders\hrule height .4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.7em}
+\linespread{1.045}\raggedbottom
+\newcommand{\R}{\mathsf{R}}\newcommand{\U}{\mathsf{U}}
+\newcommand{\Lft}{\mathsf{L}}\newcommand{\D}{\mathsf{D}}
+\newcommand{\head}[2]{\newpage{\sffamily\small\bfseries\color{jade}#1\par}
+{\sffamily\bfseries\fontsize{19}{22}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\captext}[1]{{\small\color{fog}#1\par}}
+\newcommand{\sub}[1]{\vspace{2pt}{\sffamily\bfseries\large\color{ink}#1\par}}
+\newcommand{\tie}{T_d}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont When Is Sensor Latency Free?\par}
+{\color{jade}\sffamily\large Hidden starts, two junctions and one delayed bit\par}
+\vspace{6pt}
+A detector before a turn can report a robot's arrival in time. A detector
+one cell \emph{after} the turn can sometimes match the best instantaneous
+detector. The controller lets a robot overshoot and uses the delayed
+report to bring it back.
+
+\begin{center}
+\begin{tikzpicture}[x=.63cm,y=.60cm,font=\sffamily\small]
+\foreach \i in {1,...,22}{\filldraw[fill=fog!5,draw=fog!35] (\i-.48,-.48) rectangle (\i+.48,.48);}
+\foreach \i in {4,...,7}{\fill[coral!22] (\i-.46,-.46) rectangle (\i+.46,.46);}
+\foreach \i in {9,...,12}{\fill[ocean!18] (\i-.46,-.46) rectangle (\i+.46,.46);}
+\foreach \x/\cl/\lbl in {12/coral/A,17/ocean/B}{
+\filldraw[fill=\cl!9,draw=\cl] (\x-.48,.52) rectangle (\x+.48,1.48);
+\node[\cl,font=\bfseries\sffamily] at (\x,1){\lbl};}
+\draw[gold,very thick] (10.54,-.46) rectangle (11.46,.46);
+\node[coral] at (5.5,1.1){A starts};
+\node[ocean] at (10.5,-1.1){B starts};
+\draw[<->,thick,ink] (12,2.1)--node[above]{$g=5$}(17,2.1);
+\node[anchor=west,fill=white,text=gold] at (14,-1.35){Read rail cell 11};
+\draw[->,thick,gold] (14,-1.35)--(12.8,-1.35)--(11.4,-.48);
+\end{tikzpicture}
+\end{center}
+\captext{With four starts per robot, a gap of five is the last full-speed
+spacing for a one-pulse delay. Cell 11 is the unique optimal detector.}
+
+\sub{Two exact tests}
+Each robot starts $k+1$ through $2k$ cells before its own turn.
+Let $k\ge2$, gap $g\ge k$, stem height $h\ge1$ and fixed delay $d\ge0$
+all be integers. Write $c=g-k$. Minimize the worst-case pulse count
+$\tie$ over a single freely placed detector and all four-direction controllers.
+Full sight takes $F=2k+h+1$. Blind control takes $B=F+k-2$.
+
+\textbf{1. Full-speed control.} We have
+\[
+\boxed{\quad T_d=F\quad\Longleftrightarrow\quad k=2\ \text{or}\ g+d\le k+2.\quad}
+\]
+Except for the blind tie at $k=2$, this also matches every start's own
+shortest time. Each pulse of latency consumes one cell of shared coverage.
+
+\textbf{2. No cost relative to an instantaneous detector.}
+The previous spacing law gives $T_0=F+\min(k-2,\max(0,c-2))$.
+For $d>0$, $T_d=T_0$ exactly in the following cases.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Regime & Condition\\\midrule
+Full speed & $k=2$ or $c+d\le2$\\
+Already blind & $c\ge k$\\
+Downstream recovery & $3\le c<k$, $d=1$, and either $c\ge6$ or $(k,c)=(6,5)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{The last case has $F<T_0<B$. Its unique delayed site is one cell
+past the first turn. Both tests allow relocation. Pages 7--8 give an exact
+forward-only law and a finite computation for every unrestricted deadline.}
+
+\head{01 \quad / \quad MODEL AND PROOF OF TEST 1}{Which readings arrive in time?}
+The rail runs from $0$ to $Q+3k$. Stems rise $h$ cells at $P=3k$ and
+$Q=P+g$. Robots A and B start on the rail at $P-a$ and $Q-b$ for
+independent $a,b\in\{k+1,\ldots,2k\}$. Each must finish at the tip of its
+own stem. Each pulse $\R,\Lft,\U,\D$ moves both one cell if possible.
+A follower can enter a vacated cell. Walls and stationary robots block motion.
+Goals are reversible. We count pulses through the controller's stop decision.
+
+A fixed rail or stem cell reports whether \emph{either} robot occupies it.
+At time $u$, after $u$ pulses, the controller receives the sample of state
+$u-d$ if $u\ge d$. It receives nothing earlier. The initial state is
+sampled at time zero. Every pulse advances the clock, including a blocked
+pulse. No other waiting, preview or information is allowed. Equal received
+histories require equal commands, including stop. Extra delay can always
+be emulated by buffering.
+
+\sub{Motion facts used throughout}
+Write $W=\#\R-\#\Lft$. On any run meeting the blind deadline, no robot
+can touch a rail endpoint since the remaining trip alone would take at least
+$3k+h$ pulses. Horizontal trains therefore move together. Until a robot
+first enters a stem its displacement is $W$. A first entry for distance
+$a$ requires $W\equiv a\pmod g$, even at the wrong turn. Distinct distances
+in the start interval have distinct residues.
+
+The unique shortest route is the rightward sweep with an up at each distinct
+arrival count and $h-1$ final ups. Indeed it needs $\max(a,b)$ rights, one
+up per distinct distance and $h-1$ more after the last entry. Equality
+leaves no left or down pulse, forcing the sweep. A waiting robot at a turn
+pulse lies less than $k$ cells from its own turn. A blind word needs $k$
+different first-entry ups across starts and $2k$ rights. Trying every
+arrival attains this bound. This recovers $F$ and $B$ on page 1.
+
+\sub{The shared interval}
+Compare distances $k+1$ and $k+2$ for one robot with the other fixed at
+$2k$. Shortest commands first differ after $k+1$ rights. For $k>2$ both
+runs need all $F$ pulses. For $k=2$ the same comparison is valid for
+individual shortest times. If $d>k+1$ there is no report. Otherwise the
+possible distinguishing cells for turn $p$ are exactly $[p-k-2,p-d]$.
+The common site must lie in
+\[
+                         [Q-k-2,\ P-d].
+\]
+Conversely, any such site sees A at least $d$ rights before its turn.
+B may have passed it initially only for $b=k+1$ at the left endpoint.
+Every other possible B then crosses by right count $k-2$, so silence
+resolves that exception in time since $d\le2$. The two translated start
+ranges are disjoint. The command history identifies the right count of each
+sample, hence which robot was seen. The controller can execute every shortest
+sweep. For $k=2$ every site ties the full deadline by blind control.
+
+\head{02 \quad / \quad PROOF OF TEST 2}{Why only the next cell can help}
+Only $3\le c<k$ remains. Put $t=c-2$, $C=t+1=c-1$ and
+$T=T_0=2k+h+C$. By monotonicity it suffices first to impose a one-pulse
+delay. We work at the tight deadline $T$. A cannot reach $Q$ since it
+would need at least $k+1+g>2k+C$ rights. Write $j=b-k$.
+
+\sub{Earlier sites and stem sites}
+A rail site left of $P$ or a stem site cannot win. Fix $a=2k$ and vary
+$j=1,\ldots,c$. These B starts lie at or right of $P$.
+Follow the common history, removing a candidate at its first stem entry,
+first visit to the rail site by a left, or first block of A descending
+onto the rail. Until removal B is invisible and cannot affect A.
+Each removal has its own pulse by the distinct displacements. A's first
+entry at $W=2k$ is separate by residues. On the last surviving run these
+$c$ charges, $2k$ rights and A's entry plus $h-1$ ups exceed $T$.
+The last $h-1$ ups follow the later of A's entry and the last removal
+(an entry, a rail visit, or a block with A at height one).
+
+\sub{The common run for a site at $P+e$, $e\ge0$}
+Take $a=2k,b=k+1$. Cut just after the $2k$-th right. On this run B starts
+at $P+C$ and cannot reach $P$. Before A's entry that would require $C$
+lefts and matching extra rights. After entry B is too far away.
+Let $v=\min(e,C)$ and $n=C-v$. At least $n$ distinct charges, each a left
+or a B first-entry up across compatible runs, occur by the cut.
+
+Indeed, if $\ell<n$ lefts occurred then $e=v$. The alternatives
+$1\le j\le n-\ell$ start more than $\ell$ cells past the detector.
+Each follows the common prefix until first entry. It then stays in
+the right stem or can move no farther left than the initial bound while
+on the rail. Equivalently, it has at most $\ell$ total left steps from
+its starting position. Neither detection nor interference is possible.
+Take the smallest such $j$ without entry by the cut. At least $j-1$
+distinct earlier entry ups have occurred. B is $k-j-\ell$ steps past
+its goal column. Finishing therefore costs at least
+\[
+ 2k+\ell+(j-1)+(k-j-\ell)+h=2k+h+k-1>T.
+\]
+This proves the claim. Charged ups have $W=k+j$ and lie below
+$2k-v$ since $k>c$. Even when $\ell\ge n$, we may simply charge $n$ lefts.
+
+\captext{The cut counts all right pulses, even those reversed by a left. This distinction
+allows reversals and temporary visits to a stem.}
+
+\head{03 \quad / \quad THE LAST ARRIVALS}{A forced sweep on the common run}
+First let $v>0$. Keep B at $b=k+1$ and consider A distances
+$2k-v+1,\ldots,2k$. None can be detected on a successful run.
+A visit to $P+e$ would take at least $2k+1$ rights, then at least $e$
+lefts and $h$ ups. With the $n$ charges already incurred by the cut,
+that exceeds $T$. Until a reading differs the common actions apply.
+A never reaches B's stem, and B stays strictly right of A's stem.
+Horizontal motion on the rail does not communicate identity.
+Thus these $v$ histories coincide and force $v$ distinct first-entry ups,
+in addition to the charges. Only one spare pulse remains.
+
+For $a=2k-v$, seeing A could fit only if $e=v$, with exactly $2k$ rights
+to reach the site, the $n$ charges, then immediately $e$ lefts and $h$ ups.
+The first left would be shared with the common run by latency. On that run
+A has yet to enter at the cut and must spend another right to undo the left.
+This spends two spare pulses, impossible. Hence all $v+1$ distances share
+the word. For $v=0$ the common run itself already supplies the one required
+A entry.
+
+The $2k$ rights, $n$ charges, $v+1$ distinct A entries and $h-1$ final
+ups now exhaust $T$. A charged left before the cut would need an extra
+right on the common run. Thus there are no lefts, no downs and no further
+ups. If $n=0$, B's own distinct turn is missing, a contradiction.
+Otherwise $v=e$ and the common word is forced to turn at exactly
+\[
+ k+1,\ldots,k+n \qquad\text{and}\qquad 2k-e,\ldots,2k,
+\]
+followed by $h-1$ additional ups.
+
+\sub{The next skipped arrival}
+Set $a=2k-e-1$. It lies strictly between the two groups. The first
+possible A hit is at $W=2k-1$. If $e=0$ the next forced right makes
+recovery impossible. For $e\ge1$ the next forced up leaves A on the rail.
+Finishing now takes at least
+\[
+             (2k-1)+n+e+e+h=T+e-1.
+\]
+Only $e=1$ survives. If $d\ge2$, the next right is also shared and
+adds a further step to undo. This excludes all delays beyond one in
+the intermediate regime.
+
+\captext{A detector at the turn itself is too late. With a detector one cell
+farther on, the forced up at $2k-1$ can be the pulse during which the
+overshoot report travels.}
+
+\head{04 \quad / \quad ONE PULSE LATE}{When a reversal fits the budget}
+We have reduced the question to $x=P+1$, $d=1$. Here $t=c-2\ge1$.
+
+\sub{Necessity for $t\le3$}
+Use a new main run $a=b=2k$. For $1\le j<k$, call slot $j$ covered
+if an up occurs at $W=k+j$ before the first $W=k+j+1$. Otherwise it is a skip.
+On the main run B cannot enter $Q$ before $W$ first reaches $2k$.
+An earlier entry requires a left while parked in the wrong stem to gain
+displacement relative to $W$, hence a previous up and down. A still needs
+another right after at least $2k$ rights. Counting the left, the up and
+down, B's entry and that extra right costs five beyond $2k+h$, but $C\le4$.
+
+At the $m$-th skip $j$ the alternative $a=k+j$ shares the prefix through
+the first $W=k+j+1$ and the next pulse. A has not turned and that is its
+first possible sample. B cannot be at $P$ when $W\ge k+1$ since its
+remaining trip gives $(k+1)+g+h>T$. Before A reaches $P$ it cannot
+interfere with B. The $j-m$ earlier covered ups are therefore wasted
+on this alternative, distinct from any wrong entry by B.
+
+For skips one and two, B cannot enter $Q$ before or together with A's
+first entry. B needs at least $2k$ rights to reach $Q$. At A's first
+entry $W=k+j$, so at least $k-j$ lefts must have occurred.
+A separate earlier B entry costs another up, and simultaneous entry
+would require a prior wrong entry and exit. The cost above $2k+h$ is
+at least $(j-m)+(k-j)+1>C$. The same holds for skip three if $k\ge t+4$.
+
+A must therefore turn first. Beyond $2k+h$, its separate up leaves
+$t$ spare pulses. The shared pulse after the overshoot costs at least
+two of these if left, three if up or down, four if right. Until $W$
+first returns to $k+j$, B can be in neither stem. Each corrective left
+thus moves B left and costs a matching right. A vertical pulse there
+is wasted. These costs add to
+earlier covered ups, wasted downs and earlier immediate reversals.
+
+Consequently a first reversal leaves no second skip affordable.
+A first up or down requires $j=1,t=3$. In that case a second skip
+requires immediate reversal, exhausting all three spare pulses, so
+no third skip is possible when $k\ge7$. On the main run two skips
+would cost at least $k-3$ covered ups plus two reversal pulses,
+more than $C$. One skip with a reversal also exceeds $C$, and no skips
+cost $k-1>C$. Thus a surviving first up or down requires
+$k-2\le C$ and $t=3$, leaving only $k=6$.
+\captext{For $t=3,k=6$ the construction below gives the tie directly.
+The third-skip exclusion is needed only for $t=3,k\ge7$.}
+
+\head{05 \quad / \quad CONSTRUCTION}{How to recover a missed turn}
+\sub{Sufficiency for $t\ge4$ and for $t=3,k=6$}
+At $P+1$, B either starts beyond the window ($b\le k+t$) or hits at
+right count $b-k-t-1$. All possible B reports arrive before the
+first planned turn. A cannot be the source of any of them. Use the
+following scheduled counts and sweep right with an up at each.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+B report & Planned turn counts\\\midrule
+Silent & $k+1,\ldots,k+t$ and $2k-1,2k$\\
+Known, $t\ge4$ & $b,2k-1,2k$ (duplicates merged)\\
+Known, $t=3,k=6$ & $8,9,10,11,12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+If no overshoot is reported, finish with $h-1$ ups.
+Otherwise the sampling count reveals $a$. The intervening pulse was
+an up at $a+1$ or a right to $a+2$. If B is due now, turn it. Cancel
+other probes. Move left one or two steps to A's turn and pulse up.
+If B is still waiting, resume rightward motion to its turn and pulse up.
+Append $h-1$ ups. Once parked, a robot ignores horizontal pulses.
+
+On silence B is already parked before any missed A arrives. If
+$a\le2k-3$, the cost is at most $a+4+t+h\le T$. At $a=2k-2$
+the up at $2k-1$ gives a one-step return and equality.
+For known B and $t\ge4$, no extra probe precedes a miss except possibly
+that same penultimate up. Two out-and-back steps add at most four to
+$F$. A penultimate probe leaves only a one-step return. In the small
+exception the only possible miss is $a=7$. The up at eight and the
+one-step detour add three. This completes the proof of Test 2.
+
+\sub{The smallest downstream example}
+Let $k=6,g=11,h=1$, so $P=18,Q=29$. For $a=10,b=7$ the sensor at
+19 starts dark. The control word is
+\[
+ \R^7\U\;\R\U\;\R\U\;\R^2\;\color{gold}{\U}\;\color{coral}{\Lft}\;\U.
+\]
+\begin{center}
+\begin{tabular}{@{}rll@{}}
+\toprule
+Time & A & What the controller can do\\\midrule
+8 & Rail 15 & B is parked in this run. Its start is still hidden.\\
+13 & Rail 18 & Pass the turn without a report.\\
+14 & Rail 19 & The detector fires. The controller still sees dark.\\
+15 & Rail 19 & The scheduled up bought time. The hit arrives.\\
+16 & Rail 18 & The left pulse has corrected the overshoot.\\
+17 & Stem 18 & Stop with both robots at their own tips.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Full visibility takes 14 pulses in the worst case, either optimized
+one-bit controller takes 17, and blind control takes 18.}
+
+\head{06 \quad / \quad THE FORWARD SPACING LAW}{A closed formula for right and up}
+A controller restricted to $\R,\U$ has an exact law for \emph{every}
+delay. Let $r$ be its budget of turn pulses, so the deadline is
+$2k+h-1+r$. For $2\le r<k$ put $u=r-c$ and $s=k-r$.
+\[
+ \boxed{\quad u\ge0,\qquad d\le u+\max\{0,\min(r-2,u+1-s)\}.\quad}
+\]
+These conditions are necessary and sufficient. Choose the smallest
+feasible $r$, including $r=k$ unconditionally. The formula is an
+upper bound for unrestricted motion.
+
+\sub{Necessity}
+A stem or a site past $P$ cannot reveal A before it turns. With B fixed,
+the run $a=2k$ would have to try every A slot, costing the blind deadline.
+Write the site as $P-\ell$ with $\ell\ge0$. Index the $k$ slots by
+$j=1,\ldots,k$ for right counts $k+j$. On B silence the first
+$n=\min(k-1,\max(0,c+\ell-1))$ slots are mandatory since those starts
+have passed the site. Fix one of them with $a=2k$ (any B if $n=0$).
+At most $r-1$ ups can precede the last slot, so $\ell\le u$.
+
+At least $s$ slots before the last are omitted. At an omitted slot $j$
+the alternative $a=k+j$ must have been distinguished by then. A's
+first possible sample is at count $k+j-\ell$. At least $d-\ell$ ups
+must lie in the preceding $\ell$ count positions $[j-\ell,j-1]$ in
+slot coordinates. The largest omission has $j\ge n+s$, so this window
+contains at most $\max(0,\ell+1-s)$ mandatory prefix ups and
+$r-1-n\le u-\ell$ other ups, including repetitions.
+Separately fix B at slot $k-1$. Some earlier slot is omitted and at
+most $r-2$ ups precede it. Together these give the displayed bound.
+
+\sub{Sufficiency}
+Place at $P-u$. Use the first $r-2$ slots unconditionally. B at slot
+$j\ge r$ is sampled at right count $j-r$. Its report arrives by
+$k-r+d\le k+r-2$, before the next decision that matters. These samples
+precede any possible A hit. Add slot $r-1$ on silence, B's own slot if
+known, or $k-1$ if B needs the last slot. Reserve the last slot as well.
+
+There are now $s$ omissions. For any omitted $j$, the preceding $u$
+positions contain at least $u-(s-1)$ scheduled ups if $j>u$, and
+at least $r-2$ otherwise. Thus the A report is timely. If A needs
+this omitted turn, insert it and cancel the last slot, or cancel $k-1$
+when B needs the last slot. The cancellation is always still in the
+future. Finish with $h-1$ ups. Each run uses at most $r$ turns.
+
+\head{07 \quad / \quad ALL FOUR DIRECTIONS}{An exact finite law for every delay}
+Here is a second way to compute the threshold for a budget $r$,
+allowing all four directions. Optimize over integer budgets $2\le r\le k$.
+This gives a finite computation of the exact optimum.
+
+For every start choose one successful word of length at most
+$H=2k+h-1+r$, appending an uncharged stop symbol. For two different
+words let $\tau$ count common pulses before the first disagreement.
+At site $x$, let $\sigma_x$ be the earliest sample index in $[0,\tau]$
+at which the two runs have different occupancy there, or $+\infty$
+if none exists. For each budget define
+\[
+ D_r=\max_{x,\ \text{word choices}}
+       \ \min_{\text{pairs with different words}}(\tau-\sigma_x),
+ \qquad T_d=2k+h-1+\min\{r\in[2,k]:D_r\ge d\}.
+\]
+An empty inner minimum is $+\infty$. The same $x$ serves all pairs.
+Necessity follows because disagreement requires a delivered difference.
+For sufficiency, label each received history by its prescribed next action.
+A conflict would give two words whose first disagreement lacked a delivered
+difference at that time. This includes stopping. The blind word guarantees
+$D_k=+\infty$.
+
+\sub{Computing the answer}
+The implementation avoids enumerating word families. A possible world
+is an ordered pair of cells plus its queue of undelivered samples.
+Group worlds by their first received report. With $L$ pulses left a
+group wins if all worlds are at goal, or if $L>0$ and some common pulse
+makes every next-report group win with $L-1$ pulses left.
+Advance the physical state and the queue together. Induction on $L$
+proves this recurrence, including adaptive stopping. Full-sight distances
+prune impossible groups. For optimization search all rail and stem sites.
+A delay at least the blind deadline makes every earlier command blind.
+
+\sub{Two counterexamples to shortcuts}
+\textbf{Simply replacing $g$ by $g+d$ fails.} For $k=4,g=6,h=1,d=2$
+this predicts 12. The forward law with $r=3,u=1$ gives 11 at site 11.
+Test 1 rules out 10. An up can collect a robot while a report is in flight.
+
+\textbf{Using only forward commands fails.} For $k=8,g=11,h=1,d=3$
+the forward law gives 22. The unrestricted search found 21 at cell 23
+and ruled out 20 at all 62 cells. The audit records all 64 words.
+This last separation is a finite computation.
+
+\captext{The two equality tests on page 1 are analytic for all allowed
+parameters. The general cost away from equality can require an exponential
+search. Physical validation and Lean formalization remain open.}
+
+\head{08 \quad / \quad REPRODUCTION}{What the checks establish}
+The solver is independent of the proposed spacing formulas.
+It includes reversals, downward moves, wall-blocked pulses, temporary
+visits to a wrong stem, anonymous readings and a history-dependent stop.
+A second routine moves the leading robot first, reconstructs each delayed
+reading from the physical trajectory and checks that no two identical
+received histories demand different actions.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$k=4$, $h=1$ & \multicolumn{8}{c}{Delay in pulses}\\
+\cmidrule(lr){2-9}
+Turn spacing & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\\midrule
+$g=4$ & \textcolor{jade}{10} & \textcolor{jade}{10} & \textcolor{jade}{10} & \textbf{11} & \textbf{11} & 12 & 12 & 12\\
+$g=5$ & \textcolor{jade}{10} & \textcolor{jade}{10} & \textbf{11} & \textbf{11} & 12 & 12 & 12 & 12\\
+$g=6$ & \textcolor{jade}{10} & \textbf{11} & \textbf{11} & 12 & 12 & 12 & 12 & 12\\
+$g=7$ & \textbf{11} & 12 & 12 & 12 & 12 & 12 & 12 & 12\\
+$g=8$ & 12 & 12 & 12 & 12 & 12 & 12 & 12 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Best unrestricted one-site deadlines, including stem sites.
+Full sight takes 10, blind control 12. The plateau at gap six and
+delay two is the first counterexample in the Lakatos delay scan.}
+
+\sub{Audit coverage}
+The base scan uses $k=2,\ldots,5$, $g=k,\ldots,2k+1$, $h=1,2$ and
+$d=0,\ldots,2k$. Twelve further cases test the downstream boundary at
+$k=6,7,8$ and $d=1,2$. Together these cover 384 geometry-delay combinations
+and 13,550 one-site evaluations. The 62-site separation test is additional.
+The constructive checks replay 902 policies over 82,310 hidden starts
+through $k=12$ at heights one and three. Counts include repeated start
+pairs under different policies.
+
+\sub{Reproduction}
+Run from the repository or research kit root using Python 3.11.
+\begin{verbatim}
+python -B -S -m experiments.micromaze.latency_audit --check
+python -B -S -m unittest discover -s tests -p "test_micromaze*.py"
+\end{verbatim}
+The first command recomputes the recorded results. The unrestricted
+solver and history replay are in \texttt{delay\_solver.py}. The formulas,
+forward construction, reversal policy and optimized exact search are in
+\texttt{latency.py}. Both live in \texttt{experiments/micromaze}.
+
+\sub{Scope and earlier work}
+This note extends the model and immediate-readout spacing theorem in
+\emph{When Can Two Junctions Share One Detector?} and the first-disagreement
+test in the earlier one-bit study. Both drafts are included in the kit.
+The work concerns a discrete deterministic model. A real experimental
+comparison must log sample time, delivery time and command time separately.
+Variable latency, incorrect readings and failed physical steps need their
+own models.
+\end{document}
