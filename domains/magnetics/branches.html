@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which misses can another branch explain? · Lakatos</title>
+<style>
+:root {font:16px/1.5 system-ui,sans-serif;color:#142f45;background:#f3f7f8;--teal:#006e65;--muted:#486075;--hair:#d6e0e4}
+* {box-sizing:border-box}
+body {max-width:1110px;margin:auto;padding:clamp(12px,3vw,34px);font-variant-numeric:tabular-nums}
+header,footer,.presets,.key {display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+header,footer {justify-content:space-between}
+header,h3 {font:bold 12px/1.4 ui-monospace,monospace;letter-spacing:.1em;color:var(--teal);text-transform:uppercase}
+h1 {font-size:clamp(25px,3.3vw,38px);letter-spacing:-.04em;line-height:1.15;margin:18px 0 8px}
+h2 {font-size:18px;line-height:1.3;margin:0 0 5px}
+p {margin:4px 0;color:var(--muted)}
+.bar {display:flex;gap:3px;height:12px;margin:20px 0 8px;border-radius:4px;overflow:hidden}
+.bar span:nth-child(1),.none {background:#91a4b4}
+.bar span:nth-child(2),.odd {background:#ca762e}
+.bar span:nth-child(3),.even {background:var(--teal)}
+.key,.hint,footer {font-size:13px;color:var(--muted)}
+.key i {display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px}
+main {display:grid;grid-template-columns:minmax(0,1fr) 294px;margin:22px 0 16px;border:1px solid var(--hair);border-radius:15px;background:white;overflow:hidden}
+section,aside {padding:22px}
+aside {background:#f9fbfc;border-left:1px solid var(--hair);font-size:14px}
+h3 {margin:0 0 8px}
+hr {margin:20px 0;border:0;border-top:1px solid var(--hair)}
+button {cursor:pointer;color:inherit;font:inherit;font-size:14px;font-weight:600;border:1px solid #a6b9c5;border-radius:6px;background:white;padding:6px 10px}
+button:hover,.row:hover {background:#edf4f6}
+button:focus-visible {outline:3px solid #2469b5;outline-offset:-2px;z-index:1}
+.presets {gap:6px;margin:12px 0}
+.grid {display:grid;grid-template-columns:102px repeat(var(--cols),minmax(0,1fr));align-items:stretch}
+#toggles {align-items:center;text-align:left;font-size:13px;font-weight:650;margin:0 0 6px}
+#toggles button {padding:5px 0;margin:0 2px}
+#toggles [aria-pressed=true] {background:var(--teal);color:white;border-color:var(--teal)}
+.row {border-radius:0;border:0;border-top:1px solid #edf1f3;width:100%;padding:0;background:white;position:relative;font-size:13px}
+.row[aria-pressed=true] {background:#e6f3f1;box-shadow:inset 3px 0 var(--teal)}
+.row b {font-weight:550;text-align:left;padding:5px 0 5px 10px}
+.row i {grid-row:1;position:relative;display:grid;place-items:center}
+.row i.lit {background:#0074690e}
+.row i.link:before {content:"";position:absolute;height:2px;left:0;right:0;background:#b5c4ce}
+.row i.first:before {left:50%}
+.row i.last:before {right:50%}
+.row.hit i.link:before {background:#50a199}
+.row i.end:after {content:"";box-sizing:border-box;background:white;border:2px solid #74899c;border-radius:50%;width:12px;height:12px;z-index:1}
+.row i.end.lit:after {background:var(--teal);border-color:var(--teal)}
+.row.hit b {color:var(--teal);font-weight:750}
+#count {font-size:35px;font-weight:700;line-height:1.15;color:var(--teal);letter-spacing:-.03em}
+#inspect {font-size:23px}
+#detail {margin:9px 0}
+.calc {margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:6px;background:white;padding:8px;border:1px solid var(--hair);border-radius:6px}
+.calc.on {color:var(--teal);border-color:var(--teal)}
+a {color:var(--teal)}
+@media(max-width:840px){main{grid-template-columns:1fr}aside{border:0;border-top:1px solid var(--hair)}section,aside{padding:16px}}
+@media(max-width:500px){body{padding:10px}section,aside{padding:12px}.grid{grid-template-columns:76px repeat(var(--cols),minmax(0,1fr))}button{font-size:12px;padding:7px}.row b{padding:7px 0 7px 5px}#toggles button{margin:0 1px;min-height:35px}.key{gap:2px 10px}.hint{font-size:12px}}
+</style>
+<header><span>Lakatos &nbsp; / &nbsp; Magnetics</span><span>Regular L2₁ &nbsp; · &nbsp; DFT</span></header>
+<h1>Which misses can another branch explain?</h1>
+<p id="intro"></p>
+<div class="bar" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="key"><span><i class="none"></i><b id="noneCount"></b> miss every integer offset</span><span><i class="odd"></i><b id="oddCount"></b> fit only odd offsets</span><span><i class="even"></i><b id="evenCount"></b> fit an even alternative</span></div>
+<main>
+<section>
+<h2>Test extra offsets alongside 24</h2>
+<p class="hint">Toggle a column to add an offset. Each line connects two possibilities for one compound. A filled dot means a match. Each compound counts once.</p>
+<div class="presets"><button id="clear">24 alone</button><button id="example">Add 18</button><button id="pair">Best pair</button><button id="cover">Minimum cover</button></div>
+<div class="grid" id="toggles" role="group" aria-label="Additional offsets"><span>Offset</span></div>
+<div id="graph" role="group" aria-label="Select a compound to inspect"></div>
+<p class="hint">Select a row to check its two predictions below or beside the chart.</p>
+</section>
+<aside>
+<div aria-live="polite">
+<h3>New matches</h3>
+<div id="count"></div>
+<p id="summary"></p><p id="chosen" class="hint"></p>
+</div>
+<hr>
+<div aria-live="polite">
+<h3>Compound detail</h3><h2 id="inspect"></h2>
+<p id="obs"></p>
+<div id="detail"></div>
+<p id="ambiguity"></p>
+</div>
+<hr>
+<h3>Retrospective ceiling</h3>
+<p>We count a match if any selected offset C gives a close value of |Nᵥ − C|. This score assumes we can see the calculated moment when picking a branch for each compound.</p>
+</aside>
+</main>
+<section style="padding:0 0 20px">
+<h2>Where electron counting fails</h2>
+<p>V&#8322;CrAl and V&#8322;CrIn have the same three site valences and 19 electrons per formula unit. Their calculated magnitudes are 0.9835 and 1.4251 &#956;B. No single value lies within 0.15 &#956;B of both.</p>
+<p id="limit"></p>
+</section>
+<footer><span id="scope"></span><a href="https://hackingmaterials.lbl.gov/matminer/dataset_summary.html#heusler-magnetic">Matminer / Citrine data</a></footer>
+<script>
+"use strict";
+const data = __DATA__;
+const {total, nonzero, base, band, edges, best, minimum} = data;
+const $ = id => document.getElementById(id);
+const put = (id,text) => {$(id).textContent = text};
+const columns = [...new Set(edges.flatMap(e=>e.offsets))].sort((a,b)=>a-b);
+const chosen = new Set([18]);
+let selected = edges.find(e=>e.formula==="V2CrAl") || edges[0];
+document.documentElement.style.setProperty("--cols",columns.length);
+put("intro","The 24 branch misses "+(nonzero-base)+" of "+nonzero+" compounds above "+band+" μB. Only "+edges.length+" of those misses can be matched by any other even offset within ±"+band+" μB.");
+put("limit","Across all "+total+" formulas, even the best single prediction for each of the "+data.limits.signatures+" valence patterns must miss at least "+data.limits.unavoidable_misses+" compounds.");
+put("scope","From "+total+" new formulas, excluding "+(total-nonzero)+" near-zero moments. Units are μB per formula unit.");
+put("noneCount",data.none);put("oddCount",data.odd);put("evenCount",edges.length);
+document.querySelectorAll(".bar span").forEach((el,i)=>{el.style.flex=[data.none,data.odd,edges.length][i]});
+function button(parent,label,action){
+  const b=document.createElement("button");
+  b.setAttribute("aria-label",label);
+  b.onclick=action;
+  $(parent).append(b);
+  return b;
+}
+const toggles=columns.map(c=>{
+  const b=button("toggles","Offset "+c,()=>{if(chosen.has(c)) chosen.delete(c); else chosen.add(c); draw()});
+  b.textContent=c;
+  return b;
+});
+const rows=edges.map(e=>{
+  const b=button("graph",e.formula+", offsets "+e.offsets.join(" and "),()=>{selected=e; draw()});
+  const label=document.createElement("b");
+  label.textContent=e.formula;
+  label.style.gridArea="1 / 1";
+  b.append(label);
+  const [l,r]=[...e.offsets].sort((a,b)=>a-b);
+  const cells=columns.map((c,i)=>{
+    const cell=document.createElement("i");
+    cell.style.gridColumn=i+2;
+    cell.className=(c>=l&&c<=r?"link ":"")+(c===l?"end first":c===r?"end last":"");
+    b.append(cell);
+    return cell;
+  });
+  return {b,cells,e};
+});
+function draw(){
+  let count=0;
+  toggles.forEach((b,i)=>b.setAttribute("aria-pressed",chosen.has(columns[i])));
+  for(const {b,cells,e} of rows){
+    const hit=e.offsets.some(c=>chosen.has(c));
+    count+=Number(hit);
+    b.className="row grid"+(hit?" hit":"");
+    b.setAttribute("aria-pressed",selected===e);
+    cells.forEach((cell,i)=>cell.classList.toggle("lit",chosen.has(columns[i])));
+  }
+  put("count",count+" / "+edges.length);
+  put("summary",(base+count)+" of "+nonzero+" within tolerance. "+(nonzero-base-count)+" still missed.");
+  put("chosen","Offsets in use · "+[24,...chosen].sort((a,b)=>a-b).join(", "));
+  const {formula,nv,mu,offsets}=selected;
+  put("inspect",formula);
+  put("obs",nv+" valence electrons · "+mu.toFixed(4)+" μB");
+  $("detail").replaceChildren();
+  for(const c of offsets){
+    const row=document.createElement("div"), value=document.createElement("b");
+    row.className="calc"+(chosen.has(c)?" on":"");
+    row.textContent="|"+nv+" − "+c+"| = "+Math.abs(nv-c);
+    value.textContent=chosen.has(c)?"Selected":"Available";
+    row.append(value);
+    $("detail").append(row);
+  }
+  put("ambiguity","Both offsets give the same magnitude. The absolute error is "+Math.abs(mu-Math.abs(nv-offsets[0])).toFixed(4)+" μB either way.");
+}
+for(const [id,values] of Object.entries({clear:[],example:[18],pair:best,cover:minimum})){
+  $(id).onclick=()=>{chosen.clear();values.forEach(c=>chosen.add(c));draw()};
+}
+draw();
+</script>
+</html>

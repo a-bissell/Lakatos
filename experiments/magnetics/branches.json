@@ -1,0 +1,3860 @@
+{
+  "band": 0.15,
+  "inputs_lf_sha256": {
+    "controls.csv": "1c588213ad8bfd90e2ab644565f605bee7e2deb85fb95f3257c5fa6fe51fb74f",
+    "galanakis.csv": "e41376cf8cd3054f9e211fa9afef39ec929f9e12e29ce94e64710fa654723790",
+    "l21.csv": "632a2edaa8d93f231324f0f3f0ec06d014b43c0769cbb591ec0407a6e319477e",
+    "xie.csv": "724d36b0b91d3e7b79cc5c013580629545ea47d40047af05511dfd566a7e4282"
+  },
+  "primary": {
+    "above_band": {
+      "anchor": 115,
+      "even_rescue": 13,
+      "no_integer": 97,
+      "odd_only": 21,
+      "total": 246
+    },
+    "all_rows": {
+      "anchor": 146,
+      "even_rescue": 28,
+      "no_integer": 97,
+      "odd_only": 42,
+      "total": 313
+    },
+    "anchored": {
+      "best": [
+        {
+          "hits": 146,
+          "size": 1,
+          "winners": [
+            [
+              24
+            ]
+          ]
+        },
+        {
+          "hits": 155,
+          "size": 2,
+          "winners": [
+            [
+              24,
+              18
+            ],
+            [
+              24,
+              26
+            ]
+          ]
+        },
+        {
+          "hits": 163,
+          "size": 3,
+          "winners": [
+            [
+              24,
+              18,
+              26
+            ]
+          ]
+        }
+      ],
+      "ceiling": 174,
+      "rows": 313
+    },
+    "anchored_above_band": {
+      "best": [
+        {
+          "hits": 115,
+          "size": 1,
+          "winners": [
+            [
+              24
+            ]
+          ]
+        },
+        {
+          "hits": 121,
+          "size": 2,
+          "winners": [
+            [
+              24,
+              18
+            ],
+            [
+              24,
+              26
+            ]
+          ]
+        },
+        {
+          "hits": 126,
+          "size": 3,
+          "winners": [
+            [
+              24,
+              18,
+              26
+            ]
+          ]
+        },
+        {
+          "hits": 128,
+          "size": 4,
+          "winners": [
+            [
+              24,
+              18,
+              22,
+              26
+            ]
+          ]
+        }
+      ],
+      "ceiling": 128,
+      "rows": 246
+    },
+    "certificate": {
+      "covers": [
+        [
+          18,
+          22,
+          26
+        ]
+      ],
+      "disjoint": [
+        [
+          14,
+          26
+        ],
+        [
+          18,
+          20
+        ],
+        [
+          22,
+          34
+        ]
+      ],
+      "extra": 3
+    },
+    "control": {
+      "as_large": 63,
+      "assignments": 72,
+      "histogram": {
+        "5": 9,
+        "6": 21,
+        "7": 18,
+        "8": 18,
+        "9": 6
+      },
+      "observed": 6,
+      "per_parity": [
+        6,
+        12
+      ]
+    },
+    "edges": [
+      {
+        "formula": "V2VSb",
+        "mu": 2.013,
+        "nv": 20,
+        "offsets": [
+          18,
+          22
+        ]
+      },
+      {
+        "formula": "V2CrAl",
+        "mu": 0.9835,
+        "nv": 19,
+        "offsets": [
+          18,
+          20
+        ]
+      },
+      {
+        "formula": "V2CrSn",
+        "mu": 1.865,
+        "nv": 20,
+        "offsets": [
+          18,
+          22
+        ]
+      },
+      {
+        "formula": "V2FeIn",
+        "mu": 0.9985,
+        "nv": 21,
+        "offsets": [
+          20,
+          22
+        ]
+      },
+      {
+        "formula": "Cr2FeAl",
+        "mu": 4.9857,
+        "nv": 23,
+        "offsets": [
+          18,
+          28
+        ]
+      },
+      {
+        "formula": "Cr2CoSn",
+        "mu": 7.0093,
+        "nv": 25,
+        "offsets": [
+          18,
+          32
+        ]
+      },
+      {
+        "formula": "Mn2ScIn",
+        "mu": 5.9553,
+        "nv": 20,
+        "offsets": [
+          14,
+          26
+        ]
+      },
+      {
+        "formula": "Mn2VIn",
+        "mu": 4.1104,
+        "nv": 22,
+        "offsets": [
+          18,
+          26
+        ]
+      },
+      {
+        "formula": "Fe2CoGa",
+        "mu": 6.0409,
+        "nv": 28,
+        "offsets": [
+          22,
+          34
+        ]
+      },
+      {
+        "formula": "Ru2CoSn",
+        "mu": 3.0292,
+        "nv": 29,
+        "offsets": [
+          26,
+          32
+        ]
+      },
+      {
+        "formula": "Co2CoAl",
+        "mu": 4.0336,
+        "nv": 30,
+        "offsets": [
+          26,
+          34
+        ]
+      },
+      {
+        "formula": "Co2CoGa",
+        "mu": 4.0989,
+        "nv": 30,
+        "offsets": [
+          26,
+          34
+        ]
+      },
+      {
+        "formula": "Ni2MnGa",
+        "mu": 4.0599,
+        "nv": 30,
+        "offsets": [
+          26,
+          34
+        ]
+      }
+    ],
+    "gains": {
+      "14": {
+        "above_band": 1,
+        "total": 1
+      },
+      "18": {
+        "above_band": 6,
+        "total": 9
+      },
+      "20": {
+        "above_band": 2,
+        "total": 2
+      },
+      "22": {
+        "above_band": 4,
+        "total": 7
+      },
+      "26": {
+        "above_band": 6,
+        "total": 9
+      },
+      "28": {
+        "above_band": 1,
+        "total": 7
+      },
+      "32": {
+        "above_band": 2,
+        "total": 2
+      },
+      "34": {
+        "above_band": 4,
+        "total": 4
+      }
+    },
+    "sensitivity": [
+      {
+        "band": 0.05,
+        "split": {
+          "anchor": 79,
+          "even_rescue": 9,
+          "no_integer": 145,
+          "odd_only": 13,
+          "total": 246
+        }
+      },
+      {
+        "band": 0.1,
+        "split": {
+          "anchor": 100,
+          "even_rescue": 11,
+          "no_integer": 115,
+          "odd_only": 20,
+          "total": 246
+        }
+      },
+      {
+        "band": 0.15,
+        "split": {
+          "anchor": 115,
+          "even_rescue": 13,
+          "no_integer": 97,
+          "odd_only": 21,
+          "total": 246
+        }
+      },
+      {
+        "band": 0.2,
+        "split": {
+          "anchor": 124,
+          "even_rescue": 20,
+          "no_integer": 73,
+          "odd_only": 28,
+          "total": 245
+        }
+      },
+      {
+        "band": 0.25,
+        "split": {
+          "anchor": 126,
+          "even_rescue": 27,
+          "no_integer": 56,
+          "odd_only": 35,
+          "total": 244
+        }
+      }
+    ]
+  },
+  "profiles": {
+    "C1b": {
+      "above_band": {
+        "best": [
+          {
+            "hits": 117,
+            "size": 1,
+            "winners": [
+              [
+                18
+              ]
+            ]
+          },
+          {
+            "hits": 123,
+            "size": 2,
+            "winners": [
+              [
+                18,
+                22
+              ]
+            ]
+          },
+          {
+            "hits": 125,
+            "size": 3,
+            "winners": [
+              [
+                18,
+                22,
+                24
+              ]
+            ]
+          }
+        ],
+        "ceiling": 125,
+        "rows": 265
+      },
+      "all_rows": {
+        "best": [
+          {
+            "hits": 169,
+            "size": 1,
+            "winners": [
+              [
+                18
+              ]
+            ]
+          },
+          {
+            "hits": 182,
+            "size": 2,
+            "winners": [
+              [
+                16,
+                18
+              ]
+            ]
+          },
+          {
+            "hits": 189,
+            "size": 3,
+            "winners": [
+              [
+                16,
+                18,
+                24
+              ]
+            ]
+          }
+        ],
+        "ceiling": 196,
+        "rows": 371
+      },
+      "by_nv": {
+        "any_even_branch": 183,
+        "any_value": 222,
+        "signatures": 13,
+        "unavoidable_misses": 149
+      },
+      "by_sites": {
+        "any_even_branch": 193,
+        "any_value": 284,
+        "signatures": 90,
+        "unavoidable_misses": 87
+      }
+    },
+    "L21": {
+      "above_band": {
+        "best": [
+          {
+            "hits": 115,
+            "size": 1,
+            "winners": [
+              [
+                24
+              ]
+            ]
+          },
+          {
+            "hits": 121,
+            "size": 2,
+            "winners": [
+              [
+                18,
+                24
+              ],
+              [
+                24,
+                26
+              ]
+            ]
+          },
+          {
+            "hits": 126,
+            "size": 3,
+            "winners": [
+              [
+                18,
+                24,
+                26
+              ]
+            ]
+          }
+        ],
+        "ceiling": 128,
+        "rows": 246
+      },
+      "all_rows": {
+        "best": [
+          {
+            "hits": 146,
+            "size": 1,
+            "winners": [
+              [
+                24
+              ]
+            ]
+          },
+          {
+            "hits": 155,
+            "size": 2,
+            "winners": [
+              [
+                18,
+                24
+              ],
+              [
+                24,
+                26
+              ]
+            ]
+          },
+          {
+            "hits": 163,
+            "size": 3,
+            "winners": [
+              [
+                18,
+                24,
+                26
+              ]
+            ]
+          }
+        ],
+        "ceiling": 174,
+        "rows": 313
+      },
+      "by_nv": {
+        "any_even_branch": 148,
+        "any_value": 174,
+        "signatures": 17,
+        "unavoidable_misses": 139
+      },
+      "by_sites": {
+        "any_even_branch": 169,
+        "any_value": 254,
+        "signatures": 117,
+        "unavoidable_misses": 59
+      }
+    },
+    "Xa": {
+      "above_band": {
+        "best": [
+          {
+            "hits": 41,
+            "size": 1,
+            "winners": [
+              [
+                24
+              ]
+            ]
+          },
+          {
+            "hits": 47,
+            "size": 2,
+            "winners": [
+              [
+                18,
+                24
+              ]
+            ]
+          },
+          {
+            "hits": 49,
+            "size": 3,
+            "winners": [
+              [
+                18,
+                24,
+                34
+              ]
+            ]
+          }
+        ],
+        "ceiling": 49,
+        "rows": 82
+      },
+      "all_rows": {
+        "best": [
+          {
+            "hits": 47,
+            "size": 1,
+            "winners": [
+              [
+                24
+              ]
+            ]
+          },
+          {
+            "hits": 54,
+            "size": 2,
+            "winners": [
+              [
+                18,
+                24
+              ]
+            ]
+          },
+          {
+            "hits": 56,
+            "size": 3,
+            "winners": [
+              [
+                18,
+                24,
+                28
+              ],
+              [
+                18,
+                24,
+                34
+              ]
+            ]
+          }
+        ],
+        "ceiling": 59,
+        "rows": 95
+      },
+      "by_nv": {
+        "any_even_branch": 55,
+        "any_value": 62,
+        "signatures": 14,
+        "unavoidable_misses": 33
+      },
+      "by_sites": {
+        "any_even_branch": 58,
+        "any_value": 80,
+        "signatures": 42,
+        "unavoidable_misses": 15
+      }
+    }
+  },
+  "refutation": {
+    "common": [
+      18
+    ],
+    "scope": "sampled",
+    "seeds": [
+      "V2CrAl",
+      "V2CrSn"
+    ],
+    "status": "REFUTED",
+    "witness": {
+      "formula": "V2CrIn",
+      "nv": 19,
+      "observed": 1.4251,
+      "predicted": 1
+    }
+  },
+  "scope": "sampled",
+  "transfer": {
+    "C1b": {
+      "all_rows": [
+        {
+          "alternative": 24,
+          "anchor": 18,
+          "field": "Y",
+          "op": ">=",
+          "threshold": 10
+        }
+      ],
+      "anchor": 18,
+      "folds": [
+        {
+          "axis": "X",
+          "baseline": 169,
+          "folds": [
+            {
+              "baseline": 35,
+              "gains": [],
+              "held_out": "Co",
+              "high": 35,
+              "hits": 35,
+              "losses": [],
+              "low": 35,
+              "rule": {
+                "alternative": 24,
+                "anchor": 18,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 9,
+              "test": 54,
+              "ties": 1
+            },
+            {
+              "baseline": 13,
+              "gains": [],
+              "held_out": "Cr",
+              "high": 13,
+              "hits": 13,
+              "losses": [],
+              "low": 13,
+              "rule": {
+                "alternative": 24,
+                "anchor": 18,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 8,
+              "test": 50,
+              "ties": 1
+            },
+            {
+              "baseline": 29,
+              "gains": [],
+              "held_out": "Fe",
+              "high": 29,
+              "hits": 29,
+              "losses": [],
+              "low": 29,
+              "rule": {
+                "alternative": 24,
+                "anchor": 18,
+                "field": "Nv",
+                "op": ">=",
+                "threshold": 24
+              },
+              "switched": 0,
+              "test": 54,
+              "ties": 1
+            },
+            {
+              "baseline": 21,
+              "gains": [],
+              "held_out": "Mn",
+              "high": 21,
+              "hits": 21,
+              "losses": [],
+              "low": 21,
+              "rule": {
+                "alternative": 24,
+                "anchor": 18,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 9,
+              "test": 54,
+              "ties": 1
+            },
+            {
+              "baseline": 30,
+              "gains": [
+                "NiNiSi",
+                "NiNiGe",
+                "NiNiSn"
+              ],
+              "held_out": "Ni",
+              "high": 33,
+              "hits": 33,
+              "losses": [],
+              "low": 33,
+              "rule": {
+                "alternative": 24,
+                "anchor": 18,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 9,
+              "test": 51,
+              "ties": 1
+            },
+            {
+              "baseline": 23,
+              "gains": [
+                "RhNiP",
+                "RhNiAs",
+                "RhNiSb"
+              ],
+              "held_out": "Rh",
+              "high": 26,
+              "hits": 26,
+              "losses": [],
+              "low": 26,
+              "rule": {
+                "alternative": 24,
+                "anchor": 18,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 9,
+              "test": 54,
+              "ties": 1
+            },
+            {
+              "baseline": 18,
+              "gains": [],
+              "held_out": "Ru",
+              "high": 18,
+              "hits": 18,
+              "losses": [],
+              "low": 18,
+              "rule": {
+                "alternative": 24,
+                "anchor": 18,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 9,
+              "test": 54,
+              "ties": 1
+            }
+          ],
+          "gains": 6,
+          "high": 175,
+          "hits": 175,
+          "losses": 0,
+          "low": 175,
+          "switched": 53,
+          "test": 371
+        },
+        {
+          "axis": "Y",
+          "baseline": 169,
+          "folds": [
+            {
+              "baseline": 40,
+              "gains": [],
+              "held_out": "Cr",
+              "high": 40,
+              "hits": 40,
+              "losses": [],
+              "low": 40,
+              "rule": {
+                "alternative": 24,
+                "anchor": 18,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 0,
+              "test": 63,
+              "ties": 1
+            },
+            {
+              "baseline": 30,
+              "gains": [],
+              "held_out": "Fe",
+              "high": 30,
+              "hits": 30,
+              "losses": [],
+              "low": 30,
+              "rule": {
+                "alternative": 24,
+                "anchor": 18,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 0,
+              "test": 61,
+              "ties": 1
+            },
+            {
+              "baseline": 35,
+              "gains": [],
+              "held_out": "Mn",
+              "high": 35,
+              "hits": 35,
+              "losses": [],
+              "low": 35,
+              "rule": {
+                "alternative": 24,
+                "anchor": 18,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 0,
+              "test": 62,
+              "ties": 1
+            },
+            {
+              "baseline": 1,
+              "gains": [],
+              "held_out": "Ni",
+              "high": 1,
+              "hits": 1,
+              "losses": [],
+              "low": 1,
+              "rule": {
+                "alternative": null,
+                "anchor": 18,
+                "field": "all",
+                "op": "",
+                "threshold": 0
+              },
+              "switched": 0,
+              "test": 62,
+              "ties": 1
+            },
+            {
+              "baseline": 26,
+              "gains": [],
+              "held_out": "Ti",
+              "high": 26,
+              "hits": 26,
+              "losses": [],
+              "low": 26,
+              "rule": {
+                "alternative": 24,
+                "anchor": 18,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 0,
+              "test": 60,
+              "ties": 1
+            },
+            {
+              "baseline": 37,
+              "gains": [],
+              "held_out": "V",
+              "high": 37,
+              "hits": 37,
+              "losses": [],
+              "low": 37,
+              "rule": {
+                "alternative": 24,
+                "anchor": 18,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 0,
+              "test": 63,
+              "ties": 1
+            }
+          ],
+          "gains": 0,
+          "high": 169,
+          "hits": 169,
+          "losses": 0,
+          "low": 169,
+          "switched": 0,
+          "test": 371
+        },
+        {
+          "axis": "Z",
+          "baseline": 169,
+          "folds": [
+            {
+              "baseline": 10,
+              "gains": [],
+              "held_out": "Al",
+              "high": 10,
+              "hits": 10,
+              "losses": [],
+              "low": 10,
+              "rule": {
+                "alternative": 24,
+                "anchor": 18,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 7,
+              "test": 40,
+              "ties": 1
+            },
+            {
+              "baseline": 27,
+              "gains": [
+                "RhNiAs"
+              ],
+              "held_out": "As",
+              "high": 28,
+              "hits": 28,
+              "losses": [],
+              "low": 28,
+              "rule": {
+                "alternative": 24,
+                "anchor": 18,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 7,
+              "test": 40,
+              "ties": 1
+            },
+            {
+              "baseline": 13,
+              "gains": [],
+              "held_out": "Ga",
+              "high": 13,
+              "hits": 13,
+              "losses": [],
+              "low": 13,
+              "rule": {
+                "alternative": 24,
+                "anchor": 18,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 6,
+              "test": 41,
+              "ties": 1
+            },
+            {
+              "baseline": 23,
+              "gains": [
+                "NiNiGe"
+              ],
+              "held_out": "Ge",
+              "high": 24,
+              "hits": 24,
+              "losses": [],
+              "low": 24,
+              "rule": {
+                "alternative": 24,
+                "anchor": 18,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 7,
+              "test": 42,
+              "ties": 1
+            },
+            {
+              "baseline": 11,
+              "gains": [],
+              "held_out": "In",
+              "high": 11,
+              "hits": 11,
+              "losses": [],
+              "low": 11,
+              "rule": {
+                "alternative": 24,
+                "anchor": 18,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 7,
+              "test": 42,
+              "ties": 1
+            },
+            {
+              "baseline": 25,
+              "gains": [
+                "RhNiP"
+              ],
+              "held_out": "P",
+              "high": 26,
+              "hits": 26,
+              "losses": [],
+              "low": 26,
+              "rule": {
+                "alternative": 24,
+                "anchor": 18,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 7,
+              "test": 41,
+              "ties": 1
+            },
+            {
+              "baseline": 22,
+              "gains": [
+                "RhNiSb"
+              ],
+              "held_out": "Sb",
+              "high": 23,
+              "hits": 23,
+              "losses": [],
+              "low": 23,
+              "rule": {
+                "alternative": 24,
+                "anchor": 18,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 7,
+              "test": 41,
+              "ties": 1
+            },
+            {
+              "baseline": 20,
+              "gains": [
+                "NiNiSi"
+              ],
+              "held_out": "Si",
+              "high": 21,
+              "hits": 21,
+              "losses": [],
+              "low": 21,
+              "rule": {
+                "alternative": 24,
+                "anchor": 18,
+                "field": "Nv",
+                "op": ">=",
+                "threshold": 24
+              },
+              "switched": 1,
+              "test": 42,
+              "ties": 1
+            },
+            {
+              "baseline": 18,
+              "gains": [
+                "NiNiSn"
+              ],
+              "held_out": "Sn",
+              "high": 19,
+              "hits": 19,
+              "losses": [],
+              "low": 19,
+              "rule": {
+                "alternative": 24,
+                "anchor": 18,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 7,
+              "test": 42,
+              "ties": 1
+            }
+          ],
+          "gains": 6,
+          "high": 175,
+          "hits": 175,
+          "losses": 0,
+          "low": 175,
+          "switched": 56,
+          "test": 371
+        }
+      ],
+      "zero_control": [
+        {
+          "axis": "X",
+          "baseline": 169,
+          "folds": [
+            {
+              "baseline": 35,
+              "gains": [
+                "CoNiSi",
+                "CoNiGe",
+                "CoNiSn"
+              ],
+              "held_out": "Co",
+              "high": 38,
+              "hits": 38,
+              "losses": [],
+              "low": 38,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 18,
+                "field": "Nv",
+                "op": ">=",
+                "threshold": 23
+              },
+              "switched": 6,
+              "test": 54,
+              "ties": 1
+            },
+            {
+              "baseline": 13,
+              "gains": [],
+              "held_out": "Cr",
+              "high": 13,
+              "hits": 13,
+              "losses": [],
+              "low": 13,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 18,
+                "field": "Nv",
+                "op": ">=",
+                "threshold": 23
+              },
+              "switched": 0,
+              "test": 50,
+              "ties": 1
+            },
+            {
+              "baseline": 29,
+              "gains": [
+                "FeNiP"
+              ],
+              "held_out": "Fe",
+              "high": 29,
+              "hits": 29,
+              "losses": [
+                "FeNiIn"
+              ],
+              "low": 29,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 18,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 9,
+              "test": 54,
+              "ties": 1
+            },
+            {
+              "baseline": 21,
+              "gains": [],
+              "held_out": "Mn",
+              "high": 21,
+              "hits": 21,
+              "losses": [],
+              "low": 21,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 18,
+                "field": "Nv",
+                "op": ">=",
+                "threshold": 23
+              },
+              "switched": 0,
+              "test": 54,
+              "ties": 1
+            },
+            {
+              "baseline": 30,
+              "gains": [
+                "NiNiAl",
+                "NiNiGa",
+                "NiNiIn",
+                "NiNiSi",
+                "NiNiGe",
+                "NiNiSn",
+                "NiNiP",
+                "NiNiAs",
+                "NiNiSb"
+              ],
+              "held_out": "Ni",
+              "high": 39,
+              "hits": 39,
+              "losses": [],
+              "low": 39,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 18,
+                "field": "Nv",
+                "op": ">=",
+                "threshold": 23
+              },
+              "switched": 10,
+              "test": 51,
+              "ties": 1
+            },
+            {
+              "baseline": 23,
+              "gains": [
+                "RhNiSi",
+                "RhNiGe",
+                "RhNiSn",
+                "RhNiP",
+                "RhNiAs",
+                "RhNiSb"
+              ],
+              "held_out": "Rh",
+              "high": 29,
+              "hits": 29,
+              "losses": [],
+              "low": 29,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 18,
+                "field": "Nv",
+                "op": ">=",
+                "threshold": 23
+              },
+              "switched": 6,
+              "test": 54,
+              "ties": 1
+            },
+            {
+              "baseline": 18,
+              "gains": [
+                "RuNiP",
+                "RuNiAs",
+                "RuNiSb"
+              ],
+              "held_out": "Ru",
+              "high": 21,
+              "hits": 21,
+              "losses": [],
+              "low": 21,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 18,
+                "field": "Nv",
+                "op": ">=",
+                "threshold": 23
+              },
+              "switched": 3,
+              "test": 54,
+              "ties": 1
+            }
+          ],
+          "gains": 22,
+          "high": 190,
+          "hits": 190,
+          "losses": 1,
+          "low": 190,
+          "switched": 34,
+          "test": 371
+        },
+        {
+          "axis": "Y",
+          "baseline": 169,
+          "folds": [
+            {
+              "baseline": 40,
+              "gains": [],
+              "held_out": "Cr",
+              "high": 40,
+              "hits": 40,
+              "losses": [],
+              "low": 40,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 18,
+                "field": "Nv",
+                "op": ">=",
+                "threshold": 23
+              },
+              "switched": 0,
+              "test": 63,
+              "ties": 1
+            },
+            {
+              "baseline": 30,
+              "gains": [],
+              "held_out": "Fe",
+              "high": 30,
+              "hits": 30,
+              "losses": [],
+              "low": 30,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 18,
+                "field": "Nv",
+                "op": ">=",
+                "threshold": 23
+              },
+              "switched": 1,
+              "test": 61,
+              "ties": 1
+            },
+            {
+              "baseline": 35,
+              "gains": [],
+              "held_out": "Mn",
+              "high": 35,
+              "hits": 35,
+              "losses": [],
+              "low": 35,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 18,
+                "field": "Nv",
+                "op": ">=",
+                "threshold": 23
+              },
+              "switched": 0,
+              "test": 62,
+              "ties": 1
+            },
+            {
+              "baseline": 1,
+              "gains": [],
+              "held_out": "Ni",
+              "high": 1,
+              "hits": 1,
+              "losses": [],
+              "low": 1,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 18,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 16
+              },
+              "switched": 0,
+              "test": 62,
+              "ties": 1
+            },
+            {
+              "baseline": 26,
+              "gains": [],
+              "held_out": "Ti",
+              "high": 26,
+              "hits": 26,
+              "losses": [],
+              "low": 26,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 18,
+                "field": "Nv",
+                "op": ">=",
+                "threshold": 23
+              },
+              "switched": 0,
+              "test": 60,
+              "ties": 1
+            },
+            {
+              "baseline": 37,
+              "gains": [],
+              "held_out": "V",
+              "high": 37,
+              "hits": 37,
+              "losses": [],
+              "low": 37,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 18,
+                "field": "Nv",
+                "op": ">=",
+                "threshold": 23
+              },
+              "switched": 0,
+              "test": 63,
+              "ties": 1
+            }
+          ],
+          "gains": 0,
+          "high": 169,
+          "hits": 169,
+          "losses": 0,
+          "low": 169,
+          "switched": 1,
+          "test": 371
+        },
+        {
+          "axis": "Z",
+          "baseline": 169,
+          "folds": [
+            {
+              "baseline": 10,
+              "gains": [
+                "NiNiAl"
+              ],
+              "held_out": "Al",
+              "high": 11,
+              "hits": 11,
+              "losses": [],
+              "low": 11,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 18,
+                "field": "Nv",
+                "op": ">=",
+                "threshold": 23
+              },
+              "switched": 1,
+              "test": 40,
+              "ties": 1
+            },
+            {
+              "baseline": 27,
+              "gains": [
+                "RuNiAs",
+                "RhNiAs",
+                "NiNiAs"
+              ],
+              "held_out": "As",
+              "high": 30,
+              "hits": 30,
+              "losses": [],
+              "low": 30,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 18,
+                "field": "Nv",
+                "op": ">=",
+                "threshold": 23
+              },
+              "switched": 5,
+              "test": 40,
+              "ties": 1
+            },
+            {
+              "baseline": 13,
+              "gains": [
+                "NiNiGa"
+              ],
+              "held_out": "Ga",
+              "high": 14,
+              "hits": 14,
+              "losses": [],
+              "low": 14,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 18,
+                "field": "Nv",
+                "op": ">=",
+                "threshold": 23
+              },
+              "switched": 1,
+              "test": 41,
+              "ties": 1
+            },
+            {
+              "baseline": 23,
+              "gains": [
+                "CoNiGe",
+                "RhNiGe",
+                "NiNiGe"
+              ],
+              "held_out": "Ge",
+              "high": 26,
+              "hits": 26,
+              "losses": [],
+              "low": 26,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 18,
+                "field": "Nv",
+                "op": ">=",
+                "threshold": 23
+              },
+              "switched": 3,
+              "test": 42,
+              "ties": 1
+            },
+            {
+              "baseline": 11,
+              "gains": [
+                "NiNiIn"
+              ],
+              "held_out": "In",
+              "high": 11,
+              "hits": 11,
+              "losses": [
+                "FeNiIn"
+              ],
+              "low": 11,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 18,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 7,
+              "test": 42,
+              "ties": 1
+            },
+            {
+              "baseline": 25,
+              "gains": [
+                "FeNiP",
+                "RuNiP",
+                "RhNiP",
+                "NiNiP"
+              ],
+              "held_out": "P",
+              "high": 29,
+              "hits": 29,
+              "losses": [],
+              "low": 29,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 18,
+                "field": "Nv",
+                "op": ">=",
+                "threshold": 23
+              },
+              "switched": 6,
+              "test": 41,
+              "ties": 1
+            },
+            {
+              "baseline": 22,
+              "gains": [
+                "RuNiSb",
+                "RhNiSb",
+                "NiNiSb"
+              ],
+              "held_out": "Sb",
+              "high": 25,
+              "hits": 25,
+              "losses": [],
+              "low": 25,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 18,
+                "field": "Nv",
+                "op": ">=",
+                "threshold": 23
+              },
+              "switched": 5,
+              "test": 41,
+              "ties": 1
+            },
+            {
+              "baseline": 20,
+              "gains": [
+                "CoNiSi",
+                "RhNiSi",
+                "NiNiSi"
+              ],
+              "held_out": "Si",
+              "high": 23,
+              "hits": 23,
+              "losses": [],
+              "low": 23,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 18,
+                "field": "Nv",
+                "op": ">=",
+                "threshold": 23
+              },
+              "switched": 3,
+              "test": 42,
+              "ties": 1
+            },
+            {
+              "baseline": 18,
+              "gains": [
+                "CoNiSn",
+                "RhNiSn",
+                "NiNiSn"
+              ],
+              "held_out": "Sn",
+              "high": 21,
+              "hits": 21,
+              "losses": [],
+              "low": 21,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 18,
+                "field": "Nv",
+                "op": ">=",
+                "threshold": 23
+              },
+              "switched": 3,
+              "test": 42,
+              "ties": 1
+            }
+          ],
+          "gains": 22,
+          "high": 190,
+          "hits": 190,
+          "losses": 1,
+          "low": 190,
+          "switched": 34,
+          "test": 371
+        }
+      ]
+    },
+    "L21": {
+      "all_rows": [
+        {
+          "alternative": 18,
+          "anchor": 24,
+          "field": "X",
+          "op": "<=",
+          "threshold": 5
+        }
+      ],
+      "anchor": 24,
+      "folds": [
+        {
+          "axis": "X",
+          "baseline": 146,
+          "folds": [
+            {
+              "baseline": 24,
+              "gains": [],
+              "held_out": "Co",
+              "high": 24,
+              "hits": 24,
+              "losses": [],
+              "low": 24,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "X",
+                "op": "<=",
+                "threshold": 5
+              },
+              "switched": 0,
+              "test": 34,
+              "ties": 1
+            },
+            {
+              "baseline": 34,
+              "gains": [],
+              "held_out": "Cr",
+              "high": 34,
+              "hits": 34,
+              "losses": [],
+              "low": 34,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "X",
+                "op": "<=",
+                "threshold": 5
+              },
+              "switched": 0,
+              "test": 61,
+              "ties": 1
+            },
+            {
+              "baseline": 28,
+              "gains": [],
+              "held_out": "Fe",
+              "high": 28,
+              "hits": 28,
+              "losses": [],
+              "low": 28,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "X",
+                "op": "<=",
+                "threshold": 5
+              },
+              "switched": 0,
+              "test": 42,
+              "ties": 1
+            },
+            {
+              "baseline": 27,
+              "gains": [],
+              "held_out": "Mn",
+              "high": 27,
+              "hits": 27,
+              "losses": [],
+              "low": 27,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "X",
+                "op": "<=",
+                "threshold": 5
+              },
+              "switched": 0,
+              "test": 44,
+              "ties": 1
+            },
+            {
+              "baseline": 0,
+              "gains": [],
+              "held_out": "Ni",
+              "high": 0,
+              "hits": 0,
+              "losses": [],
+              "low": 0,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "X",
+                "op": "<=",
+                "threshold": 5
+              },
+              "switched": 0,
+              "test": 29,
+              "ties": 1
+            },
+            {
+              "baseline": 6,
+              "gains": [],
+              "held_out": "Rh",
+              "high": 6,
+              "hits": 6,
+              "losses": [],
+              "low": 6,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "X",
+                "op": "<=",
+                "threshold": 5
+              },
+              "switched": 0,
+              "test": 20,
+              "ties": 1
+            },
+            {
+              "baseline": 27,
+              "gains": [],
+              "held_out": "Ru",
+              "high": 27,
+              "hits": 27,
+              "losses": [],
+              "low": 27,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "X",
+                "op": "<=",
+                "threshold": 5
+              },
+              "switched": 0,
+              "test": 63,
+              "ties": 1
+            },
+            {
+              "baseline": 0,
+              "gains": [],
+              "held_out": "V",
+              "high": 0,
+              "hits": 0,
+              "losses": [],
+              "low": 0,
+              "rule": {
+                "alternative": 28,
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 0,
+              "test": 20,
+              "ties": 1
+            }
+          ],
+          "gains": 0,
+          "high": 146,
+          "hits": 146,
+          "losses": 0,
+          "low": 146,
+          "switched": 0,
+          "test": 313
+        },
+        {
+          "axis": "Y",
+          "baseline": 146,
+          "folds": [
+            {
+              "baseline": 0,
+              "gains": [],
+              "held_out": "Co",
+              "high": 0,
+              "hits": 0,
+              "losses": [],
+              "low": 0,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "X",
+                "op": "<=",
+                "threshold": 5
+              },
+              "switched": 1,
+              "test": 31,
+              "ties": 1
+            },
+            {
+              "baseline": 29,
+              "gains": [],
+              "held_out": "Cr",
+              "high": 29,
+              "hits": 29,
+              "losses": [],
+              "low": 29,
+              "rule": {
+                "alternative": 28,
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 4,
+              "test": 41,
+              "ties": 1
+            },
+            {
+              "baseline": 10,
+              "gains": [],
+              "held_out": "Fe",
+              "high": 10,
+              "hits": 10,
+              "losses": [],
+              "low": 10,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "X",
+                "op": "<=",
+                "threshold": 5
+              },
+              "switched": 3,
+              "test": 42,
+              "ties": 1
+            },
+            {
+              "baseline": 20,
+              "gains": [],
+              "held_out": "Mn",
+              "high": 20,
+              "hits": 20,
+              "losses": [],
+              "low": 20,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "X",
+                "op": "<=",
+                "threshold": 5
+              },
+              "switched": 4,
+              "test": 35,
+              "ties": 1
+            },
+            {
+              "baseline": 0,
+              "gains": [],
+              "held_out": "Ni",
+              "high": 0,
+              "hits": 0,
+              "losses": [],
+              "low": 0,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "X",
+                "op": "<=",
+                "threshold": 5
+              },
+              "switched": 0,
+              "test": 21,
+              "ties": 1
+            },
+            {
+              "baseline": 38,
+              "gains": [],
+              "held_out": "Sc",
+              "high": 38,
+              "hits": 38,
+              "losses": [],
+              "low": 38,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "X",
+                "op": "<=",
+                "threshold": 5
+              },
+              "switched": 1,
+              "test": 55,
+              "ties": 1
+            },
+            {
+              "baseline": 26,
+              "gains": [],
+              "held_out": "Ti",
+              "high": 26,
+              "hits": 26,
+              "losses": [],
+              "low": 26,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "X",
+                "op": "<=",
+                "threshold": 5
+              },
+              "switched": 4,
+              "test": 47,
+              "ties": 1
+            },
+            {
+              "baseline": 23,
+              "gains": [],
+              "held_out": "V",
+              "high": 23,
+              "hits": 23,
+              "losses": [],
+              "low": 23,
+              "rule": {
+                "alternative": 26,
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 4,
+              "test": 41,
+              "ties": 1
+            }
+          ],
+          "gains": 0,
+          "high": 146,
+          "hits": 146,
+          "losses": 0,
+          "low": 146,
+          "switched": 21,
+          "test": 313
+        },
+        {
+          "axis": "Z",
+          "baseline": 146,
+          "folds": [
+            {
+              "baseline": 16,
+              "gains": [
+                "Ni2VAl"
+              ],
+              "held_out": "Al",
+              "high": 17,
+              "hits": 17,
+              "losses": [],
+              "low": 17,
+              "rule": {
+                "alternative": 28,
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 4,
+              "test": 40,
+              "ties": 1
+            },
+            {
+              "baseline": 16,
+              "gains": [],
+              "held_out": "As",
+              "high": 16,
+              "hits": 16,
+              "losses": [],
+              "low": 16,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "X",
+                "op": "<=",
+                "threshold": 5
+              },
+              "switched": 0,
+              "test": 23,
+              "ties": 1
+            },
+            {
+              "baseline": 20,
+              "gains": [
+                "V2VGa"
+              ],
+              "held_out": "Ga",
+              "high": 21,
+              "hits": 21,
+              "losses": [],
+              "low": 21,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "X",
+                "op": "<=",
+                "threshold": 5
+              },
+              "switched": 2,
+              "test": 43,
+              "ties": 1
+            },
+            {
+              "baseline": 16,
+              "gains": [],
+              "held_out": "Ge",
+              "high": 16,
+              "hits": 16,
+              "losses": [],
+              "low": 16,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "X",
+                "op": "<=",
+                "threshold": 5
+              },
+              "switched": 1,
+              "test": 30,
+              "ties": 1
+            },
+            {
+              "baseline": 13,
+              "gains": [
+                "V2VIn"
+              ],
+              "held_out": "In",
+              "high": 14,
+              "hits": 14,
+              "losses": [],
+              "low": 14,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "X",
+                "op": "<=",
+                "threshold": 5
+              },
+              "switched": 6,
+              "test": 50,
+              "ties": 1
+            },
+            {
+              "baseline": 14,
+              "gains": [],
+              "held_out": "P",
+              "high": 14,
+              "hits": 14,
+              "losses": [],
+              "low": 14,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "X",
+                "op": "<=",
+                "threshold": 5
+              },
+              "switched": 0,
+              "test": 26,
+              "ties": 1
+            },
+            {
+              "baseline": 15,
+              "gains": [
+                "V2VSb"
+              ],
+              "held_out": "Sb",
+              "high": 16,
+              "hits": 16,
+              "losses": [],
+              "low": 16,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "X",
+                "op": "<=",
+                "threshold": 5
+              },
+              "switched": 4,
+              "test": 31,
+              "ties": 1
+            },
+            {
+              "baseline": 19,
+              "gains": [],
+              "held_out": "Si",
+              "high": 19,
+              "hits": 19,
+              "losses": [],
+              "low": 19,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "X",
+                "op": "<=",
+                "threshold": 5
+              },
+              "switched": 1,
+              "test": 33,
+              "ties": 1
+            },
+            {
+              "baseline": 17,
+              "gains": [
+                "V2CrSn"
+              ],
+              "held_out": "Sn",
+              "high": 18,
+              "hits": 18,
+              "losses": [],
+              "low": 18,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "X",
+                "op": "<=",
+                "threshold": 5
+              },
+              "switched": 2,
+              "test": 37,
+              "ties": 1
+            }
+          ],
+          "gains": 5,
+          "high": 151,
+          "hits": 151,
+          "losses": 0,
+          "low": 151,
+          "switched": 20,
+          "test": 313
+        }
+      ],
+      "zero_control": [
+        {
+          "axis": "X",
+          "baseline": 146,
+          "folds": [
+            {
+              "baseline": 24,
+              "gains": [],
+              "held_out": "Co",
+              "high": 24,
+              "hits": 24,
+              "losses": [],
+              "low": 24,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 0,
+              "test": 34,
+              "ties": 1
+            },
+            {
+              "baseline": 34,
+              "gains": [],
+              "held_out": "Cr",
+              "high": 34,
+              "hits": 34,
+              "losses": [],
+              "low": 34,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 0,
+              "test": 61,
+              "ties": 1
+            },
+            {
+              "baseline": 28,
+              "gains": [],
+              "held_out": "Fe",
+              "high": 28,
+              "hits": 28,
+              "losses": [],
+              "low": 28,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 0,
+              "test": 42,
+              "ties": 1
+            },
+            {
+              "baseline": 27,
+              "gains": [],
+              "held_out": "Mn",
+              "high": 27,
+              "hits": 27,
+              "losses": [],
+              "low": 27,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 0,
+              "test": 44,
+              "ties": 1
+            },
+            {
+              "baseline": 0,
+              "gains": [],
+              "held_out": "Ni",
+              "high": 0,
+              "hits": 0,
+              "losses": [],
+              "low": 0,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 0,
+              "test": 29,
+              "ties": 1
+            },
+            {
+              "baseline": 6,
+              "gains": [],
+              "held_out": "Rh",
+              "high": 6,
+              "hits": 6,
+              "losses": [],
+              "low": 6,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 0,
+              "test": 20,
+              "ties": 1
+            },
+            {
+              "baseline": 27,
+              "gains": [],
+              "held_out": "Ru",
+              "high": 27,
+              "hits": 27,
+              "losses": [],
+              "low": 27,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 0,
+              "test": 63,
+              "ties": 1
+            },
+            {
+              "baseline": 0,
+              "gains": [],
+              "held_out": "V",
+              "high": 0,
+              "hits": 0,
+              "losses": [],
+              "low": 0,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 0,
+              "test": 20,
+              "ties": 1
+            }
+          ],
+          "gains": 0,
+          "high": 146,
+          "hits": 146,
+          "losses": 0,
+          "low": 146,
+          "switched": 0,
+          "test": 313
+        },
+        {
+          "axis": "Y",
+          "baseline": 146,
+          "folds": [
+            {
+              "baseline": 0,
+              "gains": [],
+              "held_out": "Co",
+              "high": 0,
+              "hits": 0,
+              "losses": [],
+              "low": 0,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 0,
+              "test": 31,
+              "ties": 1
+            },
+            {
+              "baseline": 29,
+              "gains": [],
+              "held_out": "Cr",
+              "high": 29,
+              "hits": 29,
+              "losses": [],
+              "low": 29,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 4,
+              "test": 41,
+              "ties": 1
+            },
+            {
+              "baseline": 10,
+              "gains": [],
+              "held_out": "Fe",
+              "high": 10,
+              "hits": 10,
+              "losses": [],
+              "low": 10,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 3,
+              "test": 42,
+              "ties": 1
+            },
+            {
+              "baseline": 20,
+              "gains": [],
+              "held_out": "Mn",
+              "high": 20,
+              "hits": 20,
+              "losses": [],
+              "low": 20,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 5,
+              "test": 35,
+              "ties": 1
+            },
+            {
+              "baseline": 0,
+              "gains": [],
+              "held_out": "Ni",
+              "high": 0,
+              "hits": 0,
+              "losses": [],
+              "low": 0,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 0,
+              "test": 21,
+              "ties": 1
+            },
+            {
+              "baseline": 38,
+              "gains": [
+                "Ni2ScAl",
+                "Ni2ScGa",
+                "Ni2ScIn",
+                "Ni2ScSi",
+                "Ni2ScGe",
+                "Ni2ScSn",
+                "Ni2ScSb"
+              ],
+              "held_out": "Sc",
+              "high": 45,
+              "hits": 45,
+              "losses": [],
+              "low": 45,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 7,
+              "test": 55,
+              "ties": 1
+            },
+            {
+              "baseline": 26,
+              "gains": [
+                "Ni2TiAl",
+                "Ni2TiGa",
+                "Ni2TiIn",
+                "Ni2TiSi",
+                "Ni2TiSn",
+                "Ni2TiSb"
+              ],
+              "held_out": "Ti",
+              "high": 32,
+              "hits": 32,
+              "losses": [],
+              "low": 32,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 6,
+              "test": 47,
+              "ties": 1
+            },
+            {
+              "baseline": 23,
+              "gains": [
+                "Ni2VAl",
+                "Ni2VGa",
+                "Ni2VIn"
+              ],
+              "held_out": "V",
+              "high": 26,
+              "hits": 26,
+              "losses": [],
+              "low": 26,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 4,
+              "test": 41,
+              "ties": 1
+            }
+          ],
+          "gains": 16,
+          "high": 162,
+          "hits": 162,
+          "losses": 0,
+          "low": 162,
+          "switched": 29,
+          "test": 313
+        },
+        {
+          "axis": "Z",
+          "baseline": 146,
+          "folds": [
+            {
+              "baseline": 16,
+              "gains": [
+                "Ni2ScAl",
+                "Ni2TiAl",
+                "Ni2VAl"
+              ],
+              "held_out": "Al",
+              "high": 19,
+              "hits": 19,
+              "losses": [],
+              "low": 19,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 4,
+              "test": 40,
+              "ties": 1
+            },
+            {
+              "baseline": 16,
+              "gains": [],
+              "held_out": "As",
+              "high": 16,
+              "hits": 16,
+              "losses": [],
+              "low": 16,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 0,
+              "test": 23,
+              "ties": 1
+            },
+            {
+              "baseline": 20,
+              "gains": [
+                "Ni2ScGa",
+                "Ni2TiGa",
+                "Ni2VGa"
+              ],
+              "held_out": "Ga",
+              "high": 23,
+              "hits": 23,
+              "losses": [],
+              "low": 23,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 4,
+              "test": 43,
+              "ties": 1
+            },
+            {
+              "baseline": 16,
+              "gains": [
+                "Ni2ScGe"
+              ],
+              "held_out": "Ge",
+              "high": 17,
+              "hits": 17,
+              "losses": [],
+              "low": 17,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 2,
+              "test": 30,
+              "ties": 1
+            },
+            {
+              "baseline": 13,
+              "gains": [
+                "Ni2ScIn",
+                "Ni2TiIn",
+                "Ni2VIn"
+              ],
+              "held_out": "In",
+              "high": 16,
+              "hits": 16,
+              "losses": [],
+              "low": 16,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 6,
+              "test": 50,
+              "ties": 1
+            },
+            {
+              "baseline": 14,
+              "gains": [],
+              "held_out": "P",
+              "high": 14,
+              "hits": 14,
+              "losses": [],
+              "low": 14,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 0,
+              "test": 26,
+              "ties": 1
+            },
+            {
+              "baseline": 15,
+              "gains": [
+                "Ni2ScSb",
+                "Ni2TiSb"
+              ],
+              "held_out": "Sb",
+              "high": 17,
+              "hits": 17,
+              "losses": [],
+              "low": 17,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 4,
+              "test": 31,
+              "ties": 1
+            },
+            {
+              "baseline": 19,
+              "gains": [
+                "Ni2ScSi",
+                "Ni2TiSi"
+              ],
+              "held_out": "Si",
+              "high": 21,
+              "hits": 21,
+              "losses": [],
+              "low": 21,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 3,
+              "test": 33,
+              "ties": 1
+            },
+            {
+              "baseline": 17,
+              "gains": [
+                "Ni2ScSn",
+                "Ni2TiSn"
+              ],
+              "held_out": "Sn",
+              "high": 19,
+              "hits": 19,
+              "losses": [],
+              "low": 19,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "X",
+                "op": ">=",
+                "threshold": 10
+              },
+              "switched": 6,
+              "test": 37,
+              "ties": 1
+            }
+          ],
+          "gains": 16,
+          "high": 162,
+          "hits": 162,
+          "losses": 0,
+          "low": 162,
+          "switched": 29,
+          "test": 313
+        }
+      ]
+    },
+    "Xa": {
+      "all_rows": [
+        {
+          "alternative": 18,
+          "anchor": 24,
+          "field": "Nv",
+          "op": "<=",
+          "threshold": 20
+        }
+      ],
+      "anchor": 24,
+      "folds": [
+        {
+          "axis": "X",
+          "baseline": 47,
+          "folds": [
+            {
+              "baseline": 0,
+              "gains": [],
+              "held_out": "Co",
+              "high": 0,
+              "hits": 0,
+              "losses": [],
+              "low": 0,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 0,
+              "test": 1,
+              "ties": 1
+            },
+            {
+              "baseline": 20,
+              "gains": [],
+              "held_out": "Cr",
+              "high": 20,
+              "hits": 20,
+              "losses": [],
+              "low": 20,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 0,
+              "test": 35,
+              "ties": 1
+            },
+            {
+              "baseline": 6,
+              "gains": [],
+              "held_out": "Fe",
+              "high": 6,
+              "hits": 6,
+              "losses": [],
+              "low": 6,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 0,
+              "test": 12,
+              "ties": 1
+            },
+            {
+              "baseline": 15,
+              "gains": [],
+              "held_out": "Mn",
+              "high": 15,
+              "hits": 15,
+              "losses": [],
+              "low": 15,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 0,
+              "test": 27,
+              "ties": 1
+            },
+            {
+              "baseline": 0,
+              "gains": [
+                "Ti2CrSn",
+                "Ti2CrSb",
+                "Ti2MnSn",
+                "Ti2CoIn"
+              ],
+              "held_out": "Ti",
+              "high": 4,
+              "hits": 4,
+              "losses": [],
+              "low": 1,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 4,
+              "test": 4,
+              "ties": 2
+            },
+            {
+              "baseline": 6,
+              "gains": [
+                "V2CrGe",
+                "V2MnAl",
+                "V2MnGa"
+              ],
+              "held_out": "V",
+              "high": 9,
+              "hits": 9,
+              "losses": [],
+              "low": 6,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 6,
+              "test": 16,
+              "ties": 2
+            }
+          ],
+          "gains": 7,
+          "high": 54,
+          "hits": 54,
+          "losses": 0,
+          "low": 48,
+          "switched": 10,
+          "test": 95
+        },
+        {
+          "axis": "Y",
+          "baseline": 47,
+          "folds": [
+            {
+              "baseline": 18,
+              "gains": [
+                "Ti2CoIn"
+              ],
+              "held_out": "Co",
+              "high": 19,
+              "hits": 19,
+              "losses": [],
+              "low": 19,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 1,
+              "test": 26,
+              "ties": 1
+            },
+            {
+              "baseline": 1,
+              "gains": [
+                "Ti2CrSn",
+                "Ti2CrSb",
+                "V2CrGe"
+              ],
+              "held_out": "Cr",
+              "high": 4,
+              "hits": 4,
+              "losses": [],
+              "low": 4,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 5,
+              "test": 6,
+              "ties": 1
+            },
+            {
+              "baseline": 0,
+              "gains": [],
+              "held_out": "Cu",
+              "high": 0,
+              "hits": 0,
+              "losses": [],
+              "low": 0,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 0,
+              "test": 10,
+              "ties": 1
+            },
+            {
+              "baseline": 20,
+              "gains": [],
+              "held_out": "Fe",
+              "high": 20,
+              "hits": 20,
+              "losses": [],
+              "low": 20,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 0,
+              "test": 22,
+              "ties": 1
+            },
+            {
+              "baseline": 4,
+              "gains": [
+                "Ti2MnSn",
+                "V2MnAl",
+                "V2MnGa"
+              ],
+              "held_out": "Mn",
+              "high": 7,
+              "hits": 7,
+              "losses": [],
+              "low": 7,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 4,
+              "test": 12,
+              "ties": 1
+            },
+            {
+              "baseline": 4,
+              "gains": [],
+              "held_out": "Ni",
+              "high": 4,
+              "hits": 4,
+              "losses": [],
+              "low": 4,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 0,
+              "test": 15,
+              "ties": 1
+            },
+            {
+              "baseline": 0,
+              "gains": [],
+              "held_out": "Zn",
+              "high": 0,
+              "hits": 0,
+              "losses": [],
+              "low": 0,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 0,
+              "test": 4,
+              "ties": 1
+            }
+          ],
+          "gains": 7,
+          "high": 54,
+          "hits": 54,
+          "losses": 0,
+          "low": 54,
+          "switched": 10,
+          "test": 95
+        },
+        {
+          "axis": "Z",
+          "baseline": 47,
+          "folds": [
+            {
+              "baseline": 7,
+              "gains": [
+                "V2MnAl"
+              ],
+              "held_out": "Al",
+              "high": 8,
+              "hits": 8,
+              "losses": [],
+              "low": 8,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 1,
+              "test": 15,
+              "ties": 1
+            },
+            {
+              "baseline": 4,
+              "gains": [],
+              "held_out": "As",
+              "high": 4,
+              "hits": 4,
+              "losses": [],
+              "low": 4,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 0,
+              "test": 4,
+              "ties": 1
+            },
+            {
+              "baseline": 7,
+              "gains": [
+                "V2MnGa"
+              ],
+              "held_out": "Ga",
+              "high": 8,
+              "hits": 8,
+              "losses": [],
+              "low": 8,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 1,
+              "test": 14,
+              "ties": 1
+            },
+            {
+              "baseline": 4,
+              "gains": [
+                "V2CrGe"
+              ],
+              "held_out": "Ge",
+              "high": 5,
+              "hits": 5,
+              "losses": [],
+              "low": 5,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 1,
+              "test": 8,
+              "ties": 1
+            },
+            {
+              "baseline": 5,
+              "gains": [
+                "Ti2CoIn"
+              ],
+              "held_out": "In",
+              "high": 6,
+              "hits": 6,
+              "losses": [],
+              "low": 6,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 2,
+              "test": 16,
+              "ties": 1
+            },
+            {
+              "baseline": 4,
+              "gains": [],
+              "held_out": "P",
+              "high": 4,
+              "hits": 4,
+              "losses": [],
+              "low": 4,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 0,
+              "test": 6,
+              "ties": 1
+            },
+            {
+              "baseline": 6,
+              "gains": [
+                "Ti2CrSb"
+              ],
+              "held_out": "Sb",
+              "high": 7,
+              "hits": 7,
+              "losses": [],
+              "low": 7,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 1,
+              "test": 9,
+              "ties": 1
+            },
+            {
+              "baseline": 6,
+              "gains": [],
+              "held_out": "Si",
+              "high": 6,
+              "hits": 6,
+              "losses": [],
+              "low": 6,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 1,
+              "test": 10,
+              "ties": 1
+            },
+            {
+              "baseline": 4,
+              "gains": [
+                "Ti2CrSn",
+                "Ti2MnSn"
+              ],
+              "held_out": "Sn",
+              "high": 6,
+              "hits": 6,
+              "losses": [],
+              "low": 6,
+              "rule": {
+                "alternative": 18,
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 3,
+              "test": 13,
+              "ties": 1
+            }
+          ],
+          "gains": 7,
+          "high": 54,
+          "hits": 54,
+          "losses": 0,
+          "low": 54,
+          "switched": 10,
+          "test": 95
+        }
+      ],
+      "zero_control": [
+        {
+          "axis": "X",
+          "baseline": 47,
+          "folds": [
+            {
+              "baseline": 0,
+              "gains": [],
+              "held_out": "Co",
+              "high": 0,
+              "hits": 0,
+              "losses": [],
+              "low": 0,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 11
+              },
+              "switched": 0,
+              "test": 1,
+              "ties": 1
+            },
+            {
+              "baseline": 20,
+              "gains": [],
+              "held_out": "Cr",
+              "high": 20,
+              "hits": 20,
+              "losses": [],
+              "low": 20,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 0,
+              "test": 35,
+              "ties": 1
+            },
+            {
+              "baseline": 6,
+              "gains": [],
+              "held_out": "Fe",
+              "high": 6,
+              "hits": 6,
+              "losses": [],
+              "low": 6,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 11
+              },
+              "switched": 0,
+              "test": 12,
+              "ties": 1
+            },
+            {
+              "baseline": 15,
+              "gains": [],
+              "held_out": "Mn",
+              "high": 15,
+              "hits": 15,
+              "losses": [],
+              "low": 15,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 11
+              },
+              "switched": 3,
+              "test": 27,
+              "ties": 1
+            },
+            {
+              "baseline": 0,
+              "gains": [],
+              "held_out": "Ti",
+              "high": 0,
+              "hits": 0,
+              "losses": [],
+              "low": 0,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 11
+              },
+              "switched": 0,
+              "test": 4,
+              "ties": 1
+            },
+            {
+              "baseline": 6,
+              "gains": [],
+              "held_out": "V",
+              "high": 6,
+              "hits": 6,
+              "losses": [],
+              "low": 6,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 11
+              },
+              "switched": 0,
+              "test": 16,
+              "ties": 1
+            }
+          ],
+          "gains": 0,
+          "high": 47,
+          "hits": 47,
+          "losses": 0,
+          "low": 47,
+          "switched": 3,
+          "test": 95
+        },
+        {
+          "axis": "Y",
+          "baseline": 47,
+          "folds": [
+            {
+              "baseline": 18,
+              "gains": [],
+              "held_out": "Co",
+              "high": 18,
+              "hits": 18,
+              "losses": [],
+              "low": 18,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 11
+              },
+              "switched": 0,
+              "test": 26,
+              "ties": 1
+            },
+            {
+              "baseline": 1,
+              "gains": [],
+              "held_out": "Cr",
+              "high": 1,
+              "hits": 1,
+              "losses": [],
+              "low": 1,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 11
+              },
+              "switched": 0,
+              "test": 6,
+              "ties": 1
+            },
+            {
+              "baseline": 0,
+              "gains": [],
+              "held_out": "Cu",
+              "high": 0,
+              "hits": 0,
+              "losses": [],
+              "low": 0,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 12
+              },
+              "switched": 0,
+              "test": 10,
+              "ties": 1
+            },
+            {
+              "baseline": 20,
+              "gains": [],
+              "held_out": "Fe",
+              "high": 20,
+              "hits": 20,
+              "losses": [],
+              "low": 20,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 11
+              },
+              "switched": 0,
+              "test": 22,
+              "ties": 1
+            },
+            {
+              "baseline": 4,
+              "gains": [],
+              "held_out": "Mn",
+              "high": 4,
+              "hits": 4,
+              "losses": [],
+              "low": 4,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 11
+              },
+              "switched": 0,
+              "test": 12,
+              "ties": 1
+            },
+            {
+              "baseline": 4,
+              "gains": [],
+              "held_out": "Ni",
+              "high": 4,
+              "hits": 4,
+              "losses": [],
+              "low": 4,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 11
+              },
+              "switched": 0,
+              "test": 15,
+              "ties": 1
+            },
+            {
+              "baseline": 0,
+              "gains": [],
+              "held_out": "Zn",
+              "high": 0,
+              "hits": 0,
+              "losses": [],
+              "low": 0,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Nv",
+                "op": "<=",
+                "threshold": 20
+              },
+              "switched": 0,
+              "test": 4,
+              "ties": 1
+            }
+          ],
+          "gains": 0,
+          "high": 47,
+          "hits": 47,
+          "losses": 0,
+          "low": 47,
+          "switched": 0,
+          "test": 95
+        },
+        {
+          "axis": "Z",
+          "baseline": 47,
+          "folds": [
+            {
+              "baseline": 7,
+              "gains": [],
+              "held_out": "Al",
+              "high": 7,
+              "hits": 7,
+              "losses": [],
+              "low": 7,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 11
+              },
+              "switched": 3,
+              "test": 15,
+              "ties": 1
+            },
+            {
+              "baseline": 4,
+              "gains": [],
+              "held_out": "As",
+              "high": 4,
+              "hits": 4,
+              "losses": [],
+              "low": 4,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 11
+              },
+              "switched": 0,
+              "test": 4,
+              "ties": 1
+            },
+            {
+              "baseline": 7,
+              "gains": [
+                "Cr2ZnGa"
+              ],
+              "held_out": "Ga",
+              "high": 8,
+              "hits": 8,
+              "losses": [],
+              "low": 8,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 11
+              },
+              "switched": 3,
+              "test": 14,
+              "ties": 1
+            },
+            {
+              "baseline": 4,
+              "gains": [],
+              "held_out": "Ge",
+              "high": 4,
+              "hits": 4,
+              "losses": [],
+              "low": 4,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 11
+              },
+              "switched": 1,
+              "test": 8,
+              "ties": 1
+            },
+            {
+              "baseline": 5,
+              "gains": [
+                "Cr2ZnIn"
+              ],
+              "held_out": "In",
+              "high": 6,
+              "hits": 6,
+              "losses": [],
+              "low": 6,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 12
+              },
+              "switched": 1,
+              "test": 16,
+              "ties": 1
+            },
+            {
+              "baseline": 4,
+              "gains": [],
+              "held_out": "P",
+              "high": 4,
+              "hits": 4,
+              "losses": [],
+              "low": 4,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 11
+              },
+              "switched": 0,
+              "test": 6,
+              "ties": 1
+            },
+            {
+              "baseline": 6,
+              "gains": [],
+              "held_out": "Sb",
+              "high": 6,
+              "hits": 6,
+              "losses": [],
+              "low": 6,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 11
+              },
+              "switched": 1,
+              "test": 9,
+              "ties": 1
+            },
+            {
+              "baseline": 6,
+              "gains": [],
+              "held_out": "Si",
+              "high": 6,
+              "hits": 6,
+              "losses": [],
+              "low": 6,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 11
+              },
+              "switched": 1,
+              "test": 10,
+              "ties": 1
+            },
+            {
+              "baseline": 4,
+              "gains": [
+                "Cr2ZnSn"
+              ],
+              "held_out": "Sn",
+              "high": 5,
+              "hits": 5,
+              "losses": [],
+              "low": 5,
+              "rule": {
+                "alternative": "zero",
+                "anchor": 24,
+                "field": "Y",
+                "op": ">=",
+                "threshold": 11
+              },
+              "switched": 2,
+              "test": 13,
+              "ties": 1
+            }
+          ],
+          "gains": 3,
+          "high": 50,
+          "hits": 50,
+          "losses": 0,
+          "low": 50,
+          "switched": 12,
+          "test": 95
+        }
+      ]
+    }
+  },
+  "unit": "mu_B/f.u.",
+  "xie": {
+    "L21": {
+      "baseline": 1,
+      "cases": [
+        {
+          "compatible": [
+            18,
+            20
+          ],
+          "formula": "V2CrAl",
+          "moment": 1.085,
+          "nv": 19,
+          "offset": 24
+        },
+        {
+          "compatible": [],
+          "formula": "V2MnAl",
+          "moment": 1.653,
+          "nv": 20,
+          "offset": 24
+        },
+        {
+          "compatible": [
+            18,
+            24
+          ],
+          "formula": "V2FeAl",
+          "moment": 2.97,
+          "nv": 21,
+          "offset": 24
+        },
+        {
+          "compatible": [],
+          "formula": "V2CoAl",
+          "moment": 3.636,
+          "nv": 22,
+          "offset": 24
+        },
+        {
+          "compatible": [],
+          "formula": "V2NiAl",
+          "moment": 2.757,
+          "nv": 23,
+          "offset": 24
+        }
+      ],
+      "excluded": [
+        "V2CrAl",
+        "V2MnAl"
+      ],
+      "high": 1,
+      "hits": 1,
+      "low": 1,
+      "rule": {
+        "alternative": 28,
+        "anchor": 24,
+        "field": "X",
+        "op": ">=",
+        "threshold": 10
+      },
+      "test": 5,
+      "training": 311
+    },
+    "Xa": {
+      "baseline": 2,
+      "cases": [
+        {
+          "compatible": [
+            19
+          ],
+          "formula": "V2CrAl",
+          "moment": 0.145,
+          "nv": 19,
+          "offset": 18
+        },
+        {
+          "compatible": [],
+          "formula": "V2MnAl",
+          "moment": 2.264,
+          "nv": 20,
+          "offset": 18
+        },
+        {
+          "compatible": [],
+          "formula": "V2FeAl",
+          "moment": 2.777,
+          "nv": 21,
+          "offset": 24
+        },
+        {
+          "compatible": [
+            20,
+            24
+          ],
+          "formula": "V2CoAl",
+          "moment": 1.996,
+          "nv": 22,
+          "offset": 24
+        },
+        {
+          "compatible": [
+            22,
+            24
+          ],
+          "formula": "V2NiAl",
+          "moment": 1.148,
+          "nv": 23,
+          "offset": 24
+        }
+      ],
+      "excluded": [
+        "V2FeAl",
+        "V2MnAl"
+      ],
+      "high": 2,
+      "hits": 2,
+      "low": 2,
+      "rule": {
+        "alternative": 18,
+        "anchor": 24,
+        "field": "Nv",
+        "op": "<=",
+        "threshold": 20
+      },
+      "test": 5,
+      "training": 93
+    }
+  }
+}

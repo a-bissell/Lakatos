@@ -6,6 +6,8 @@ sample follow it failed. A second, narrower claim based on composition
 also failed. The next question is whether a descriptor available before
 a calculation can predict where the relation applies.
 
+[Follow-up study of multiple offsets and their predictive limits](branches.md)
+
 ## Reproduce
 
 From the checkout root with CPython 3.11, no network or packages required
