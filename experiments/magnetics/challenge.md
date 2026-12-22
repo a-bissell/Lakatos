@@ -163,8 +163,9 @@ python -B -S -m domains.magnetics.challenge --check --verify-original DXMag_Heus
   above 10⁻⁶ to ten decimal places. We select the dx series, preserve the
   UUIDs and distances in [our extract](../../domains/magnetics/data/dxmag.csv)
   and multiply by four for X₂YZ. All-state claims refer only to retained
-  states. The optional first-party comparison has only been tested on
-  a synthetic fixture. It verifies retained rows, not release completeness.
+  states. During [Task 4](magnetic_states.md) the original NIMS download
+  completed and the first-party comparison passed for every retained UUID.
+  This check covers the retained rows only.
 - Q. A. T. Nguyen et al., [J. Mater. Chem. C 12, 15082–15091 (2024)](https://doi.org/10.1039/D4TC02116A).
   [Authors' CSV](https://github.com/ComputMaterScience/cubic.full.heusler/blob/10af31941b36a78815139e622b7bfe53cd7ec302/data/heulser_database_website.csv)
   and [supplement](https://www.rsc.org/suppdata/d4/tc/d4tc02116a/d4tc02116a1.pdf).

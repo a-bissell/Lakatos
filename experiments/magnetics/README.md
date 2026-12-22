@@ -1,4 +1,51 @@
-# Can a simple electron-count rule survive a change in chemistry?
+# Lakatos magnetics
+
+**Through Task 5 · 22 December 2026.** In the coarse Mn₂TiSn DFT pilot,
+three starts produced two distinct moments at 4.21 Å and nearly identical
+results at 4.29 Å. The [endpoint study](endpoints.md) leaves the
+predicted energy crossover unresolved.
+
+## Open the studies
+
+Download [magnetics-offline.zip](magnetics-offline.zip), extract the
+whole archive and open `index.html`. It contains six standalone explorers,
+the CSV of all eleven Quantum ESPRESSO runs and the expanded strain kit.
+The kit includes 27 VASP starting configurations, 597 comparisons and
+the elastic model estimates. The inputs and complete PWscf output logs
+for the pilot are in [mn2tisn-pilot.zip](mn2tisn-pilot.zip).
+
+| Stage | Study and replay instructions | Recorded result |
+|---|---|---|
+| Pilot | [Electron counts and counterexamples](#original-pilot) | [JSON](results.json) |
+| 1 | [Multiple offsets and their predictive limits](branches.md) | [JSON](branches.json) |
+| 2 | [Elemental prediction and matched substitutions](composition.md) | [JSON](composition.json) |
+| 3 | [Six frozen predictions against external DFT](challenge.md) | [JSON](challenge.json) |
+| 4 | [Competing magnetic states and a thin-film test](magnetic_states.md) | [JSON](magnetic_states.json) |
+| 5 | [Endpoint protocol](endpoint_protocol.md) and [Mn₂TiSn relaxations](endpoints.md) | [JSON](endpoints.json) |
+
+## Replay the complete series
+
+Run these checks from the checkout root with CPython 3.11. They use
+the committed inputs and need no network, packages or DFT executable.
+For new electronic structure calculations see the [protocol](endpoint_protocol.md).
+
+~~~sh
+python -B -S -m domains.magnetics --check
+python -B -S -m domains.magnetics.branch_study --check
+python -B -S -m domains.magnetics.composition_study --check
+python -B -S -m domains.magnetics.challenge --check
+python -B -S -m domains.magnetics.magnetic_states --check
+python -B -S -m domains.magnetics.endpoints --check
+~~~
+
+The offline bundle captures the outputs at
+[ac35c5e](https://github.com/a-bissell/Lakatos/commit/ac35c5e120d42e75646e51b6b0e3bc99a4715977).
+The study pages describe data sources and licenses. Keep new solver
+runs and scratch data under `.runs/` to separate them from frozen evidence.
+
+## Original pilot
+
+**Can a simple electron-count rule survive a change in chemistry?**
 
 **Retrospective DFT pilot, 21 December 2026.** Lakatos recovered a known
 Slater–Pauling relation. The claim that all cubic full Heuslers in this
@@ -6,13 +53,7 @@ sample follow it failed. A second, narrower claim based on composition
 also failed. The next question is whether a descriptor available before
 a calculation can predict where the relation applies.
 
-[Task 1 · Multiple offsets and their predictive limits](branches.md) ·
-[Task 2 · Elemental prediction and matched substitutions](composition.md) ·
-[Task 3 · Six frozen predictions against external DFT](challenge.md) ·
-[Task 4 · Competing magnetic states and a thin-film test](magnetic_states.md) ·
-[Task 5 · Testing the Mn₂TiSn prediction with Quantum ESPRESSO](endpoints.md)
-
-## Reproduce
+### Reproduce the pilot
 
 From the checkout root with CPython 3.11, no network or packages required
 for the first command. The last command uses the repository's test extra.
@@ -29,7 +70,7 @@ The explorer runs locally. Select **Inspect the 91% miss** to see why
 the cutoff did not transfer to vanadium. The sliders change the descriptive
 plot, leaving the precomputed test table fixed.
 
-## Evidence and limits
+### Evidence and limits
 
 The candidates predict the signed spin moment in Bohr magnetons per formula
 unit from three site valences. For a formula X₂YZ the selected expression is
@@ -60,7 +101,7 @@ new formulas at 0.10, 0.15 and 0.20 μB. The inputs are calculated moments,
 with no per-row uncertainty. A miss refutes a claim about these values
 at the stated tolerance. It does not settle a physical mechanism.
 
-## What the learner did
+### What the learner did
 
 1. **Search.** [Integer consensus fitter](../../lakatos/empirical.py).
    Each of three weights ranges from −3 to 3 and the intercept from −64
@@ -93,7 +134,7 @@ at the stated tolerance. It does not settle a physical mechanism.
    set has 28 binary entries with X = Y. Restricting the new formulas to
    the 285 ternaries gives 134 within tolerance.
 
-## Diagnostic using spin polarization
+### Diagnostic using spin polarization
 
 After inspecting the data we explored reported polarization at the Fermi
 level. This and the moment come from the same DFT calculation, so this is
@@ -125,7 +166,7 @@ A follow-up should check both spin channels, structural order and
 competing magnetic states before assigning a cause. The cutoff is not
 an established material constant.
 
-## Inputs and attribution
+### Inputs and attribution
 
 - I. Galanakis, P. H. Dederichs and N. Papanikolaou,
   [Phys. Rev. B 66, 174429 (2002)](https://doi.org/10.1103/PhysRevB.66.174429).
