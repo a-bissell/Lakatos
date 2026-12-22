@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six substitutions · Lakatos magnetics</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#16364b;background:#f3f6f7;--quiet:#50687b;--ink:#12344c;--teal:#007567;--rust:#ad431c;--line:#dae4e8}
+*{box-sizing:border-box}
+body{max-width:1090px;margin:0 auto;padding:clamp(12px,3vw,36px)}
+header,.line,.tabs,.readout,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,.label,.tag{font:700 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--teal)}
+.brand{display:flex;align-items:center;gap:9px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,4.1vw,45px);letter-spacing:-.046em;line-height:1.1;margin:16px 0 10px}
+h2{font-size:clamp(19px,2.5vw,24px);letter-spacing:-.035em;line-height:1.22}
+h3{font-size:16px;letter-spacing:-.015em}
+p{color:var(--quiet);max-width:85ch}
+strong{color:var(--ink)}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:23px 0 21px}
+.summary>div{border-top:2px solid #8dc6bc;padding-top:9px}
+.summary>div:last-child{border-color:#d69d84}
+.summary b{display:block;font-size:clamp(23px,3vw,32px);letter-spacing:-.035em;color:var(--teal);line-height:1.15}
+.summary>div:last-child b,.fail{color:var(--rust)}
+.summary span{font-size:14px;color:#365164;line-height:1.35;display:block;margin-top:4px}
+button{font:inherit;font-variant-numeric:inherit;border:1px solid #a8bfca;color:var(--ink);background:white;border-radius:8px;cursor:pointer;padding:8px 12px;font-size:14px;font-weight:650;min-height:40px}
+button:focus-visible,a:focus-visible{outline:3px solid #2e78ca;outline-offset:2px;z-index:2}
+button:hover:enabled{background:#e6f3f2}
+button:disabled{cursor:default}
+.tabs{gap:5px;justify-content:flex-start}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+main,aside{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+section,aside{padding:clamp(14px,2.5vw,26px)}
+#context{margin:10px 0 16px;font-size:15px}
+#count{font-weight:700;color:var(--teal);font-size:15px}
+#axis,.row{display:grid;grid-template-columns:108px 1fr 91px;gap:15px;align-items:center}
+#axis{color:var(--quiet);font-size:12px;margin:12px 0 3px;padding:0 12px}
+#scale{position:relative;height:26px}
+#scale span{position:absolute;transform:translateX(-50%);top:2px;font-weight:600}
+#scale span:nth-child(2){font-weight:800;color:var(--rust)}
+#axis>span:last-child,.score{text-align:right}
+.row{width:100%;text-align:left;min-height:46px;border-color:transparent;margin:1px 0;padding:0 11px}
+.row[aria-pressed=true]{background:#eff8f6;border-color:#76baaf}
+.row[aria-pressed=true] .name:after{content:"›";float:right;font-size:19px;color:var(--teal);line-height:1}
+.row:disabled{color:#687d89;font-weight:400;background:#f7f9fa}
+.track{background:linear-gradient(to right,#f5f2ed 0 var(--cut),#eff3f5 var(--cut) 100%);height:11px;border-radius:3px;position:relative;display:block}
+.track:before,.track:after{content:"";position:absolute;height:46px;top:50%;transform:translateY(-50%);z-index:1;pointer-events:none}
+.track:before{left:var(--zero);border-left:1px solid #8c9da2}
+.track:after{left:var(--cut);border-left:1.5px dashed #ae693f}
+.bar{background:var(--teal);height:100%;display:block;position:absolute;border-radius:3px;min-width:2px}
+.bar.fail{background:var(--rust)}
+.pass{color:var(--teal)}
+.score{font-size:16px;white-space:nowrap}
+.hint,footer{font-size:13px;color:var(--quiet);line-height:1.55}
+#guide{margin-top:13px}
+.inspector{background:#f7fafb;border-top:1px solid var(--line)}
+.tag{display:inline-block;font-size:11px;margin:0 0 5px}
+#reset{font-size:13px;min-height:36px;padding:5px 10px}
+#reset:disabled{opacity:.5}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.card{background:white;border:1px solid var(--line);border-radius:11px;padding:15px}
+.card h3{margin-bottom:10px}
+.option,.value{font-size:14px;display:flex;align-items:baseline;gap:8px;justify-content:space-between;flex-wrap:wrap;width:100%;margin-top:6px;padding:9px 10px}
+.option[aria-pressed=true]{background:#e9f6f4;color:#005d54;border-color:#78b8af}
+.option small,.value small{font-size:12px;font-weight:500;color:var(--quiet)}
+.option[aria-pressed=true] b:before{content:"✓ ";font-size:12px}
+.value{background:#f4f7f9;border-radius:8px}
+.readout{padding:2px 0 12px}
+#delta{font-size:clamp(22px,3.2vw,30px);letter-spacing:-.04em;line-height:1.3;font-weight:700}
+#judgment{font-weight:750;font-size:15px}
+#explanation{font-size:14px;margin-top:3px}
+#guidance{margin-top:12px}
+aside{margin:17px 0;background:#fff}
+aside p{font-size:15px;margin-top:8px}
+footer{gap:8px 20px}
+a{color:#006b63;text-underline-offset:3px}
+[hidden]{display:none!important}
+@media(max-width:670px){
+  .summary{gap:10px}
+  .summary span{font-size:12px}
+  header{font-size:10px;gap:3px;letter-spacing:.06em}
+  .brand{gap:5px}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch}
+  .tabs button{font-size:13px;padding:7px 3px;line-height:1.25}
+  .line{gap:5px}
+  #context{font-size:14px}
+  .row,#axis{grid-template-columns:75px 1fr 63px;gap:9px;padding-left:6px;padding-right:6px}
+  .row,.score{font-size:13px}
+  #scale .leftTick{display:none}
+  #axis{font-size:11px}
+  .pair{gap:10px}
+  .card{padding:10px}
+  .option,.value{padding:7px;gap:1px 6px;font-size:13px}
+  .option small,.value small{display:block;font-size:11px;flex-basis:100%;text-align:left}
+  .readout{gap:2px 10px}
+}
+@media(max-width:380px){
+  .pair{grid-template-columns:1fr}
+  .row,#axis{grid-template-columns:66px 1fr 56px;gap:7px}
+  .row[aria-pressed=true] .name:after{content:""}
+  .option small,.value small{flex-basis:auto}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" width="24" height="26" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.4">
+      <path d="M12 2 22 8 22 19 12 24 2 19 2 8Z M2 8 12 14 22 8 M12 14V24"/>
+      <g fill="currentColor"><circle cx="12" cy="2" r="1.6"/><circle cx="12" cy="14" r="2.5"/><circle cx="2" cy="19" r="1.6"/><circle cx="22" cy="19" r="1.6"/></g>
+    </svg>
+    Lakatos / Magnetics
+  </div>
+  <span>03 &nbsp;·&nbsp; Frozen predictions</span>
+</header>
+<h1>Six cobalt-to-rhodium swaps</h1>
+<p>For each regular cubic Heusler pair, we predicted a drop of <strong>more than 0.30 μB per formula unit</strong> when Rh replaces both Co atoms. The answer depends on which calculated state we compare.</p>
+<div class="summary" aria-label="NIMS summary">
+  <div><b id="primary"></b><span>pass at the lowest reported L2₁ energies</span></div>
+  <div><b id="robust"></b><span>pass for every reported L2₁ state pairing</span></div>
+  <div><b id="lower"></b><span>compounds have a lower-energy noncubic alternative</span></div>
+</div>
+<main>
+  <section>
+    <div class="tabs" id="sources" role="group" aria-label="Comparison">
+      <button value="cubic">NIMS · cubic L2₁</button>
+      <button value="paper">Nguyen · cubic L2₁</button>
+      <button value="free">NIMS · all structures</button>
+    </div>
+    <p id="context"></p>
+    <div class="line">
+      <h2>Moment drop <span class="hint">μB per formula unit</span></h2>
+      <span id="count" aria-live="polite"></span>
+    </div>
+    <div id="axis" aria-hidden="true"><span>Co parent</span><div id="scale"></div><span>Co − Rh</span></div>
+    <div id="rows" role="group" aria-label="Choose a substitution"></div>
+    <p class="hint" id="guide">Select a pair to see its moments. Teal bars exceed the dashed 0.30 threshold. Positive values indicate a smaller moment for the Rh compound.</p>
+  </section>
+  <section class="inspector" id="detail">
+    <div class="line">
+      <div>
+        <span class="tag" id="view"></span>
+        <h2 id="formula"></h2>
+      </div>
+      <button id="reset">Reset all states</button>
+    </div>
+    <div class="pair">
+      <div class="card"><h3 id="coName"></h3><div id="co"></div></div>
+      <div class="card"><h3 id="rhName"></h3><div id="rh"></div></div>
+    </div>
+    <div aria-live="polite">
+      <div class="readout"><span id="delta"></span><span id="judgment"></span></div>
+      <p id="explanation"></p>
+    </div>
+    <p id="guidance" class="hint"></p>
+  </section>
+</main>
+<aside>
+  <h2>What the comparison establishes</h2>
+  <p>We froze all six pairs, the direction and the threshold before looking up these results. We chose the lowest-energy L2₁ state during analysis. The state controls show how that choice affects the score.</p>
+  <p>These are retrospective comparisons of published DFT calculations. We used an extract derived from NIMS DXMag and the supplementary table from Nguyen et al. A third source, Gilleßen’s regular Heusler tables, also supports NiIn and NiSb with drops of 1.00 and 1.78 μB. We performed no new DFT calculations or laboratory measurements. The cubic comparison alone cannot establish phase stability or predict the behavior of a grown film.</p>
+</aside>
+<footer>
+  <span>Sources &nbsp; <a href="https://www.nims.go.jp/group/spintheory/database/">NIMS DXMag</a> &nbsp; · &nbsp; <a href="https://doi.org/10.1039/D4TC02116A">Nguyen et al. (2024)</a> &nbsp; · &nbsp; <a href="https://publications.rwth-aachen.de/record/51488/files/Gillessen_Michael.pdf#page=107">Gilleßen</a></span>
+  <span>All moment values are magnitudes in μB per formula unit.</span>
+</footer>
+<script>
+"use strict";
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const pairs=data.pairs;
+const formula=s=>s.replace(/2/g,"₂");
+const gapState=list=>list.reduce((best,s,i)=>s.gap<list[best].gap?i:best,0);
+const defaults=pairs.map(p=>({co:gapState(p.co),rh:gapState(p.rh)}));
+const reset=()=>defaults.map(d=>({...d}));
+let chosen=reset(), mode="cubic", index=pairs.findIndex(p=>p.a==="Co2NiP");
+if(index<0)index=0;
+const contexts={
+  cubic:"The initial comparison uses each compound’s lowest-energy regular cubic state in the NIMS extract. Try a higher-energy state of Co₂NiP below to see which prediction changes.",
+  paper:"Three pairs have two comparable regular L2₁ rows in Nguyen et al. The phosphorus compounds are absent and Co₂FeAs is listed in the inverse structure.",
+  free:"For context only, compare the lowest reported energy for each compound across all listed structures. Both endpoints can change structure. These results are outside the original cubic test."
+};
+const labels={cubic:"NIMS · regular cubic states",paper:"Nguyen · matched regular pair",free:"NIMS · lowest reported energies"};
+const drop=(co,rh)=>Number((Math.abs(co)-Math.abs(rh)).toFixed(10));
+const pass=d=>d>0.30;
+const signed=(v,n)=>(v<0?"−":v>0?"+":"")+Math.abs(v).toFixed(n);
+function values(i){
+  const p=pairs[i];
+  if(mode==="paper")return p.other;
+  if(mode==="free")return p.free;
+  return {co:p.co[chosen[i].co].moment,rh:p.rh[chosen[i].rh].moment};
+}
+const range=p=>p.co.flatMap(c=>p.rh.map(r=>drop(c.moment,r.moment)));
+const lower=pairs.flatMap(p=>["co","rh"].map(s=>p.free[s+"_penalty"]>0&&["I4/mmm","I-4m2"].includes(p.free[s+"_sg"])));
+$("lower").textContent=lower.filter(Boolean).length+" / "+lower.length;
+const fraction=n=>n+" / "+pairs.length;
+$("primary").textContent=fraction(pairs.filter((p,i)=>pass(drop(values(i).co,values(i).rh))).length);
+$("robust").textContent=fraction(pairs.filter(p=>range(p).every(pass)).length);
+function make(tag,cls,label){
+  const node=document.createElement(tag);
+  if(cls)node.className=cls;
+  if(label!=null)node.textContent=label;
+  return node;
+}
+const rowButtons=pairs.map((p,i)=>{
+  const btn=make("button","row");
+  btn.onclick=()=>{index=i;render()};
+  $("rows").append(btn);
+  return btn;
+});
+function chart(){
+  const ds=pairs.map((p,i)=>{
+    const v=values(i);
+    return v?drop(v.co,v.rh):null;
+  });
+  const available=ds.filter(v=>v!==null);
+  const support=available.filter(pass).length;
+  $("count").textContent=support+" / "+available.length+(mode==="free"?" above threshold":" pass");
+  // Use a common scale across all sources and state combinations.
+  const bounds=pairs.flatMap(p=>[...range(p),drop(p.free.co,p.free.rh),...(p.other?[drop(p.other.co,p.other.rh)]:[])]);
+  const lo=Math.min(0,Math.floor(Math.min(...bounds))),hi=Math.max(1,Math.ceil(Math.max(...bounds)));
+  const pos=x=>(x-lo)/(hi-lo)*100;
+  $("rows").style.setProperty("--cut",pos(.30)+"%");
+  $("rows").style.setProperty("--zero",pos(0)+"%");
+  $("scale").replaceChildren();
+  for(const [x,s] of [[lo,String(lo).replace("-","−")],[.3,"0.30"],[hi,String(hi)]]){
+    const t=make("span",null,s);
+    t.style.left=pos(x)+"%";
+    if(x===lo&&pos(.3)<16)t.className="leftTick";
+    $("scale").append(t);
+  }
+  rowButtons.forEach((btn,i)=>{
+    const p=pairs[i],v=ds[i],ok=pass(v);
+    btn.disabled=v===null;
+    btn.setAttribute("aria-pressed",i===index);
+    btn.setAttribute("aria-label",p.a+" to "+p.b+(v===null?", no matched data":", drop "+signed(v,5)+(ok?", above threshold":", below or equal to threshold")));
+    const bar=make("span","track");
+    if(v!==null){
+      const mark=make("span",ok?"bar":"bar fail");
+      mark.style.left=pos(Math.min(0,v))+"%";
+      mark.style.width=Math.abs(pos(v)-pos(0))+"%";
+      bar.append(mark);
+    }
+    const label=v===null?"N/A":v>0&&v<.001?"<0.001":signed(v,3);
+    btn.replaceChildren(make("span","name",formula(p.a)),bar,
+      make("span","score"+(v===null?"":ok?" pass":" fail"),label));
+  });
+}
+function card(side){
+  const p=pairs[index],name=side==="co"?p.a:p.b;
+  $(side+"Name").textContent=formula(name);
+  $(side).replaceChildren();
+  if(mode!=="cubic"){
+    const item=make("div","value");
+    item.append(make("b",null,Math.abs(values(index)[side]).toFixed(mode==="free"?5:3)),
+      make("small",null,mode==="free"?p.free[side+"_sg"]+" · "+p.free[side+"_penalty"].toFixed(1)+" meV/atom below L2₁":"L2₁"));
+    $(side).append(item);
+    return;
+  }
+  p[side].forEach((s,j)=>{
+    const btn=make("button","option");
+    const desc=s.gap===0?"Lowest energy":"+"+s.gap.toLocaleString("en-US",{maximumFractionDigits:4})+" meV/atom";
+    btn.id=side+"-"+j;
+    btn.setAttribute("aria-pressed",chosen[index][side]===j);
+    btn.setAttribute("aria-label",name+" moment "+Math.abs(s.moment)+" at "+desc);
+    btn.append(make("b",null,Math.abs(s.moment).toFixed(7)),make("small",null,desc));
+    btn.onclick=()=>{
+      chosen[index][side]=j;
+      render();
+      $(btn.id).focus({preventScroll:true});
+    };
+    $(side).append(btn);
+  });
+}
+function render(){
+  for(const b of $("sources").children)b.setAttribute("aria-pressed",mode===b.value);
+  if(!values(index))index=pairs.findIndex((_,i)=>values(i));
+  const p=pairs[index],v=values(index),d=drop(v.co,v.rh),ok=pass(d);
+  $("context").textContent=contexts[mode];
+  chart();
+  $("formula").textContent=formula(p.a)+" → "+formula(p.b);
+  $("view").textContent=labels[mode];
+  $("reset").hidden=mode!=="cubic";
+  $("reset").disabled=chosen.every((s,i)=>s.co===defaults[i].co&&s.rh===defaults[i].rh);
+  card("co");
+  card("rh");
+  $("delta").textContent=signed(d,mode==="paper"?3:7)+" μB";
+  $("judgment").textContent=mode==="free"?(ok?"Above threshold":"At or below threshold"):(ok?"Prediction passes":"Prediction misses");
+  $("delta").className=$("judgment").className=ok?"pass":"fail";
+  const all=range(p), n=all.filter(pass).length;
+  const tally=n+" of "+all.length+" reported cubic state "+(all.length===1?"pairing passes":"pairings pass")+" for this substitution.";
+  $("explanation").textContent=mode==="cubic"?tally:mode==="paper"?
+    "Both moments come from the same published table. Only pairs with matching regular cubic ordering enter this comparison.":
+    "The group symbols beside the moments identify the two selected structures. The frozen prediction only covers regular L2₁.";
+  $("guidance").textContent=mode==="cubic"?
+    "Choose a moment for each compound. Energy differences refer to that compound’s lowest listed regular cubic state. The three summary counts above stay fixed.":"";
+}
+$("sources").onclick=e=>{
+  if(e.target.tagName==="BUTTON"){mode=e.target.value;render()}
+};
+$("reset").onclick=()=>{chosen=reset();render()};
+render();
+</script>
+</body>
+</html>

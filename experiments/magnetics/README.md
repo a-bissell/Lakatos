@@ -7,7 +7,8 @@ also failed. The next question is whether a descriptor available before
 a calculation can predict where the relation applies.
 
 [Task 1 · Multiple offsets and their predictive limits](branches.md) ·
-[Task 2 · Elemental prediction and matched substitutions](composition.md)
+[Task 2 · Elemental prediction and matched substitutions](composition.md) ·
+[Task 3 · Six frozen predictions against external DFT](challenge.md)
 
 ## Reproduce
 

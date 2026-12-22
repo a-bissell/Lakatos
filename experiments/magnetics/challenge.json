@@ -1,0 +1,395 @@
+{
+  "controls": {
+    "DXMag": {
+      "excluded": 10,
+      "false_flags": [],
+      "fn": 26,
+      "fp": 0,
+      "n": 110,
+      "tn": 49,
+      "tp": 35
+    },
+    "Nguyen": {
+      "excluded": 31,
+      "false_flags": [
+        {
+          "a": "Co2FeIn",
+          "b": "Rh2FeIn",
+          "drop": 0.163
+        },
+        {
+          "a": "Co2FeSb",
+          "b": "Rh2FeSb",
+          "drop": -0.483
+        }
+      ],
+      "fn": 33,
+      "fp": 2,
+      "n": 89,
+      "tn": 28,
+      "tp": 26
+    }
+  },
+  "diagnostics": {
+    "Co2FeSb": {
+      "DXMag": {
+        "drop": 2.4350956,
+        "left": 5.6572363,
+        "right": 3.2221407
+      },
+      "Gillessen": {
+        "drop": 1.99,
+        "left": 5.27,
+        "right": 3.28
+      },
+      "Nguyen": {
+        "drop": -0.483,
+        "left": 2.765,
+        "right": 3.248
+      }
+    },
+    "Fe2MnAl": {
+      "DXMag": {
+        "drop": -0.09646255,
+        "left": 2.00730655,
+        "right": 2.1037691
+      },
+      "Gillessen": {
+        "drop": -0.1,
+        "left": 2.01,
+        "right": 2.11
+      }
+    }
+  },
+  "input_sha256": {
+    "dxmag.csv": "6adeebbfc450ff298358da170382af5ac6b258eb4e951f6714ed08e0fbd20b9d",
+    "gillessen.csv": "5941239a08023e9c78053d1e3739420051f7e78d511826effddde5a8b60a439c",
+    "nguyen.csv": "10c53bcfeb420480df20caf634b267c63b335bdbc84aa4ec70039021d0cb5997"
+  },
+  "pairs": [
+    {
+      "a": "Co2FeAs",
+      "b": "Rh2FeAs",
+      "co": [
+        {
+          "gap": 0.0,
+          "moment": 5.7725564,
+          "uid": "2bea16e9-42ee-456a-a9cf-734a6ae8878e"
+        },
+        {
+          "gap": 5.08414,
+          "moment": 5.7594229,
+          "uid": "743ee164-4133-440f-983a-82bf2381a9dd"
+        }
+      ],
+      "combinations": 4,
+      "free": {
+        "co": 5.07444185,
+        "co_penalty": 28.5949587500003,
+        "co_sg": "I4/mmm",
+        "drop": 1.4585424,
+        "hit": true,
+        "rh": 3.61589945,
+        "rh_penalty": 87.9987650000001,
+        "rh_sg": "I4/mmm"
+      },
+      "gillessen": null,
+      "maximum": 2.2403977,
+      "minimum": 1.91729715,
+      "other": null,
+      "records": 23,
+      "rh": [
+        {
+          "gap": 0.0,
+          "moment": 3.84212575,
+          "uid": "ae096323-416e-4175-a94e-72fad0fcda78"
+        },
+        {
+          "gap": 0.267665,
+          "moment": 3.5321587,
+          "uid": "94ec0ba9-61f5-4519-8cfc-8fd2b727c361"
+        }
+      ],
+      "robust": true,
+      "selected": {
+        "co": 5.7725564,
+        "drop": 1.93043065,
+        "hit": true,
+        "rh": 3.84212575
+      }
+    },
+    {
+      "a": "Co2FeP",
+      "b": "Rh2FeP",
+      "co": [
+        {
+          "gap": 0.0,
+          "moment": 5.7783682,
+          "uid": "69f0728c-e13b-402a-a772-319f8adbd82b"
+        }
+      ],
+      "combinations": 1,
+      "free": {
+        "co": 4.6241011,
+        "co_penalty": 43.4614650000001,
+        "co_sg": "I4/mmm",
+        "drop": 1.2713213,
+        "hit": true,
+        "rh": 3.3527798,
+        "rh_penalty": 92.07280625,
+        "rh_sg": "I4/mmm"
+      },
+      "gillessen": null,
+      "maximum": 2.1665826,
+      "minimum": 2.1665826,
+      "other": null,
+      "records": 18,
+      "rh": [
+        {
+          "gap": 0.0,
+          "moment": 3.6117856,
+          "uid": "14982b25-2627-4e03-a009-fa3ac45420ba"
+        }
+      ],
+      "robust": true,
+      "selected": {
+        "co": 5.7783682,
+        "drop": 2.1665826,
+        "hit": true,
+        "rh": 3.6117856
+      }
+    },
+    {
+      "a": "Co2NiAs",
+      "b": "Rh2NiAs",
+      "co": [
+        {
+          "gap": 0.0,
+          "moment": 2.5360606,
+          "uid": "a2449cc4-6ba1-41e9-8a1f-8015e00cb61d"
+        },
+        {
+          "gap": 0.0862912499997,
+          "moment": 2.6648655,
+          "uid": "85b99853-b150-4d94-84e5-e1558c49afdf"
+        }
+      ],
+      "combinations": 4,
+      "free": {
+        "co": 1.3786663,
+        "co_penalty": 27.7020974999998,
+        "co_sg": "I4/mmm",
+        "drop": 1.3786663,
+        "hit": true,
+        "rh": 0.0,
+        "rh_penalty": 17.9307287499997,
+        "rh_sg": "I4/mmm"
+      },
+      "gillessen": null,
+      "maximum": 2.6648655,
+      "minimum": 2.4592427,
+      "other": {
+        "co": 2.351,
+        "drop": 2.258,
+        "hit": true,
+        "rh": 0.093
+      },
+      "records": 17,
+      "rh": [
+        {
+          "gap": 0.0,
+          "moment": 0.0768179,
+          "uid": "4c718704-ceb8-40e9-abd1-efef04700666"
+        },
+        {
+          "gap": 0.2280912500004,
+          "moment": 0.0,
+          "uid": "12928bf1-7fc0-4c6b-a1d8-078c37e3c2e2"
+        }
+      ],
+      "robust": true,
+      "selected": {
+        "co": 2.5360606,
+        "drop": 2.4592427,
+        "hit": true,
+        "rh": 0.0768179
+      }
+    },
+    {
+      "a": "Co2NiIn",
+      "b": "Rh2NiIn",
+      "co": [
+        {
+          "gap": 0.0,
+          "moment": 3.0736609,
+          "uid": "a7a59ed6-0bbf-49df-9930-79689fe82ebf"
+        }
+      ],
+      "combinations": 1,
+      "free": {
+        "co": 2.91744915,
+        "co_penalty": 65.9899250000002,
+        "co_sg": "I-4m2",
+        "drop": 1.2203562,
+        "hit": true,
+        "rh": 1.69709295,
+        "rh_penalty": 9.4821662500006,
+        "rh_sg": "I4/mmm"
+      },
+      "gillessen": {
+        "co": 2.81,
+        "drop": 1.0,
+        "hit": true,
+        "rh": 1.81
+      },
+      "maximum": 1.1246006,
+      "minimum": 1.1246006,
+      "other": {
+        "co": 2.993,
+        "drop": 1.114,
+        "hit": true,
+        "rh": 1.879
+      },
+      "records": 15,
+      "rh": [
+        {
+          "gap": 0.0,
+          "moment": 1.9490603,
+          "uid": "aa9fd86b-c839-461b-b108-7b9d97ce5537"
+        }
+      ],
+      "robust": true,
+      "selected": {
+        "co": 3.0736609,
+        "drop": 1.1246006,
+        "hit": true,
+        "rh": 1.9490603
+      }
+    },
+    {
+      "a": "Co2NiP",
+      "b": "Rh2NiP",
+      "co": [
+        {
+          "gap": 0.0,
+          "moment": 1.9458792,
+          "uid": "0f4dce4c-cb35-40d4-8080-c923cf3afaf0"
+        },
+        {
+          "gap": 16.7000999999996,
+          "moment": 0.0438952,
+          "uid": "ff202392-1932-4c3d-b354-441c8c04e1dd"
+        },
+        {
+          "gap": 23.3035349999993,
+          "moment": 3e-06,
+          "uid": "32635023-c6d0-42b6-97ed-4810e175af17"
+        }
+      ],
+      "combinations": 3,
+      "free": {
+        "co": 1.3088417,
+        "co_penalty": 28.3416987500002,
+        "co_sg": "I4/mmm",
+        "drop": 1.3088417,
+        "hit": true,
+        "rh": 0.0,
+        "rh_penalty": 11.91121,
+        "rh_sg": "I4/mmm"
+      },
+      "gillessen": null,
+      "maximum": 1.9458792,
+      "minimum": 3e-06,
+      "other": null,
+      "records": 23,
+      "rh": [
+        {
+          "gap": 0.0,
+          "moment": 0.0,
+          "uid": "e4a98612-1e3d-4515-a565-338e9504d09a"
+        }
+      ],
+      "robust": false,
+      "selected": {
+        "co": 1.9458792,
+        "drop": 1.9458792,
+        "hit": true,
+        "rh": 0.0
+      }
+    },
+    {
+      "a": "Co2NiSb",
+      "b": "Rh2NiSb",
+      "co": [
+        {
+          "gap": 0.0,
+          "moment": 1.9041879,
+          "uid": "ce2cc84a-1640-404e-862d-7f6765e4be8b"
+        }
+      ],
+      "combinations": 2,
+      "free": {
+        "co": 2.60606855,
+        "co_penalty": 34.7416999999998,
+        "co_sg": "I-4m2",
+        "drop": 2.6056416,
+        "hit": true,
+        "rh": 0.00042695,
+        "rh_penalty": 34.4805300000006,
+        "rh_sg": "I4/mmm"
+      },
+      "gillessen": {
+        "co": 1.78,
+        "drop": 1.78,
+        "hit": true,
+        "rh": 0.0
+      },
+      "maximum": 1.9041878,
+      "minimum": 1.8266875,
+      "other": {
+        "co": 2.018,
+        "drop": 2.018,
+        "hit": true,
+        "rh": 0.0
+      },
+      "records": 16,
+      "rh": [
+        {
+          "gap": 0.0,
+          "moment": 1e-07,
+          "uid": "08a0fe6e-f8ac-4045-bf97-1aa2ffac246a"
+        },
+        {
+          "gap": 0.0707424999993,
+          "moment": 0.0775004,
+          "uid": "4faf9086-596b-4d94-b163-7b27a8afbb54"
+        }
+      ],
+      "robust": true,
+      "selected": {
+        "co": 1.9041879,
+        "drop": 1.9041878,
+        "hit": true,
+        "rh": 1e-07
+      }
+    }
+  ],
+  "prediction_commit": "7fd3388882461b78b3990a3082475bfa6caadf49",
+  "prediction_sha256": "c79a2436db6056cec89cfb52cd79e21f33b9ac78fcbb8ffd297c9fc8418dcab5",
+  "robust_hits": 5,
+  "scope": "sampled",
+  "selected_hits": 6,
+  "stress": {
+    "scope": "sampled",
+    "status": "REFUTED",
+    "witness": {
+      "a": "Co2NiP",
+      "b": "Rh2NiP",
+      "drop": 0.0438952,
+      "left": "ff202392-1932-4c3d-b354-441c8c04e1dd",
+      "right": "e4a98612-1e3d-4515-a565-338e9504d09a"
+    }
+  },
+  "threshold": 0.3,
+  "units": "mu_B/f.u., meV/atom"
+}
