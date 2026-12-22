@@ -9,7 +9,8 @@ a calculation can predict where the relation applies.
 [Task 1 · Multiple offsets and their predictive limits](branches.md) ·
 [Task 2 · Elemental prediction and matched substitutions](composition.md) ·
 [Task 3 · Six frozen predictions against external DFT](challenge.md) ·
-[Task 4 · Competing magnetic states and a thin-film test](magnetic_states.md)
+[Task 4 · Competing magnetic states and a thin-film test](magnetic_states.md) ·
+[Task 5 · Testing the Mn₂TiSn prediction with Quantum ESPRESSO](endpoints.md)
 
 ## Reproduce
 

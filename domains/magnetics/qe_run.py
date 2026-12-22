@@ -45,6 +45,12 @@ def verify_inputs(root, profile):
 
 
 def launch(root, profile, solver, threads=2, workers=1, job=None):
+    verify_inputs(root, profile)
+    selected = [(k, data) for k, _, _, data in jobs(profile) if job is None or k == job]
+    execute(root, profile, selected, solver, threads, workers)
+
+
+def execute(root, folder, selected, solver, threads, workers):
     if not 1 <= workers <= 6 or threads < 1:
         raise ValueError("choose 1 to 6 workers and at least 1 thread")
     exe = shutil.which(str(solver))
@@ -53,17 +59,16 @@ def launch(root, profile, solver, threads=2, workers=1, job=None):
     exe = Path(exe).resolve()
     binary = digest(exe.read_bytes())
     potentials(root / "pseudo")
-    verify_inputs(root, profile)
-    selected = [(k, data) for k, _, _, data in jobs(profile) if job is None or k == job]
     if not selected:
         raise ValueError("unknown job identifier")
-    for k, _ in selected:
-        if {p.name for p in (root / profile / k).iterdir()} != {"pw.in"}:
+    for k, data in selected:
+        dest = root / folder / k
+        if {p.name for p in dest.iterdir()} != {"pw.in"} or (dest / "pw.in").read_bytes() != data:
             raise ValueError(f"{k} needs a clean input directory")
 
     def start(item):
         key, data = item
-        dest = root / profile / key
+        dest = root / folder / key
         (dest / "scratch").mkdir()
         print("Starting", key, flush=True)
         t = time.monotonic()

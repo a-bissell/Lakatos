@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mn₂TiSn endpoint relaxations · Lakatos magnetics</title>
+<style>
+:root{font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#122f47;background:#f2f6f7;--ink:#122f47;--muted:#496378;--a:#006f68;--warn:#823e0b;--line:#d6e2e6;--pad:clamp(14px,2.2vw,24px)}
+*{box-sizing:border-box}
+body{max-width:1200px;padding:clamp(12px,3vw,35px);margin:auto}
+h1,h2,p,figure,dl,dd{margin:0}
+h1{font-size:clamp(29px,4.1vw,45px);line-height:1.12;letter-spacing:-.045em;margin:16px 0 9px}
+h2{font-size:clamp(20px,2.1vw,25px);line-height:1.25;letter-spacing:-.035em}
+p,small,figcaption,dt,footer,th{color:var(--muted)}
+strong{color:var(--ink)}
+a{color:var(--a);text-underline-offset:3px}
+header,footer,.line,.brand,.tabs,.picker,.key,.legend{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+header,.tag{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--a)}
+.brand{gap:8px}
+.lead{max-width:100ch}
+.note,small,figcaption,footer,details p,dt{font-size:13px}
+.picker{margin:21px 0 12px}
+.tabs,.key,.legend{justify-content:flex-start;gap:6px}
+.tabs>span{font-weight:600;font-size:14px;margin-right:5px}
+button{background:white;color:var(--ink);font:600 14px/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums;border:1px solid #acc2cd;border-radius:8px;cursor:pointer;padding:9px 12px;min-height:40px}
+button:hover{background:#e3f3f0}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #397ab7;outline-offset:3px}
+#scope{color:var(--warn);background:#fff3e1;font-size:13px;padding:7px 12px;border-radius:7px;font-weight:650}
+main,details{border:1px solid var(--line);background:white;border-radius:15px}
+main{overflow:hidden}
+.overview{padding:17px var(--pad);border-bottom:1px solid var(--line);gap:12px}
+#status{color:var(--muted);font-size:14px;font-weight:600}
+#status.warn,.warn{color:var(--warn)}
+.workbench{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(320px,1fr)}
+section,aside{padding:var(--pad);min-width:0}
+aside{background:#f6fafb;border-left:1px solid var(--line)}
+.key button{color:var(--seed);display:flex;gap:7px;align-items:center;justify-content:center;font-size:13px;min-height:36px;padding:7px 10px}
+.key button[aria-pressed=true]{background:var(--seed);border-color:var(--seed);color:white}
+.key svg{flex-shrink:0}
+#scale{min-height:36px;padding:7px 10px;font-size:13px}
+figure{margin-top:14px}
+#plot{display:block;width:100%;height:clamp(230px,24vw,280px);touch-action:pan-y}
+#plot circle.hit{cursor:pointer}
+#axis{text-align:center;font-size:13px;color:var(--muted)}
+.legend{color:var(--muted);margin-top:11px;gap:5px 14px;font-size:12px;font-weight:600}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.shade{display:inline-block;width:17px;height:11px;background:#e6edf0;border:1px solid #bdcfd6}
+figcaption{margin-top:6px}
+#seed{margin:7px 0 2px;font-size:24px}
+#uuid{font:13px ui-monospace,monospace}
+#step{font-weight:700;font-size:15px;flex:1;text-align:center}
+.stepper{margin-top:18px;gap:5px}
+.stepper button{font-size:20px;padding:4px 8px;min-width:38px}
+input[type=range]{display:block;width:100%;accent-color:var(--seed);cursor:pointer;margin:4px 0 0;min-height:28px}
+input:disabled{cursor:default}
+.ends button{font-size:12px;padding:5px 9px;min-height:30px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:13px 10px;padding:16px 0;margin:16px 0 12px;border-block:1px solid var(--line)}
+dd{font-size:24px;letter-spacing:-.035em;font-weight:650;line-height:1.25}
+dd small{font-size:12px;font-weight:500;letter-spacing:0}
+.results{border-top:1px solid var(--line)}
+.results h2{font-size:19px;margin-bottom:6px}
+table{font-size:14px;border-collapse:collapse;width:100%;text-align:right;margin:13px 0 9px}
+td,th{padding:10px 8px 10px 0;vertical-align:middle}
+thead th{line-height:1.3;font-size:13px;font-weight:600}
+th:first-child{text-align:left;padding-left:10px}
+td:last-child,th:last-child{text-align:center}
+th small{display:block;font-size:12px;font-weight:500}
+tbody tr{border-top:1px solid var(--line)}
+tbody th{color:var(--seed)}
+tbody tr.active{background:#f3f8fa;box-shadow:inset 3px 0 var(--seed)}
+td:last-child{font-weight:650;color:var(--a)}
+td:last-child.warn{color:var(--warn)}
+#notes{background:#eff8f6;border-top:1px solid #c6dedb;padding:15px var(--pad);font-size:15px;color:#163f40}
+#notes:empty{display:none}
+details{margin:14px 0;padding:15px var(--pad)}
+summary{cursor:pointer;font-weight:650;font-size:15px}
+details p{margin-top:9px;max-width:112ch}
+@media(max-width:910px){
+ .workbench{grid-template-columns:1fr}
+ aside{border:0;border-top:1px solid var(--line)}
+ dl{grid-template-columns:repeat(4,1fr)}
+ .stepper{margin-top:9px}
+ #plot{height:260px}
+}
+@media(max-width:740px){
+ table,tbody{display:block}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:12px 10px}
+ tbody th:first-child,td{display:block;padding:0;text-align:left}
+ tbody th:first-child{grid-column:1/3}
+ td:last-child{grid-column:3;grid-row:1;text-align:right}
+ td:not(:last-child)::before{display:block;content:attr(data-label);font-size:11px;color:var(--muted)}
+ td:nth-child(5),td:nth-child(6){grid-column:span 1}
+ dl{grid-template-columns:1fr 1fr}
+}
+@media(max-width:540px){
+ header{font-size:10px;letter-spacing:.035em}
+ .brand{gap:4px}
+ .lead,#notes{font-size:14px}
+ .tabs{gap:6px;width:100%}
+ .tabs>span{font-size:13px;flex:1}
+ .tabs button{padding:7px 9px}
+ .picker{gap:11px}
+ #scope{font-size:12px}
+ .key{width:100%}
+ .key button{font-size:12px;flex:1;padding:7px 4px;gap:4px}
+ #scale{font-size:12px;padding:5px 8px;min-height:31px}
+ #plot{height:216px}
+ dd{font-size:22px}
+ table{font-size:13px}
+}
+@media print{body{padding:0}main{overflow:visible}details{break-inside:avoid}aside{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <svg width="23" height="26" viewBox="0 0 24 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
+   <path d="M12 2 22 8 22 19 12 24 2 19 2 8Z M2 8 12 14 22 8 M12 14V24"/>
+   <g fill="currentColor"><circle cx="12" cy="2" r="1.6"/><circle cx="12" cy="14" r="2.5"/><circle cx="2" cy="19" r="1.6"/><circle cx="22" cy="19" r="1.6"/></g>
+  </svg>
+  Lakatos / Magnetics
+ </div>
+ <span>05 · Endpoint tests</span>
+</header>
+<h1>Do three Mn₂TiSn starts stay distinct?</h1>
+<p class="lead">At each fixed in-plane period, Quantum ESPRESSO relaxes three starting cells independently. Follow the cell height and magnetic moment through the solver’s trials, then compare the final checks.</p>
+<div class="picker">
+ <div class="tabs" id="periods" role="group" aria-label="In-plane period">
+  <span>In-plane period</span><button data-p="4.21">4.21 Å</button><button data-p="4.29">4.29 Å</button>
+ </div>
+ <span id="scope"></span>
+</div>
+<main>
+ <div class="line overview" aria-live="polite">
+  <h2 id="heading"></h2><span id="status"></span>
+ </div>
+ <div class="workbench">
+  <section aria-label="Relaxation plot">
+   <div class="line">
+    <div class="key" id="starts" role="group" aria-label="Starting structure"></div>
+    <button id="scale" aria-pressed="false">Zoom to start</button>
+   </div>
+   <figure>
+    <svg id="plot" role="img" aria-label="Absolute magnetic moment versus cell height" aria-describedby="caption"></svg>
+    <div id="axis">Out-of-plane height c · Å</div>
+    <div class="legend" aria-hidden="true">
+     <span><svg width="25" height="14"><path d="M0 7H25" stroke="#617788"/><circle cx="12" cy="7" r="3.2" stroke="#496378" fill="white"/></svg>Trial</span>
+     <span><svg width="15" height="14"><path d="M7 1 13 7 7 13 1 7Z" fill="#496378"/></svg>Final check</span>
+     <span><i class="shade"></i>Ambiguous shape</span>
+    </div>
+    <figcaption id="caption">Select a marker or use the step controls. Lines show the order of solver evaluations. They do not represent physical motion.</figcaption>
+   </figure>
+  </section>
+  <aside aria-label="Selected solver step" id="detail">
+   <span class="tag">Inspect a calculation</span>
+   <h2 id="seed"></h2><p id="uuid"></p>
+   <div class="line stepper">
+    <button id="back" aria-label="Previous solver evaluation">←</button>
+    <output id="step" for="slider" aria-live="polite"></output>
+    <button id="next" aria-label="Next solver evaluation">→</button>
+   </div>
+   <input id="slider" aria-label="Solver evaluation" type="range" min="0" step="1">
+   <div class="line ends"><button id="first">First trial</button><button id="last">Final check</button></div>
+   <dl>
+    <div><dt>Cell height</dt><dd id="height"></dd></div>
+    <div><dt>Moment |M|</dt><dd id="moment"></dd></div>
+    <div><dt>Relative energy</dt><dd id="energy"></dd></div>
+    <div><dt>Stress σzz</dt><dd id="stress"></dd></div>
+   </dl>
+   <p class="note" id="reading"></p>
+  </aside>
+ </div>
+ <section class="results">
+  <div class="line"><h2 id="resultHeading"></h2><button type="button" id="download">Save both periods as CSV</button></div>
+  <p class="note" id="reference"></p>
+  <table aria-labelledby="resultHeading">
+   <thead><tr>
+    <th scope="col">Start</th><th scope="col">Height c<small>Å</small></th>
+    <th scope="col">|M|<small>μB/f.u.</small></th><th scope="col">ΔE<small>meV/atom</small></th>
+    <th scope="col">Stress σzz<small>kbar</small></th><th scope="col">Max. force<small>Ry/Bohr</small></th>
+    <th scope="col">Basis shift<small>meV/atom</small></th><th scope="col">Checks</th>
+   </tr></thead>
+   <tbody id="finals"></tbody>
+  </table>
+  <p id="caveat" class="note"></p>
+ </section>
+ <p class="note" id="audit" style="padding:0 var(--pad) 16px"></p>
+ <p id="notes"></p>
+</main>
+<details>
+ <summary>How to read the calculations</summary>
+ <p><strong>Starting structures.</strong> Short, Long A and Long B name the original regular Heusler cells. They have different initial heights and spin magnitudes, with Mn aligned opposite to Ti. A final cell can belong to a different family. Each eight-atom cell contains two formula units.</p>
+ <p><strong>Geometry.</strong> The solver holds the two in-plane vectors fixed. The final shape ratio is η = c/(√2 p) at square period p. The screen calls η ≤ 1.05 short and η ≥ 1.08 elongated. The gray band marks the ambiguous interval. Markers may overlap when calculations give similar values.</p>
+ <p><strong>Numerical checks.</strong> Require normal termination, electronic and ionic convergence, the prescribed basal geometry, a maximum absolute force component of 0.0005 Ry/Bohr or less and an absolute out-of-plane stress of at most 0.5 kbar. The basis shift measures the energy change when the solver rebuilds the plane-wave basis at the final geometry. Trial moments use the printed cell magnetization, rounded to 0.01 μB, divided by two. Final checks use the underlying XML values.</p>
+ <p><strong>Repeat calculations.</strong> When the first basis refresh exceeded the stress tolerance, the next calculation started near that cell’s own relaxed height, with fresh electronic states. You can inspect the first stress check along the trajectory. The table shows the last calculation for each start.</p>
+ <p><strong>Decision.</strong> All six calculations must pass. Each period needs two distinct shape families and a moment advantage of at least 1 μB per formula unit for every elongated result over every short one. Family energy differences within ±1 meV/atom are unresolved. The original model favored an elongated cell at 4.21 Å and a short one at 4.29 Å.</p>
+ <p><strong>CSV.</strong> The element columns give site moments in μB integrated over atomic spheres. Their sum can differ from the total magnetization of the cell, which also includes interstitial spin density. Each site stays in input order.</p>
+ <p><strong>Limits.</strong> A coarse calculation can miss small energy differences. Check denser k-point meshes, higher cutoffs and smaller smearing widths before drawing conclusions about energy ordering. Two endpoints cannot establish reversible switching or stability against competing structures.</p>
+</details>
+<footer>
+ <span>Starting data adapted from <a href="https://www.nims.go.jp/group/spintheory/database/">NIMS DXMag HeuslerDB</a> · 16 Sep 2026 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+ <span><a href="https://doi.org/10.1016/j.actamat.2025.121312">Xiao &amp; Tadano</a> · <a href="https://www.quantum-espresso.org/">Quantum ESPRESSO</a></span>
+</footer>
+<noscript>Enable JavaScript to inspect the calculations. All data are embedded in this file.</noscript>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const keys=["d1dac882","0654f0a6","1655479a"];
+const labels=["Short","Long A","Long B"];
+const colors=["#006f68","#ad461a","#674ca5"];
+const profiles={pilot:"Pilot · coarse 4 × 4 × 4 mesh",baseline:"Baseline · 8 × 8 × 6 mesh",tight:"Tight · 12 × 12 × 8 mesh"};
+const descriptions={
+ short_lower:"Short family lower on this grid",elongated_lower:"Elongated family lower on this grid",
+ unresolved_shape:"One result has an intermediate shape",single_family:"One shape family",
+ energy_unresolved:"Energy difference within ±1 meV/atom",
+ weak_or_reversed_contrast:"Moment contrast criterion unmet",
+ indistinguishable_observables:"Similar final c, |M| and energy"
+};
+const panels=[4.21,4.29].map(period=>keys.map((seed,index)=>{
+ const row=data.rows.find(r=>r.period===period&&r.seed===seed)||{period,seed};
+ const final=Number.isFinite(row.c)&&Number.isFinite(row.moment)&&Number.isFinite(row.energy);
+ const steps=row.first_pass?[...row.first_pass.trajectory,{...row.first_pass,refresh:true},
+   ...row.trajectory.map(t=>({...t,rerun:true}))]:(row.trajectory||[]).slice();
+ if(final)steps.push(row);
+ return {row,index,steps,final,ok:final&&row.converged===true};
+}));
+const all=panels.flat();
+const complete=all.every(r=>r.ok)&&!!data.analysis;
+let group=0,seed=0,step=0,zoom=false;
+const runs=()=>panels[group];
+const selected=()=>runs()[seed];
+const relative=e=>{
+ const energies=runs().filter(r=>r.final).map(r=>r.row.energy);
+ return energies.length&&Number.isFinite(e)?e-Math.min(...energies):null;
+};
+const abs=n=>Number.isFinite(n)?Math.abs(n):null;
+const fmt=(n,d)=>Number.isFinite(n)?(Math.abs(n)<0.5*Math.pow(10,-d)?0:n).toFixed(d).replace(/^-/,"−"):"—";
+const line=(x,y,u,v,attr="")=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" '+attr+'/>';
+const icons=['<circle r="4"/>','<rect x="-4" y="-4" width="8" height="8"/>','<path d="M0 -5 5 4 -5 4Z"/>'];
+const diamond='<path d="M0 -6 6 0 0 6 -6 0Z"/>';
+function typedButton(index){
+ const b=document.createElement("button");
+ b.style.setProperty("--seed",colors[index]);
+ b.innerHTML='<svg width="13" height="13" aria-hidden="true"><g transform="translate(6.5 6.5)" fill="currentColor">'+icons[index]+'</g></svg>'+labels[index];
+ b.onclick=()=>choose(index);
+ return b;
+}
+function table(){
+ const cols=["Height · Å","|M| · μB/f.u.","ΔE · meV/atom","σzz · kbar","Force · Ry/Bohr","Basis · meV/atom"];
+ $("finals").replaceChildren();
+ for(const {row:r,index,ok,final} of runs()){
+  const tr=document.createElement("tr"),th=document.createElement("th");
+  tr.style.setProperty("--seed",colors[index]);
+  th.scope="row";th.textContent=labels[index];tr.append(th);
+  const cells=[fmt(r.c,4),fmt(abs(r.moment),3),fmt(relative(r.energy),3),fmt(r.stress_zz_kbar,3),fmt(r.max_force,6),fmt(r.basis_shift_meV_atom,3)];
+  cells.forEach((value,i)=>{
+   const cell=tr.insertCell();cell.dataset.label=cols[i];cell.textContent=final?value:"—";
+  });
+  const verdict=tr.insertCell();
+  verdict.textContent=ok?"Passed":final?"Failed":"Missing";
+  verdict.className=ok?"":"warn";
+  $("finals").append(tr);
+ }
+}
+function domain(values,minSpan){
+ const lo=Math.min(...values),hi=Math.max(...values);
+ const pad=Math.max((hi-lo)*.12,(minSpan-hi+lo)/2);
+ return values.length?[lo-pad,hi+pad]:[0,1];
+}
+function ticks([a,b],count){
+ const raw=(b-a)/count,base=10**Math.floor(Math.log10(raw));
+ const step=[1,2,2.5,5,10].find(value=>value*base>=raw)*base;
+ const values=[];
+ for(let n=Math.ceil(a/step);n<=Math.floor(b/step);n++)values.push(n*step);
+ return values;
+}
+function draw(){
+ const el=$("plot"),w=Math.max(200,el.clientWidth),h=el.clientHeight;
+ const left=46,right=w-19,top=32,bottom=h-27;
+ const visible=zoom?[selected()]:runs().filter(r=>r.index!==seed).concat(selected());
+ const valid=s=>Number.isFinite(s.c)&&Number.isFinite(s.moment);
+ const coords=(zoom?visible:all).flatMap(r=>r.steps.filter(valid));
+ const xs=domain(coords.map(s=>s.c),zoom ? .04 : .15);
+ const ys=domain(coords.map(s=>Math.abs(s.moment)),zoom ? .05 : .2);
+ const x=v=>left+(right-left)*(v-xs[0])/(xs[1]-xs[0]);
+ const y=v=>bottom-(bottom-top)*(v-ys[0])/(ys[1]-ys[0]);
+ const p=selected().row.period;
+ const low=Math.max(left,x(1.05*Math.SQRT2*p)),high=Math.min(right,x(1.08*Math.SQRT2*p));
+ const axis=(x,y,t,a)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" font-size="12" fill="#496378">'+t+'</text>';
+ let html=axis(0,15,"Moment magnitude · μB/f.u.","start");
+ if(high>low)html+='<rect x="'+low+'" y="'+top+'" width="'+(high-low)+'" height="'+(bottom-top)+'" fill="#e6edf0"/>';
+ for(const t of ticks(ys,5)){
+  html+=line(left,y(t),right,y(t),'stroke="#d6e2e6"')+axis(left-7,y(t)+4,fmt(t,ys[1]-ys[0]<.2?3:2),"end");
+ }
+ for(const t of ticks(xs,w<410?4:7)){
+  html+=line(x(t),top,x(t),bottom,'stroke="#dfe9ed"')+axis(x(t),bottom+18,fmt(t,xs[1]-xs[0]<.35?3:2),"middle");
+ }
+ html+=line(left,bottom,right,bottom,'stroke="#7993a3"');
+ if(!coords.length)html+=axis((left+right)/2,(top+bottom)/2,"No solver steps available","middle");
+ const hits=[];
+ for(const r of visible){
+  const color=colors[r.index],active=r.index===seed;
+  const points=r.steps.map((s,i)=>({s,i})).filter(o=>valid(o.s))
+      .map(({s,i})=>({i,x:x(s.c),y:y(Math.abs(s.moment))}));
+  if(!points.length)continue;
+  html+='<g stroke="'+color+'" opacity="'+(active?1:.68)+'">';
+  html+='<polyline points="'+points.map(q=>q.x+","+q.y).join(" ")+'" fill="none" stroke-width="'+(active?2.2:1.5)+'" stroke-linejoin="round" opacity=".72"/>';
+  for(const q of points){
+   const last=r.final&&q.i===r.steps.length-1;
+   html+='<g transform="translate('+q.x+' '+q.y+')" fill="'+(last?color:"white")+'" stroke-width="1.65">'+(last?diamond:icons[r.index])+'</g>';
+   hits.push({...q,index:r.index});
+  }
+  html+="</g>";
+ }
+ const marker=hits.find(q=>q.index===seed&&q.i===step);
+ if(marker)html+='<circle cx="'+marker.x+'" cy="'+marker.y+'" r="10" fill="none" stroke="'+colors[seed]+'" stroke-width="2"/>';
+ el.setAttribute("viewBox","0 0 "+w+" "+h);
+ el.innerHTML=html+hits.map(q=>'<circle class="hit" cx="'+q.x+'" cy="'+q.y+'" r="10" fill="transparent"/>').join("");
+ el.onclick=e=>{
+  const box=el.getBoundingClientRect(),mx=e.clientX-box.left,my=e.clientY-box.top;
+  let near=null,distance=16;
+  for(const q of hits){
+   const d=Math.hypot(mx-q.x,my-q.y);
+   if(d<=distance){near=q;distance=d}
+  }
+  if(near)choose(near.index,near.i);
+ };
+}
+function readValue(id,value,unit){
+ const unitText=document.createElement("small");unitText.textContent=" "+unit;
+ $(id).textContent=value;$(id).append(unitText);
+}
+function inspect(i){
+ const run=selected(),end=run.steps.length-1;
+ step=Math.max(0,Math.min(i,end));
+ const s=run.steps[step]||{},final=run.final&&step===end;
+ $("slider").max=Math.max(0,end);$("slider").value=step;
+ $("slider").disabled=end<1;
+ $("back").disabled=$("first").disabled=step===0;
+ $("next").disabled=step>=end;
+ $("last").disabled=!run.final||final;
+ const label=end<0?"Unavailable":final?"Final check":s.refresh?"Initial stress check":(s.rerun?"Repeat ":"Trial ")+(step+1)+" of "+(run.steps.length-Number(run.final));
+ $("step").textContent=label;
+ $("slider").setAttribute("aria-valuetext",labels[seed]+" · "+label);
+ readValue("height",fmt(s.c,4),"Å");
+ readValue("moment",fmt(abs(s.moment),3),"μB/f.u.");
+ readValue("energy",fmt(relative(s.energy),3),"meV/atom");
+ readValue("stress",fmt(s.stress_zz_kbar,3),"kbar");
+ $("reading").textContent=final?(run.ok?"This run passed the final numerical checks.":"This run failed one or more final checks. Inspect the residuals below."):
+   end<0?"This calculation has no usable evaluations.":s.refresh?"The first basis refresh left excess stress. This cell was relaxed again.":
+   (s.iterations?s.iterations+" electronic iterations. ":"")+(s.rerun?"Fresh relaxation from the stress-corrected height.":"Compare final energies after the basis refresh.");
+ draw();
+}
+function choose(index,trial){
+ seed=index;
+ const run=selected();
+ $("detail").style.setProperty("--seed",colors[seed]);
+ $("seed").style.color=colors[seed];
+ $("seed").textContent=labels[seed]+" start";
+ $("uuid").textContent="DXMag · "+run.row.seed;
+ [...$("starts").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===seed));
+ [...$("finals").children].forEach((r,i)=>r.classList.toggle("active",i===seed));
+ inspect(trial===undefined?run.steps.length-1:trial);
+}
+function changePeriod(i){
+ group=i;
+ const period=runs()[0].row.period,passed=runs().filter(r=>r.ok).length;
+ const outcome=complete&&data.analysis.endpoints?.find(ep=>ep.period===period);
+ document.querySelectorAll("#periods button").forEach((b,n)=>b.setAttribute("aria-pressed",n===i));
+ $("heading").textContent=(outcome&&descriptions[outcome.status])||"Endpoint at "+period.toFixed(2)+" Å";
+ $("status").textContent=passed+" of 3 runs passed";
+ $("status").className=passed===3?"":"warn";
+ $("resultHeading").textContent="Final checks at "+period.toFixed(2)+" Å";
+ $("reference").textContent="ΔE uses the lowest available final energy at this period as zero. Energies in meV/atom are local to each period.";
+ $("caveat").textContent=complete?"The starting label identifies the input structure. The final height determines its shape family.":"The six-run decision is unavailable. Relative values are shown for diagnosis only.";
+ const repeats=runs().filter(r=>r.row.first_pass);
+ $("audit").textContent=repeats.length?"First-pass stress exceeded the limit for "+repeats.map(r=>labels[r.index]+" ("+fmt(r.row.first_pass.stress_zz_kbar,2)+" kbar)").join(", ")+". The CSV includes those runs and the repeats.":"";
+ table();choose(seed);
+}
+$("scale").onclick=()=>{
+ zoom=!zoom;
+ $("scale").setAttribute("aria-pressed",zoom);
+ $("scale").textContent=zoom?"Show all starts":"Zoom to start";
+ draw();
+};
+$("scope").textContent=profiles[data.profile]||"Endpoint calculation";
+const defaultNote=complete
+ ? "All six calculations passed their numerical checks. A finer mesh and stricter settings are needed to test the energy ordering."
+ : "At least one check remains unresolved. The change in energy ordering predicted by the elastic model cannot be assessed from this set.";
+const pilotPattern=complete && data.analysis.endpoints[0].status==="unresolved_shape" && data.analysis.endpoints[1].status==="indistinguishable_observables";
+$("notes").textContent=pilotPattern?
+ "Crossover unresolved. At 4.21 Å the starts give two groups of moments, with one intermediate cell shape. At 4.29 Å all three reach nearly the same result. The calculation did not retain two branches at both periods. A denser grid is needed to test this pattern.":defaultNote;
+$("download").onclick=()=>{
+ const lines=[["period_A","seed_uuid","start","run","height_A","signed_muB_fu","energy_meV_atom","stress_zz_kbar","max_force_Ry_Bohr","basis_shift_meV_atom","passed","Mn1","Mn2","Mn3","Mn4","Ti1","Ti2","Sn1","Sn2"]];
+ for(const {row,index} of all){
+  const id=data.protocol.jobs["a"+row.period.toFixed(2)+"-"+row.seed].uuid;
+  for(const r of row.first_pass?[row.first_pass,row]:[row]){
+   const pass=r===row&&row.first_pass?"repeat":"initial";
+   lines.push([r.period,id,labels[index],pass,r.c,r.moment,r.energy,r.stress_zz_kbar,r.max_force,r.basis_shift_meV_atom,r.converged,...(r.site_moments_muB||Array(8).fill(""))]);
+  }
+ }
+ const csv=lines.map(line=>line.join(",")).join("\r\n")+"\r\n";
+ const file=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+ const link=document.createElement("a");link.download="Mn2TiSn-endpoints.csv";link.href=file;link.click();
+ setTimeout(()=>URL.revokeObjectURL(file),1000);
+};
+document.querySelectorAll("#periods button").forEach((b,i)=>b.onclick=()=>changePeriod(i));
+$("starts").append(...keys.map((_,i)=>typedButton(i)));
+$("slider").oninput=e=>inspect(Number(e.target.value));
+$("back").onclick=()=>inspect(step-1);
+$("next").onclick=()=>inspect(step+1);
+$("first").onclick=()=>inspect(0);
+$("last").onclick=()=>inspect(selected().steps.length-1);
+window.addEventListener("resize",draw);
+changePeriod(0);
+</script>
+</body>
+</html>
