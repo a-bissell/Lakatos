@@ -90,51 +90,141 @@ details{margin:15px 0 23px;border-block:1px solid var(--line);padding:13px 3px}
 summary{cursor:pointer;font-weight:600;font-size:14px;color:#314f5c}
 .details{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:12px 0 2px;font-size:14px}
 .details p+p{margin-top:9px}
-#replay{scroll-margin:16px;background:#122e3b;border-radius:18px;padding:25px 30px;color:#f6faf9}
-#replay h2{margin:8px 0 6px;font-size:clamp(27px,3vw,36px)}
+#replay{scroll-margin:12px;background:#122e3b;border-radius:18px;padding:24px 28px;color:#f6faf9;--panel:#0c2430;--mint:#a5ead5}
+#replay h2{margin:6px 0;font-size:clamp(25px,2.6vw,32px)}
 #replay .label{color:#92dbc5}
-#replay .small,#replay p{color:#c3d6dc}
+#replay p{color:#c3d6dc}
 #replay button{border-color:#52717d;background:#1b3d4d;color:#edf7f5}
 #replay button:hover:not(:disabled){border-color:#92dbc5;color:#a4ebd8}
-#replay #play{background:#a5ead5;color:#153341;border-color:transparent;min-width:91px}
-#replay #play:hover{background:#c5ffef;color:#153341}
 #replay button:focus-visible{outline-color:#90e9d3}
-#replay .scene{display:grid;grid-template-columns:1fr 255px;gap:21px;align-items:center;padding:16px 0}
-#field{width:100%}
-#beadA,#beadB{transition:transform .26s ease-in-out}
-#readout{background:#0e2633;padding:12px 17px;border-radius:13px}
-.read{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#c4d5da;padding-block:7px}
-.read b{font-size:14px;color:#fff}
-.read b.on{color:var(--gold)}
-.read+.read{border-top:1px solid #27434f}
-#sequence{display:grid;grid-template-columns:repeat(17,1fr);gap:4px}
-#sequence button{font:600 15px Consolas,monospace;color:#bdcfd4;padding:7px 0;min-width:0;border-radius:5px}
-#sequence button.past{background:#285c64;border-color:#45797e;color:white}
-#sequence button[aria-pressed=true]{background:#ffda92;color:#172f3b;border-color:#ffda92}
-#replay .playbar{margin-top:14px;gap:10px}
-#time{flex:1;min-width:110px;margin:0}
+#views{display:flex;border:1px solid #446473;border-radius:11px;padding:4px;background:var(--panel)}
+#replay #views button{display:flex;align-items:center;justify-content:center;gap:7px;background:transparent;border:0;padding:9px 14px;font-size:14px;white-space:nowrap}
+#replay #views button[aria-pressed=true],#replay #play{background:var(--mint);color:#0e303a;border-color:transparent}
+#replay #play:hover{background:#c5ffef}
+#intro{font-size:14px;margin-top:3px}
+.shortcuts{margin:16px 0 12px}
+.shortcuts .flex{gap:6px}
+#replay .shortcuts button{font-size:13px;padding:6px 11px;border-radius:20px;font-weight:500}
+#replay .shortcuts button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+#replay #load{border:0;background:none;padding:6px 0;color:#a8dcca}
+#replay .scene{display:grid;grid-template-columns:minmax(0,1fr) 239px;gap:12px}
+.railbox,#belief{background:var(--panel);border:1px solid #294855;border-radius:13px;min-width:0}
+.railbox{padding:14px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.railhead,.where{font-size:13px;color:#c3d6dc}
+#key span{display:flex;align-items:center;gap:6px}
+#key span::before{content:"";width:11px;height:11px;border-radius:50%;background:#a5ead533;border:1.5px dashed #a5ead5}
+#key span:last-child::before{background:#a5ead5;border-style:solid}
+#signals{gap:14px}
+#signals b{display:inline-block;text-align:right;color:#f2f8fa;margin-left:4px}
+#signals b.on{color:var(--gold)}
+#field{width:100%;margin-block:5px}
+.marker{transition:transform .28s ease,opacity .16s}
+#field.snap .marker,#pairs.snap rect{transition:none}
+.where{display:flex;gap:7px 25px;flex-wrap:wrap}
+.where b{color:var(--a);font-weight:800;margin-right:3px}
+.where span+span b{color:var(--b)}
+#belief{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;flex-direction:column;gap:8px}
+.totals{display:flex;justify-content:space-between;gap:10px;width:100%;font-size:13px;color:#96b1bd}
+.totals strong{font-size:24px;color:var(--mint);line-height:1.15;font-weight:650}
+.totals div+div{text-align:right}
+.totals div+div strong{color:#f2faf9}
+.totals p{font-size:12px;white-space:nowrap}
+#pairs{width:190px}
+#pairs rect{transition:fill .18s}
+.timeline{padding:15px 0}
+#sequence{display:grid;grid-template-columns:44px repeat(18,minmax(0,1fr));align-items:center;gap:4px}
+#sequence>span,#replay #sequence button{display:grid;font:600 14px/1.3 Consolas,monospace;grid-template-rows:17px 21px 17px;align-items:center;justify-items:center}
+#sequence>span{justify-items:start;font:500 12px "Segoe UI",system-ui,sans-serif;color:#a6c1c8}
+#replay #sequence button{border-color:#325362;background:transparent;min-width:0;padding:3px 0;border-radius:6px;color:#adc4cd}
+#sequence small{font:500 11px Consolas,monospace}
+#sequence button span{font-size:12px}
+#replay #sequence button.past{background:#1b414d;color:#e0f3ee}
+#replay #sequence button.due{border:1px dashed var(--mint);color:var(--mint)}
+#replay #sequence button[aria-pressed=true]{color:#172f3b;background:#ffda92;border-color:#ffda92}
+#replay #sequence button:hover{border-color:white}
+#sequence .received{color:var(--gold);font-weight:bold}
+#sequence [aria-pressed=true] .received{color:inherit}
+#replay .playbar{margin-top:12px;gap:8px}
+#replay #play{min-width:91px}
+#time{flex:1;min-width:110px;margin:0 6px}
+#speed{padding:7px 4px;border:1px solid #52717d;border-radius:7px;font:600 13px "Segoe UI",system-ui,sans-serif;color:#f6faf9;background:#1b3d4d;cursor:pointer}
 #clock{font:600 14px Consolas,monospace;white-space:nowrap}
-#caption{margin:16px 0;border-left:3px solid var(--gold);padding:4px 0 4px 14px;min-height:2.6em;color:white}
-#replay .footer{font-size:13px;border-top:1px solid #31505c;padding-top:12px;line-height:1.55}
+.decision{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(260px,1fr);gap:24px;padding:16px 0;border-top:1px solid #34525f}
+#next{margin:0;color:var(--gold);font-size:20px;font-weight:600;letter-spacing:-.02em}
+#left{color:#c1d6db;font-size:13px}
+#replay #caption{margin-top:6px;color:#f2f7f8;font-size:15px;max-width:70ch}
+#choices{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
+#choices>div{padding:6px 4px;background:#1b3d4d;text-align:center;border-radius:7px;color:#c3d6dc;font-size:13px}
+#choices strong{font-size:18px;color:white;margin-left:6px}
+#choices .best{background:#a5ead5;color:#123440;font-weight:bold}
+#choices .best strong{color:inherit}
+#compare .small{font-size:12px}
+#replay .footer{font-size:12px;border-top:1px solid #31505c;padding-top:11px;gap:3px}
 @media(max-width:900px){
  main{padding:19px 15px}.cards{gap:12px;grid-template-columns:1fr 1fr}.settings{gap:20px}.card{padding:16px}
- .row{grid-template-columns:96px 1fr 46px;gap:7px}#grid{height:266px}#replay .scene{grid-template-columns:1fr 205px}
+ .row{grid-template-columns:96px 1fr 46px;gap:7px}#grid{height:266px}
+ #replay{padding:20px 16px}
+ #replay .scene{grid-template-columns:minmax(0,1fr) 214px}
+ #belief{padding:11px}#pairs{width:162px}.railbox{padding:12px}
+ #replay #views button{font-size:13px;padding:9px}
+ #choices strong{display:block;margin:0}
+ .railhead,.where{font-size:12px}
 }
 @media(max-width:760px){
  main{max-width:590px}.cards,.details{grid-template-columns:1fr}#verdict{grid-row:1}.settings{grid-template-columns:1fr 1fr;gap:12px 19px;padding:15px}
  #why{min-height:0}.buttons .label{display:none}.buttons button{font-size:12px;padding:6px 10px}.buttons{gap:5px}
  header p{font-size:14px}.brand{letter-spacing:.09em;font-size:10px}header a{font-size:12px}
- #replay{padding:20px 16px}#replay .scene{grid-template-columns:1fr;gap:12px}#readout{display:grid;grid-template-columns:repeat(3,1fr);padding:10px 0}
- .read{display:block;text-align:center;padding:0;font-size:12px}.read b{display:block;font-size:14px}.read+.read{border-top:0;border-left:1px solid #27434f}
- #sequence{gap:2px}#replay #sequence button{font-size:12px;padding:9px 0}#replay button{font-size:12px;padding:9px 11px}
- #clock{margin-left:auto}#replay .playbar{gap:7px}#time{flex-basis:100%;order:1}.map{grid-template-columns:13px 20px 1fr;font-size:11px}
+ .map{grid-template-columns:13px 20px 1fr;font-size:11px}
  #ys,#xs,#grid{gap:2px}#grid{height:280px}.tile{border-radius:2px}.tile[aria-pressed=true]::after{width:3px;height:3px}
- #replay .footer,#caption{font-size:13px}.details{gap:10px}
+ .details{gap:10px}
+ #replay .scene,.decision{grid-template-columns:1fr;gap:9px}
+ #replay .replay-head{gap:6px}
+ #views,#views button{flex:1}
+ #replay #views button{padding-inline:6px}
+ #intro{margin:10px 0 0;font-size:13px}
+ #replay .shortcuts{gap:3px;margin:10px 0 8px}
+ #replay .shortcuts button{font-size:12px;padding:6px 9px}
+ #belief{flex-direction:row;padding:7px 16px}
+ .totals{display:grid;gap:8px}.totals div+div{text-align:left}
+ .totals strong{font-size:21px}
+ #pairs{width:150px;flex-shrink:0}
+ .railhead{gap:5px}.where{gap:4px 12px}
+ #sequence{gap:2px;grid-template-columns:32px repeat(18,minmax(0,1fr))}
+ #replay #sequence button{font-size:12px;border-radius:3px}
+ #sequence small{font-size:10px}
+ #sequence>span{font-size:10px}
+ #clock{margin-left:auto}#replay .playbar{gap:6px}#time{flex-basis:100%;order:1;margin:8px 0 0}
+ .decision{gap:14px;padding:11px 0}
+ #replay #caption{font-size:14px}
+ #choices strong{display:inline;margin-left:4px}
+ #replay #play{min-width:84px}
+}
+@media(max-width:480px){
+ #replay{padding:16px 12px}.railbox{padding:10px}
+ #sequence{gap:1px}
+ #replay #sequence button{padding:2px 0;border-inline:0}
+ #sequence small{font-size:9px}
+ #replay #views button{font-size:12px;gap:4px}
+ #next{font-size:17px}#left{font-size:12px}.decision .between{gap:4px}
+ #replay .playbar button{padding:8px 10px}#replay #play{min-width:77px}#speed{font-size:12px}#clock{font-size:12px}
+ #replay .shortcuts .flex{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ #replay .shortcuts button{padding-inline:3px}
+ #signals{gap:6px}
+ #field{margin-block:10px}
+ #choices strong{display:block;margin:0}
 }
 @media(max-width:400px){
  main{padding:16px 10px}.card{padding:14px}.settings{gap:8px 14px}.settings label{font-size:12px}output{font-size:17px}
- .settings .between{gap:5px}.buttons button{font-size:11px}#replay #play{min-width:68px}.row{font-size:12px}
+ .settings .between{gap:5px}.buttons button{font-size:11px}
  .brand span{padding-left:8px}#replay .playbar button{padding:8px}#replay #clock{font-size:12px}
+ #pairs{width:126px}#belief{padding-inline:10px}
+ #sequence small{letter-spacing:-.6px}
+ #choices>div{font-size:12px}
+}
+@media(max-width:365px){
+ #replay .playbar{gap:4px}#replay #clock{font-size:11px}#replay #play{min-width:70px}
+ #replay #views button{font-size:11px;padding-inline:3px}#views svg{width:14px}
+ #speed{padding-inline:0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -142,7 +232,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px;color:#314f5c}
 <body>
 <main>
 <header>
- <div class="between"><div class="brand"><svg viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M0 21H30M8 21V6M21 21V6"/><circle cx="8" cy="5" r="3.5"/><circle cx="21" cy="5" r="3.5"/></svg>Lakatos <span>Two junctions</span></div><a href="#replay">Watch the reversal ↓</a></div>
+ <div class="between"><div class="brand"><svg viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M0 21H30M8 21V6M21 21V6"/><circle cx="8" cy="5" r="3.5"/><circle cx="21" cy="5" r="3.5"/></svg>Lakatos <span>Two junctions</span></div><a id="toEye" href="#replay">Controller’s Eye ↓</a></div>
  <h1>When is latency free?</h1>
  <p>Two beads share every magnetic pulse. A single detector reports whether either bead is present. Can delayed readings match the best instantaneous detector?</p>
 </header>
@@ -192,22 +282,79 @@ summary{cursor:pointer;font-weight:600;font-size:14px;color:#314f5c}
  </div>
 </details>
 <section id="replay" aria-labelledby="replaytitle">
- <div class="between"><div class="label">Pulse replay · fixed example</div><button id="load">Show on map ↑</button></div>
- <h2 id="replaytitle">Overshoot, then reverse</h2>
- <p>A starts at 8 and B starts at 22. The detector sits one cell past A’s turn. Its reading arrives one pulse late.</p>
+ <div class="between replay-head">
+  <div>
+   <div class="label">Pulse replay · fixed example</div>
+   <h2 id="replaytitle">One detector, 36 possible starts</h2>
+  </div>
+  <div id="views" role="group" aria-label="Replay perspective">
+   <button id="eye" aria-pressed="true" aria-controls="field">
+    <svg width="19" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M1 9Q11 -5 21 9Q11 23 1 9Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="11" cy="9" r="3.1" fill="currentColor"/></svg>
+    Controller’s Eye
+   </button>
+   <button id="actual" aria-pressed="false" aria-controls="field">Actual positions</button>
+  </div>
+ </div>
+ <p id="intro"></p>
+ <div class="between shortcuts">
+  <div class="flex" role="group" aria-label="Jump to a decision">
+   <button id="eight">Why UP at 8?</button>
+   <button id="fourteen">Why RIGHT at 14?</button>
+   <button id="cross">Go to crossing</button>
+   <button id="hit">First hit received</button>
+  </div>
+  <button id="load">Show on map ↑</button>
+ </div>
  <div class="scene">
-  <svg id="field" viewBox="0 0 760 180" role="img"></svg>
-  <div id="readout"><div class="read">Sampled now <b id="sample"></b></div><div class="read">Received now <b id="receive"></b></div><div class="read">Next command <b id="next"></b></div></div>
+  <div class="railbox">
+   <div class="between railhead">
+    <div class="flex" id="key"><span>Possible</span><span>Certain</span></div>
+    <div id="signals" class="flex">
+     <span id="raw">Live <b id="sample"></b></span>
+     <span><span id="receivedLabel">Received</span> <b id="receive"></b></span>
+    </div>
+   </div>
+   <svg id="field" viewBox="0 0 780 185" role="img"></svg>
+   <div class="where">
+    <span><b>A</b> <span id="whereA"></span></span>
+    <span><b>B</b> <span id="whereB"></span></span>
+   </div>
+  </div>
+  <aside id="belief" aria-label="Possible starting pairs">
+   <div class="totals">
+    <div><strong id="survive"></strong><span> / 36</span><p>Compatible starts</p></div>
+    <div><strong id="layouts"></strong><p id="layoutLabel"></p></div>
+   </div>
+   <svg id="pairs" viewBox="0 0 196 145" role="img"></svg>
+  </aside>
  </div>
- <div id="sequence" role="group" aria-label="Step to the end of a command"></div>
- <div class="playbar flex">
-  <button id="play">▶ Play</button><button id="back" aria-label="Step back">←</button>
-  <button id="step" aria-label="Step forward">→</button><button id="cross">Go to crossing</button>
-  <input type="range" id="time" min="0" max="17" value="0" aria-label="Replay pulse">
-  <span id="clock"></span>
+ <div class="timeline">
+  <div id="sequence" role="group" aria-label="Go to a pulse. Each column shows the pulse number, command sent and reading delivered after it."></div>
+  <div class="playbar flex">
+   <button id="play">▶ Play</button><button id="back" aria-label="Step back">←</button>
+   <button id="step" aria-label="Step forward">→</button>
+   <input type="range" id="time" min="0" max="17" value="0" aria-label="Completed pulses">
+   <select id="speed" aria-label="Replay speed">
+    <option value="2800">0.5×</option><option value="1400" selected>1×</option><option value="700">2×</option>
+   </select>
+   <span id="clock"></span>
+  </div>
  </div>
- <p id="caption" aria-live="polite"></p>
- <p class="footer">This trace follows one of 36 starts at k = 6, g = 11, h = 1 and d = 1. The controller guarantees delivery within 17 pulses across all starts. The full-visibility deadline is 14. The replay illustrates one route in the discrete model.</p>
+ <div class="decision">
+  <div aria-live="polite" aria-atomic="true">
+   <div class="between"><h3 id="next"></h3><span id="left"></span></div>
+   <p id="caption"></p>
+  </div>
+  <div id="compare">
+   <div class="label">Worst-case finish by next move</div>
+   <div id="choices"></div>
+   <p class="small">Best guaranteed finish if you send each command now. The deadline is pulse 17.</p>
+  </div>
+ </div>
+ <div class="between footer">
+  <p>Fixed replay · k = 6, g = 11, h = 1, d = 1. Changing the map leaves this replay in place.</p>
+  <p id="countNote">Several starts can give the same current positions.</p>
+ </div>
 </section>
 </main>
 <script>
@@ -383,35 +530,183 @@ for(const id of controls)$(id).addEventListener("input",update);
 for(const b of document.querySelectorAll("[data-case]"))b.onclick=()=>preset(b.dataset.case.split(" ").map(Number));
 update();
 
-// This fixed example has disjoint trajectories, with B parked before A
-// crosses the detector. The sampled bit belongs to the rail, not the stem.
-const word="RRRRRRRURURURRULU", names={R:"Right",U:"Up",L:"Left"};
+// The replay follows a single run of the downstream policy. Keep distinct
+// starting pairs even when they have already merged into the same state.
+const word="RRRRRRRURURURRULU", names={R:"Right",U:"Up",L:"Left",D:"Down"};
 const sample=s=>s.some(([x,y])=>x===19 && y===0);
-const path=[[[8,0],[22,0]]];
-for(const action of word){
-  const state=path.at(-1);
+function advance(state,action){
+  // This trace uses R, U and L. An upward pulse only lifts a bead on
+  // a junction. A parked bead ignores subsequent horizontal pulses.
   const next=state.map(([x,y])=>{
     if(y===1)return [x,y];
     if(action==="U")return [x,Number(x===18||x===29)];
     return [x+(action==="R"?1:-1),0];
   });
-  if(String(next[0])===String(next[1]))throw Error("Replay collision");
-  path.push(next);
+  if(String(next[0])===String(next[1])) throw Error("Replay collision");
+  return next;
 }
+const path=[[[8,0],[22,0]]];
+for(const action of word)path.push(advance(path.at(-1),action));
 if(String(path.at(-1))!=="18,1,29,1" || !sample(path[14]) || sample(path[13]))throw Error("Invalid replay");
-const fx=x=>35+30*(x-7), fy=y=>108-58*y;
-const track='<path d="M16 108H744 M365 108V50 M695 108V50" stroke="#395667" fill="none" stroke-width="24" stroke-linecap="round"/>';
-let dots="";
-for(let i=7;i<=30;i++)dots+='<circle cx="'+fx(i)+'" cy="108" r="3" fill="#8ca3ae"/>';
-$("field").innerHTML=track+dots+
- '<g font-size="19" font-weight="600" text-anchor="middle">'+
- '<text x="365" y="20" fill="#ffab94">A · 18</text><text x="695" y="20" fill="#8bc6ff">B · 29</text>'+
- '<circle cx="365" cy="50" r="13" fill="#122e3b" stroke="#f28d70" stroke-width="3"/>'+
- '<circle cx="695" cy="50" r="13" fill="#122e3b" stroke="#77b9ff" stroke-width="3"/>'+
- '<rect id="beam" x="383" y="86" width="24" height="44" rx="5" stroke="#ffd282" stroke-width="2"/>'+
- '<path d="M395 132V143" stroke="#ffd282" stroke-width="2"/><text x="395" y="165" fill="#ffd282">Detector 19</text>'+
- ["A","B"].map((name,i)=>'<g id="bead'+name+'"><circle r="15" stroke="#122e3b" stroke-width="2" fill="'+(i?"#77b9ff":"#f28d70")+'"/><text y="6" fill="#112938">'+name+'</text></g>').join("")+'</g>';
-let tick=0,timer;
+
+function eyeFrames(){
+  let worlds=[];
+  for(let a=6;a<=11;a++)for(let b=17;b<=22;b++)
+    worlds.push({start:[a,b],state:[[a,0],[b,0]]});
+  // Only the delayed stream and the pulses sent so far can narrow the set.
+  // At time t, compare the state BEFORE the latest move with sample t-1.
+  const stream=[null,...path.slice(0,-1).map(state=>Number(sample(state)))];
+  return stream.map((reading,t)=>{
+    if(t)worlds=worlds.filter(w=>Number(sample(w.state))===reading)
+      .map(w=>({start:w.start,state:advance(w.state,word[t-1])}));
+    const positions=[0,1].map(j=>{
+      const cells=new Map();
+      for(const {state,start} of worlds){
+        const [x,y]=state[j], key=state[j].join();
+        if(!cells.has(key))cells.set(key,{x,y,count:0,representative:start[j]});
+        cells.get(key).count++;
+      }
+      return [...cells.values()];
+    });
+    const layouts=new Set(worlds.map(w=>w.state.flat().join())).size;
+    return {worlds,positions,reading,layouts};
+  });
+}
+const eye=eyeFrames();
+// Earliest guaranteed finish after forcing the next command, then playing
+// optimally. Each row is U, R, D, L. check_latency.js independently solves
+// all 68 continuation problems from the delivered observation history.
+const alternatives=[
+  [19,17,18,19],[19,17,18,19],[18,17,18,19],[18,17,18,19],
+  [18,17,18,19],[18,17,18,19],[18,17,18,19],[17,19,18,19],
+  [18,17,19,19],[17,19,18,19],[18,17,19,19],[17,19,18,19],
+  [18,17,19,19],[18,17,19,19],[17,18,18,19],[18,19,19,17],
+  [17,19,18,19]
+];
+
+const fx=x=>30+30*(x-6), fy=y=>114-62*y;
+const colors=["#ff9a7b","#83c2ff"];
+function buildField(){
+  let svg='<path d="M16 114H764 M390 114V52 M720 114V52" stroke="#385563" fill="none" stroke-width="23" stroke-linecap="round"/>';
+  for(const [j,x] of [18,29].entries()){
+    svg+='<text x="'+fx(x)+'" y="20" fill="'+colors[j]+'" font-size="18" font-weight="600">'+
+      "AB"[j]+' · '+x+'</text><circle cx="'+fx(x)+'" cy="52" r="18" fill="#122e3b" stroke="'+colors[j]+'" stroke-width="2"/>';
+  }
+  for(let i=6;i<=30;i++){
+    svg+='<circle cx="'+fx(i)+'" cy="114" r="2.6" fill="#94abba"/>';
+    if(i%2===0 || i===29)svg+='<text x="'+fx(i)+'" y="149" fill="#a1b8bf" font-size="14">'+i+'</text>';
+  }
+  svg+='<rect id="beam" x="404.5" y="92" width="31" height="44" rx="6" stroke="#ffd282" stroke-width="2.5"/>'+
+    '<path d="M420 136V158" stroke="#ffd282" stroke-width="2"/><text id="beamText" x="420" y="179" fill="#ffd282" font-size="17" font-weight="600">Detector 19</text>';
+  // Stable markers keyed by starting cell let the ghosts travel with a
+  // pulse. Only one is drawn when several ghosts occupy the same cell.
+  for(let j=0;j<2;j++)for(let n=0;n<6;n++){
+    svg+='<g class="marker" id="mark'+j+n+'" opacity="0"><circle r="12.7" stroke-width="2" stroke="'+colors[j]+'"/>'+
+      '<text y="5" font-size="15" font-weight="700">'+"AB"[j]+'</text></g>';
+  }
+  $("field").innerHTML='<g text-anchor="middle">'+svg+'</g>';
+}
+function coordinates(list){
+  const xs=list.filter(p=>!p.y).map(p=>p.x).sort((a,b)=>a-b);
+  const atGoal=list.some(p=>p.y);
+  const rail=xs.length>2 && xs.at(-1)-xs[0]===xs.length-1 ? xs[0]+"–"+xs.at(-1) : xs.join(", ");
+  if(!xs.length)return "Goal "+list[0].x;
+  return "Rail "+rail+(atGoal?" or goal":"");
+}
+function plot(frame,i,snap){
+  const view=seeing?frame.positions:path[i].map(([x,y])=>[{x,y}]);
+  const actualSample=seeing?null:Number(sample(path[i]));
+  // Never flash the live detector, including during a view change.
+  $("beam").setAttribute("fill",actualSample?"#ffd282":"#ffd2821a");
+  $("beamText").textContent=actualSample?"Detector 19 · hit":"Detector 19";
+  $("field").classList.toggle("snap",snap);
+  let desc="After "+i+" pulses. ";
+  for(const [j,list] of view.entries()){
+    const label="AB"[j], coords=coordinates(list), certain=list.length===1;
+    $("where"+label).textContent=coords;
+    desc+=label+" "+coords+". ";
+    for(let n=0;n<6;n++){
+      const el=$("mark"+j+n),start=(j?17:6)+n;
+      const p=seeing ? list.find(cell=>cell.representative===start) : n===0 ? list[0] : null;
+      el.setAttribute("opacity",p?1:0);
+      if(!p)continue;
+      el.style.transform="translate("+fx(p.x)+"px,"+fy(p.y)+"px)";
+      const dot=el.firstElementChild;
+      dot.setAttribute("stroke-dasharray",certain?"none":"4 2");
+      dot.style.fill=certain?colors[j]:colors[j]+"42";
+      el.lastElementChild.setAttribute("fill",certain?"#102937":colors[j]);
+    }
+  }
+  $("field").setAttribute("aria-label",desc);
+  $("raw").hidden=seeing;
+  if(seeing)$("sample").textContent="";
+  else sampleLabel("sample",actualSample);
+  sampleLabel("receive",frame.reading);
+  $("receivedLabel").textContent=i>1?"From pulse "+(i-1):i===1?"Initial sample":"First report";
+}
+function buildPairs(){
+  let grid='<text x="12" y="30" fill="#ff9a7b" font-weight="700">A</text>'+
+    '<text x="114" y="12" fill="#83c2ff" font-weight="700">B start</text>';
+  for(let n=0;n<6;n++){
+    grid+='<text x="'+(46+27*n)+'" y="30" fill="#bcd6eb">'+(17+n)+'</text>'+
+      '<text x="12" y="'+(46+18*n)+'" fill="#fbc4b3">'+(6+n)+'</text>';
+    for(let m=0;m<6;m++)grid+='<rect id="pair'+n+m+'" x="'+(35+27*m)+'" y="'+(36+18*n)+'" width="22" height="14" rx="3"/>';
+  }
+  $("pairs").innerHTML='<g text-anchor="middle" font-size="13">'+grid+'</g>';
+}
+function plotPairs(frame,snap){
+  $("pairs").classList.toggle("snap",snap);
+  const active=new Set(frame.worlds.map(w=>w.start.join()));
+  for(let n=0;n<6;n++)for(let m=0;m<6;m++){
+    const x=6+n,y=17+m,cell=$("pair"+n+m);
+    const selected=!seeing && x===path[0][0][0] && y===path[0][1][0];
+    cell.setAttribute("fill",selected?"#ffd282":active.has(x+","+y)?"#75d7bd":"#233f4b");
+  }
+  $("survive").textContent=active.size;
+  $("layouts").textContent=frame.layouts;
+  $("layoutLabel").textContent=frame.layouts===1?"Layout now":"Layouts now";
+  $("pairs").setAttribute("aria-label",active.size+" possible starting pairs. "+
+    ["A","B"].map((name,j)=>name+" starts at "+[...new Set(frame.worlds.map(w=>w.start[j]))].join(", ")).join(". ")+
+    ". "+frame.layouts+" distinct joint positions remain.");
+}
+
+// The explanations on the left use only information received by that
+// frame. Switch to the physical view to reveal the actual run.
+const guidance=[
+  "No sample has arrived yet. Every pairing of six starts for A and six for B is still possible. The first right pulse moves all of them.",
+  "The initial sample was clear. B could not have started on detector 19. That removes one column of six starting pairs.",
+  "The sample after the first right pulse was clear. B would have crossed the detector from cell 18, so those six starts drop out too.",
+  "Three clear samples leave B’s starting cell at 20, 21 or 22. Every possible B started past the detector. A could still have started anywhere from 6 to 11.",
+  "The 18 remaining starts give the same readings. A right pulse moves every possible position closer to its own turn.",
+  "Neither bead can be at its turn yet. Continuing right keeps enough time to try all three of B’s possible arrival times.",
+  "One more right pulse brings the earliest possible arrivals to a junction. The detector cannot tell us which bead will get there first.",
+  "B could be at 27, 28 or 29. UP parks B if it is at 29. Otherwise the wall holds it in place. UP can catch A at 18 too. Skipping this chance pushes the worst case to 19.",
+  "UP may have parked one bead, both or neither. A parked bead ignores RIGHT. Every bead still on the rail moves one cell closer.",
+  "A second possible arrival time for B. UP catches it at 29 if it started at 21. The controller still has no confirmation of who parked.",
+  "Two of B’s possible starts now lead to the same goal. One more right pulse brings the last possible B to its turn.",
+  "This is B’s last possible arrival time. UP guarantees B will be in its goal, even though its original start is still hidden.",
+  "B is certainly parked. A could be parked too, or on the rail at 15, 16 or 17. Only A can still move right.",
+  "A may be at 16, 17, 18 or already parked. UP now would leave three pulses to cover both 16 and 17. Covering both takes four (R U R U). RIGHT keeps the 17-pulse finish possible.",
+  "A could be at 17, 18, 19 or parked. The latest reading describes pulse 13. UP catches A at 18 and gives the sample from pulse 14 time to arrive.",
+  "The hit from pulse 14 just arrived. B is parked, so only A could have triggered it. UP left A on 19. Three possible starting pairs now agree on exactly one layout. LEFT returns A to 18.",
+  "The second hit came from pulse 15, before the reversal. A is now at 18. UP takes it into its goal.",
+  "Every remaining start gives the same two parked beads. The controller can stop even though B’s original starting cell is still uncertain."
+];
+function truth(i){
+  if(i===0)return "A starts at 8 and B at 22. No reading has arrived yet, so the first command is blind.";
+  if(i<7)return "Both beads move right. B began beyond the detector, so it never produces a hit. A has yet to reach its turn.";
+  if(i===7)return "B is at 29. The controller only knows that 27, 28 and 29 are possible. UP safely catches the earliest arrival.";
+  if(i===8)return "B is now parked. The controller must still allow for starts where B needs another one or two right pulses.";
+  if(i<12)return "B stays parked. The extra UP commands cover other possible starts for B. In this run A stays on the rail.";
+  if(i===12)return "The controller can now guarantee B is parked. A is one step short of its turn.";
+  if(i===13)return "A is at 18 in this run. UP would park it immediately, but would miss the deadline for another possible start. RIGHT sends A past the turn.";
+  if(i===14)return "A has reached detector 19. The live sample is 1. The controller still sees the previous 0. UP leaves A on 19.";
+  if(i===15)return "The first hit arrives one pulse late. The controller can finally identify A’s position and send LEFT.";
+  if(i===16)return "A is back at 18. The second 1 describes the previous pulse. The final UP parks A.";
+  return "Both beads have reached their goals in 17 pulses. The controller never needed to learn B’s exact starting position.";
+}
+
+let tick=0,timer=null,seeing=true;
 function pause(){
   clearInterval(timer);timer=null;
   $("play").textContent=tick===word.length?"↺ Replay":"▶ Play";
@@ -420,53 +715,83 @@ function sampleLabel(id,bit){
   $(id).textContent=bit===null?"Pending":bit?"1 · Hit":"0 · Clear";
   $(id).classList.toggle("on",Boolean(bit));
 }
-function show(i){
-  tick=i;
-  const state=path[tick], bit=sample(state), delivered=tick?sample(path[tick-1]):null;
-  state.forEach(([x,y],j)=>$("bead"+(j?"B":"A")).style.transform="translate("+fx(x)+"px,"+fy(y)+"px)");
-  $("field").setAttribute("aria-label","After "+tick+" pulses. A at "+state[0][0]+(state[0][1]?" in the branch":" on the rail")+". B at "+state[1][0]+(state[1][1]?" in the branch":" on the rail")+".");
-  $("beam").setAttribute("fill",bit?"#ffd282":"#ffd28227");
-  sampleLabel("sample",bit);
-  sampleLabel("receive",delivered);
-  $("next").textContent=names[word[tick]]||"Stop";
-  $("time").value=i;$("clock").textContent=i+" / "+word.length;
-  $("back").disabled=!i;$("step").disabled=i===word.length;
-  for(const [j,b] of Array.from($("sequence").children).entries()){
+function decision(i){
+  const cmd=word[i],left=word.length-i;
+  $("next").textContent=cmd?"Next pulse "+(i+1)+" · "+names[cmd].toUpperCase():"Stop · Both home";
+  $("left").textContent=left+" pulse"+(left===1?"":"s")+" left";
+  $("caption").textContent=seeing?guidance[i]:truth(i);
+  $("compare").hidden=!cmd;
+  $("choices").innerHTML=cmd ? [..."URDL"].map((a,n)=>
+    '<div class="'+(a===cmd?"best":"")+'">'+names[a]+' <strong>'+alternatives[i][n]+'</strong></div>').join(""):"";
+}
+function renderSequence(i){
+  for(const [j,b] of Array.from($("sequence").querySelectorAll("button")).entries()){
+    const due=j===i+1, visible=j>0 && (j<=i || due || !seeing);
+    const sent=visible?word[j-1]:"";
+    const received=j>0 && j<=i?String(eye[j].reading):"";
     b.classList.toggle("past",j<i);
-    b.setAttribute("aria-pressed",j+1===i);
+    b.classList.toggle("due",due);
+    b.setAttribute("aria-pressed",j===i);
+    b.children[1].textContent=sent||"·";
+    b.children[2].textContent=received||"·";
+    b.children[2].classList.toggle("received",received==="1");
+    b.title=j===0?"Initial state":"Pulse "+j+(sent?" · "+names[sent]:"")+(received?" · Received "+received:"");
+    b.setAttribute("aria-label",b.title);
   }
-  $("caption").textContent=i===0?"At startup the first sample is still in transit. The controller sends a blind right pulse.":
-    i<7?"Both beads move right together. The detector is still clear.":
-    i===7?"B has reached its turn at cell 29. The next upward pulse takes B into the branch.":
-    i===8?"B is parked. Further right pulses move only A.":
-    i<13?"The controller tries upward pulses at possible arrival times. A stays on the rail.":
-    i===13?"A is at cell 18. From the readings received so far the controller cannot tell. It sends one more right pulse.":
-    i===14?"A is on the detector at 19. The bit sampled now is 1, but the controller still sees 0. An upward pulse leaves A in place.":
-    i===15?"The hit from pulse 14 arrives. The controller reverses, bringing A back one cell.":
-    i===16?"A is back at 18. The second hit describes the previous state. The controller sends A up.":
-    "Both beads are home on pulse 17. The delay has cost no additional pulses against the best instant detector.";
+}
+function show(i,forceSnap=false){
+  const snap=forceSnap||Math.abs(i-tick)!==1;
+  tick=i;
+  const frame=eye[i];
+  plot(frame,i,snap);
+  plotPairs(frame,snap);
+  decision(i);
+  renderSequence(i);
+  $("time").value=i;$("clock").textContent=i+" / "+word.length+" done";
+  $("time").setAttribute("aria-valuetext",i+" of 17 pulses completed");
+  $("back").disabled=!i;$("step").disabled=i===word.length;
+  for(const [id,t] of Object.entries(jumps))$(id).setAttribute("aria-pressed",Number(t)===i);
   if(i===word.length||!timer)pause();
 }
+function perspective(useEye){
+  seeing=useEye;
+  $("eye").setAttribute("aria-pressed",seeing);
+  $("actual").setAttribute("aria-pressed",!seeing);
+  $("key").innerHTML=seeing?"<span>Possible</span><span>Certain</span>":"<span>Actual</span>";
+  $("intro").textContent=seeing?
+    "Ghosts show every position consistent with the readings so far. A solid bead means its position is certain. Reports arrive one pulse late.":
+    "A starts at 8 and B at 22. Gold marks their starting pair. Compare the live detector with what the controller receives one pulse later.";
+  show(tick,true);
+}
 function jump(i){pause();show(i)}
-for(const [j,a] of Array.from(word).entries()){
-  const b=document.createElement("button");b.textContent=a;
-  b.title="Pulse "+(j+1)+" · "+names[a];
-  b.setAttribute("aria-label",b.title);
-  b.onclick=()=>jump(j+1);
+buildField();
+buildPairs();
+$("sequence").innerHTML="<span><span>Pulse</span><span>Move</span><span>Bit in</span></span>";
+for(let j=0;j<=word.length;j++){
+  const b=document.createElement("button");
+  b.innerHTML="<small>"+j+"</small><b></b><span></span>";
+  b.onclick=()=>jump(j);
   $("sequence").append(b);
 }
+const jumps={eight:7,fourteen:13,cross:14,hit:15};
+for(const [id,t] of Object.entries(jumps))$(id).onclick=()=>jump(t);
+$("eye").onclick=()=>perspective(true);
+$("actual").onclick=()=>perspective(false);
 $("time").oninput=()=>jump(+$("time").value);
-$("cross").onclick=()=>jump(14);
 $("back").onclick=()=>jump(Math.max(0,tick-1));
 $("step").onclick=()=>jump(Math.min(word.length,tick+1));
 $("play").onclick=()=>{
   if(timer){pause();return}
-  if(tick===word.length)show(0);
+  if(tick===word.length)show(0,true);
   $("play").textContent="Ⅱ Pause";
-  timer=setInterval(()=>show(tick+1),980);
+  timer=setInterval(()=>show(tick+1),Number($("speed").value));
+};
+$("speed").onchange=()=>{
+  if(timer){pause();$("play").click()}
 };
 $("load").onclick=()=>{pause();preset([6,11,1,1]);$("k").focus({preventScroll:true});document.querySelector(".controls").scrollIntoView()};
-show(0);
+$("toEye").onclick=()=>{pause();perspective(true)};
+perspective(true);
 </script>
 </body>
 </html>

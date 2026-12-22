@@ -2,11 +2,26 @@
 
 ## When is sensor latency free?
 
-Open [the latency map](latency.html) offline. Select **Shared window** and
-increase the delay by one pulse. Then try **Downstream rescue** and **Go to
-crossing** in the replay. The map lets you change the geometry and delay.
-The replay follows a fixed start so you can see when the detector fires
-and when the controller learns about it.
+Open [the latency map](latency.html) offline and choose **Controller’s Eye**
+at the top. The replay follows one fixed run with a one-pulse delay. You
+can change the geometry and delay on the map independently of the replay.
+
+* **Why UP at 8?** pauses after seven pulses. B could occupy rail cell
+  27, 28 or 29. A shared UP catches any bead at a junction.
+* **Why RIGHT at 14?** pauses after thirteen pulses. Compare the best
+  guaranteed finishes for the four possible next commands. Choosing UP
+  would cost a pulse in the worst case, even though it would park A on
+  this particular run.
+* **Go to crossing** shows the state after pulse 14. Switch between
+  **Actual positions** and **Controller’s Eye**. Advance one pulse to
+  see the hit arrive. The 18 remaining starts shrink to three, all with
+  the same present positions.
+
+The replay filters all 36 starting pairs using only the delivered bits.
+At time t the newest bit describes the state at t−1. The matrix keeps
+distinct starts even when their present positions coincide. A dashed
+bead marks a possible position. A solid bead in Controller’s Eye means
+all compatible starts agree on the position of that bead.
 
 The [research draft](../../paper/micromaze/latency.pdf) extends the
 two-junction spacing law. Each robot starts between k+1 and 2k cells before
@@ -41,8 +56,11 @@ python -B -S -m experiments.micromaze.latency_audit --check
 python -B -S -m unittest discover -s tests -p "test_micromaze*.py"
 ```
 
-Run `node experiments/micromaze/check_latency.js` for an optional check
-of the map against the recorded audit and the replay against the paper.
+Run `node experiments/micromaze/check_latency.js` to check the map against
+the recorded audit, reconstruct each replay frame from full histories,
+and solve all 68 choices of prefix and forced next command independently.
+Each displayed finish includes pulses already spent and assumes optimal
+control thereafter. Each observation branch can stop separately.
 Striped bars mark bounds when the exact unrestricted cost needs further
 search. The classification of free latency is exact at every map cell.
 

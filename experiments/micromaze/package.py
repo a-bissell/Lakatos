@@ -33,8 +33,9 @@ def main():
     files["README.md"] = (
         b"# Lakatos magnetic microrobot maze\n\n"
         b"Start with [When Is Sensor Latency Free?](paper/micromaze/latency.pdf) "
-        b"and [the latency map](experiments/micromaze/latency.html). Try Downstream "
-        b"rescue and Go to crossing. See [the audit instructions](experiments/micromaze/README.md) "
+        b"and [the latency map](experiments/micromaze/latency.html). In Controller's Eye, "
+        b"try Why UP at 8? and Why RIGHT at 14? Switch to Actual positions to compare. "
+        b"See [the audit instructions](experiments/micromaze/README.md) "
         b"to reproduce the computations with Python.\n\n"
         b"For fixed installations, see [the installed detector result](paper/micromaze/indispensable.pdf) "
         b"and [the five-site simulator](experiments/micromaze/four-detectors.html). "
