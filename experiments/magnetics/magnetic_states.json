@@ -1,0 +1,1017 @@
+{
+  "Mn2TiSn": {
+    "grid": [
+      {
+        "high": -1.614921,
+        "low": -13.257476,
+        "nominal": -7.436198,
+        "period": 4.21
+      },
+      {
+        "high": -0.140879,
+        "low": -10.783681,
+        "nominal": -5.46228,
+        "period": 4.22
+      },
+      {
+        "high": 1.44764,
+        "low": -8.396312,
+        "nominal": -3.474336,
+        "period": 4.23
+      },
+      {
+        "high": 3.150636,
+        "low": -6.095369,
+        "nominal": -1.472367,
+        "period": 4.24
+      },
+      {
+        "high": 4.96811,
+        "low": -3.880852,
+        "nominal": 0.543629,
+        "period": 4.25
+      },
+      {
+        "high": 6.90006,
+        "low": -1.75276,
+        "nominal": 2.57365,
+        "period": 4.26
+      },
+      {
+        "high": 8.946488,
+        "low": 0.288907,
+        "nominal": 4.617698,
+        "period": 4.27
+      },
+      {
+        "high": 11.107393,
+        "low": 2.244148,
+        "nominal": 6.675771,
+        "period": 4.28
+      },
+      {
+        "high": 13.382776,
+        "low": 4.112963,
+        "nominal": 8.747869,
+        "period": 4.29
+      }
+    ],
+    "included": [
+      "d1dac882-60e9-419c-9da6-d8ea84ec8ddb",
+      "9b42fc74-5ba2-420d-884c-745fcc9a58c2",
+      "0654f0a6-8c66-4e30-b720-31a29db20989",
+      "1655479a-cec3-4e43-a349-1540f71caf0c"
+    ],
+    "interval": [
+      4.21,
+      4.29
+    ],
+    "nominal_root": 4.2473103,
+    "other_floor": 84.613748,
+    "regular_bound": 16.179167,
+    "root_range": [
+      4.2209169,
+      4.2685588
+    ]
+  },
+  "cuts": {
+    "contrast_muB_fu": 1,
+    "gap_meV_atom": 10,
+    "reference_hull_meV_atom": 50
+  },
+  "endpoint_reversals": 4,
+  "input": {
+    "coverage": {
+      "all": {
+        "comparable": 8835,
+        "comparable_10": 3675,
+        "compositions": 9072,
+        "measured_minimum": 8835,
+        "missing_minimum": 237,
+        "missing_rows": 9242,
+        "rows": 72858
+      },
+      "regular": {
+        "comparable": 2208,
+        "comparable_10": 1982,
+        "compositions": 9072,
+        "measured_minimum": 5648,
+        "missing_minimum": 3424,
+        "missing_rows": 4586,
+        "rows": 13411
+      }
+    },
+    "projection": "937660fa09f8f8d4a7daacae57d6a5bdcac51696695c4af6db0f6d6d4332c87c",
+    "rows": 106235,
+    "source": "ecccf7616fa529ed04b70904d3ba74a35b2db6f8e49078939c54b455872387a5"
+  },
+  "leads": [
+    "Mn2TiSn"
+  ],
+  "ledger_sha256": "9972c7a0e1e39f0c11dc485755f3e2fc2c8bea637abd4232978f623d5b74e914",
+  "overlaps": 10,
+  "pairs": [
+    {
+      "a": {
+        "energy": -7182.9983325,
+        "fixmag": "False",
+        "hull": 7.950717891,
+        "kind": "full",
+        "m": 2.0613828,
+        "n": 4,
+        "p": 4.026631558,
+        "phonon": "Yes",
+        "sg": "Fm-3m",
+        "uid": "e94136e8-b82a-470f-b5ef-51615f4ecedd",
+        "v": 11.541192626
+      },
+      "b": {
+        "energy": -7182.97077,
+        "fixmag": "",
+        "hull": 7.978280391,
+        "kind": "full",
+        "m": 0.1209341,
+        "n": 8,
+        "p": 3.6293857283,
+        "phonon": "",
+        "sg": "I4/mmm",
+        "uid": "1a354ae3-cf4a-40e7-9d3f-f0eae5dec726",
+        "v": 12.0408932288
+      },
+      "contrast": 1.9404487,
+      "formula": "Fe2MnGa",
+      "gap": 0.0275625,
+      "hull": 7.950717891,
+      "overlap": null,
+      "robust": false,
+      "roots": {}
+    },
+    {
+      "a": {
+        "energy": -7182.9983325,
+        "fixmag": "False",
+        "hull": 7.950717891,
+        "kind": "full",
+        "m": 2.0613828,
+        "n": 4,
+        "p": 4.026631558,
+        "phonon": "Yes",
+        "sg": "Fm-3m",
+        "uid": "e94136e8-b82a-470f-b5ef-51615f4ecedd",
+        "v": 11.541192626
+      },
+      "b": {
+        "energy": -7176.459625,
+        "fixmag": "False",
+        "hull": 14.489425391,
+        "kind": "inverse",
+        "m": 7.13294315,
+        "n": 8,
+        "p": 3.9278518802,
+        "phonon": "Yes",
+        "sg": "I-4m2",
+        "uid": "30c12cf2-c697-459d-9a17-9839e5205abd",
+        "v": 12.4095914194
+      },
+      "contrast": 5.07156035,
+      "formula": "Fe2MnGa",
+      "gap": 6.5387075,
+      "hull": 7.950717891,
+      "overlap": [
+        3.9058326,
+        4.0456874
+      ],
+      "robust": false,
+      "roots": {
+        "150": 3.9275771,
+        "200": 3.9398978
+      }
+    },
+    {
+      "a": {
+        "energy": -7182.9983325,
+        "fixmag": "False",
+        "hull": 7.950717891,
+        "kind": "full",
+        "m": 2.0613828,
+        "n": 4,
+        "p": 4.026631558,
+        "phonon": "Yes",
+        "sg": "Fm-3m",
+        "uid": "e94136e8-b82a-470f-b5ef-51615f4ecedd",
+        "v": 11.541192626
+      },
+      "b": {
+        "energy": -7175.7770225,
+        "fixmag": "",
+        "hull": 15.172027891,
+        "kind": "inverse",
+        "m": 7.25262245,
+        "n": 8,
+        "p": 3.9301549553,
+        "phonon": "",
+        "sg": "I-4m2",
+        "uid": "49c3903a-fa66-4d58-919c-cbf28a1f2f50",
+        "v": 12.441174499
+      },
+      "contrast": 5.19123965,
+      "formula": "Fe2MnGa",
+      "gap": 7.22131,
+      "hull": 7.950717891,
+      "overlap": [
+        3.9058326,
+        4.0480596
+      ],
+      "robust": false,
+      "roots": {
+        "150": 3.9221914,
+        "200": 3.936249
+      }
+    },
+    {
+      "a": {
+        "energy": -6070.178085,
+        "fixmag": "False",
+        "hull": 4.01018875,
+        "kind": "inverse",
+        "m": 0.0019403,
+        "n": 8,
+        "p": 4.1115335439,
+        "phonon": "No",
+        "sg": "I-4m2",
+        "uid": "9fe3ffc7-74b1-410a-8d60-7cc9e81f0b0a",
+        "v": 15.1127714766
+      },
+      "b": {
+        "energy": -6065.86060125,
+        "fixmag": "False",
+        "hull": 8.3276725,
+        "kind": "full",
+        "m": 6.52461755,
+        "n": 8,
+        "p": 3.9632400997,
+        "phonon": "Yes",
+        "sg": "I4/mmm",
+        "uid": "d3f51683-f20a-4e73-940c-6a5aee6c9c04",
+        "v": 15.0045521388
+      },
+      "contrast": 6.52267725,
+      "formula": "Mn2AuGa",
+      "gap": 4.31748375,
+      "hull": 4.01018875,
+      "overlap": [
+        3.9881875,
+        4.0821373
+      ],
+      "robust": true,
+      "roots": {
+        "100": 4.010776,
+        "150": 4.019269,
+        "200": 4.0235034
+      }
+    },
+    {
+      "a": {
+        "energy": -6070.178085,
+        "fixmag": "False",
+        "hull": 4.01018875,
+        "kind": "inverse",
+        "m": 0.0019403,
+        "n": 8,
+        "p": 4.1115335439,
+        "phonon": "No",
+        "sg": "I-4m2",
+        "uid": "9fe3ffc7-74b1-410a-8d60-7cc9e81f0b0a",
+        "v": 15.1127714766
+      },
+      "b": {
+        "energy": -6064.40411125,
+        "fixmag": "",
+        "hull": 9.7841625,
+        "kind": "full",
+        "m": 6.7094264,
+        "n": 8,
+        "p": 3.9638372373,
+        "phonon": "",
+        "sg": "I4/mmm",
+        "uid": "9ddc6946-a48e-4f9a-9f52-19678cde1acf",
+        "v": 15.0979598018
+      },
+      "contrast": 6.7074861,
+      "formula": "Mn2AuGa",
+      "gap": 5.77397375,
+      "hull": 4.01018875,
+      "overlap": [
+        3.9881875,
+        4.0827524
+      ],
+      "robust": true,
+      "roots": {
+        "100": 4.0022802,
+        "150": 4.0137015,
+        "200": 4.019388
+      }
+    },
+    {
+      "a": {
+        "energy": -7507.82946625,
+        "fixmag": "",
+        "hull": 41.650848448,
+        "kind": "inverse",
+        "m": 2.99962005,
+        "n": 8,
+        "p": 4.2334496425,
+        "phonon": "",
+        "sg": "F-43m",
+        "uid": "934e4179-4fcc-49a1-89dc-b1b6176769ef",
+        "v": 13.4057611394
+      },
+      "b": {
+        "energy": -7504.76729,
+        "fixmag": "",
+        "hull": 44.713024698,
+        "kind": "inverse",
+        "m": 0.9587353,
+        "n": 8,
+        "p": 3.925994933,
+        "phonon": "",
+        "sg": "I-4m2",
+        "uid": "b38ac238-3b5e-4ec0-baca-9efacd00cb8b",
+        "v": 13.795716935
+      },
+      "contrast": 2.04088475,
+      "formula": "Mn2FeSb",
+      "gap": 3.06217625,
+      "hull": 41.650848448,
+      "overlap": null,
+      "robust": false,
+      "roots": {}
+    },
+    {
+      "a": {
+        "energy": -8457.3131325,
+        "fixmag": "False",
+        "hull": 0.0,
+        "kind": "inverse",
+        "m": 0.7584493,
+        "n": 8,
+        "p": 3.8093123721,
+        "phonon": "No",
+        "sg": "I-4m2",
+        "uid": "4d8c7195-979d-4a65-b87e-224e2ae4f9a6",
+        "v": 12.7333607696
+      },
+      "b": {
+        "energy": -8450.34808875,
+        "fixmag": "",
+        "hull": 6.96504375,
+        "kind": "inverse",
+        "m": 3.00000015,
+        "n": 8,
+        "p": 4.1236805354,
+        "phonon": "",
+        "sg": "I-4m2",
+        "uid": "076caec7-c3d5-4d1e-b54e-f61359dc9f6f",
+        "v": 12.3772898351
+      },
+      "contrast": 2.24155085,
+      "formula": "Mn2IrSi",
+      "gap": 6.96504375,
+      "hull": 0.0,
+      "overlap": null,
+      "robust": false,
+      "roots": {}
+    },
+    {
+      "a": {
+        "energy": -8457.3131325,
+        "fixmag": "False",
+        "hull": 0.0,
+        "kind": "inverse",
+        "m": 0.7584493,
+        "n": 8,
+        "p": 3.8093123721,
+        "phonon": "No",
+        "sg": "I-4m2",
+        "uid": "4d8c7195-979d-4a65-b87e-224e2ae4f9a6",
+        "v": 12.7333607696
+      },
+      "b": {
+        "energy": -8450.1102225,
+        "fixmag": "",
+        "hull": 7.20291,
+        "kind": "inverse",
+        "m": 2.9999358,
+        "n": 4,
+        "p": 4.121184703,
+        "phonon": "",
+        "sg": "F-43m",
+        "uid": "02ab5a1d-8908-4014-b045-d4d498107bd4",
+        "v": 12.3734625516
+      },
+      "contrast": 2.2414865,
+      "formula": "Mn2IrSi",
+      "gap": 7.20291,
+      "hull": 0.0,
+      "overlap": null,
+      "robust": false,
+      "roots": {}
+    },
+    {
+      "a": {
+        "energy": -7535.140475,
+        "fixmag": "True",
+        "hull": 0.0,
+        "kind": "inverse",
+        "m": 0.31260435,
+        "n": 8,
+        "p": 3.6049059885,
+        "phonon": "Yes",
+        "sg": "I-4m2",
+        "uid": "f2f6ce03-ce53-48f9-ba64-42623bb6f1da",
+        "v": 11.3449877517
+      },
+      "b": {
+        "energy": -7527.3520025,
+        "fixmag": "",
+        "hull": 7.7884725,
+        "kind": "inverse",
+        "m": 1.93102575,
+        "n": 8,
+        "p": 3.7061642311,
+        "phonon": "",
+        "sg": "I-4m2",
+        "uid": "1f48e840-839e-44ee-8972-311d53d9c0b0",
+        "v": 11.2346575182
+      },
+      "contrast": 1.6184214,
+      "formula": "Mn2NiSi",
+      "gap": 7.7884725,
+      "hull": 0.0,
+      "overlap": [
+        3.5949793,
+        3.7130532
+      ],
+      "robust": false,
+      "roots": {
+        "150": 3.7025849,
+        "200": 3.6907515
+      }
+    },
+    {
+      "a": {
+        "energy": -8076.77842375,
+        "fixmag": "False",
+        "hull": 0.0,
+        "kind": "inverse",
+        "m": 0.9630454,
+        "n": 8,
+        "p": 3.817762977,
+        "phonon": "No",
+        "sg": "I-4m2",
+        "uid": "c4fde7b5-9e8f-43eb-b8ab-1e82a307cbc5",
+        "v": 12.6054294506
+      },
+      "b": {
+        "energy": -8072.1708075,
+        "fixmag": "",
+        "hull": 4.60761625,
+        "kind": "inverse",
+        "m": 3.00000005,
+        "n": 8,
+        "p": 4.1074365531,
+        "phonon": "",
+        "sg": "F-43m",
+        "uid": "1812596a-0863-4643-a91b-591c5d658d32",
+        "v": 12.2549736218
+      },
+      "contrast": 2.03695465,
+      "formula": "Mn2RhSi",
+      "gap": 4.60761625,
+      "hull": 0.0,
+      "overlap": null,
+      "robust": false,
+      "roots": {}
+    },
+    {
+      "a": {
+        "energy": -8076.77842375,
+        "fixmag": "False",
+        "hull": 0.0,
+        "kind": "inverse",
+        "m": 0.9630454,
+        "n": 8,
+        "p": 3.817762977,
+        "phonon": "No",
+        "sg": "I-4m2",
+        "uid": "c4fde7b5-9e8f-43eb-b8ab-1e82a307cbc5",
+        "v": 12.6054294506
+      },
+      "b": {
+        "energy": -8071.6656175,
+        "fixmag": "",
+        "hull": 5.11280625,
+        "kind": "inverse",
+        "m": 2.9999927,
+        "n": 4,
+        "p": 4.1081404921,
+        "phonon": "",
+        "sg": "F-43m",
+        "uid": "2f5d3b0f-93c9-44cb-8b95-cb805238e255",
+        "v": 12.2563420565
+      },
+      "contrast": 2.0369473,
+      "formula": "Mn2RhSi",
+      "gap": 5.11280625,
+      "hull": 0.0,
+      "overlap": null,
+      "robust": false,
+      "roots": {}
+    },
+    {
+      "a": {
+        "energy": -8109.6585125,
+        "fixmag": "False",
+        "hull": 0.0,
+        "kind": "inverse",
+        "m": 2.0059801,
+        "n": 4,
+        "p": 4.1661319172,
+        "phonon": "Yes",
+        "sg": "F-43m",
+        "uid": "a34cd2ca-f5c2-4083-9dc6-a37770ff3ad5",
+        "v": 12.7827431671
+      },
+      "b": {
+        "energy": -8108.0438425,
+        "fixmag": "",
+        "hull": 1.61467,
+        "kind": "inverse",
+        "m": 0.0522457,
+        "n": 8,
+        "p": 3.8065985812,
+        "phonon": "",
+        "sg": "I-4m2",
+        "uid": "c9943c6a-6e9a-46cd-8528-db3ffbb870a0",
+        "v": 13.308102594
+      },
+      "contrast": 1.9537344,
+      "formula": "Mn2RuGe",
+      "gap": 1.61467,
+      "hull": 0.0,
+      "overlap": null,
+      "robust": false,
+      "roots": {}
+    },
+    {
+      "a": {
+        "energy": -7544.76034125,
+        "fixmag": "False",
+        "hull": 37.308228812,
+        "kind": "full",
+        "m": 1.97071195,
+        "n": 8,
+        "p": 4.3358912,
+        "phonon": "Yes",
+        "sg": "Fm-3m",
+        "uid": "d1dac882-60e9-419c-9da6-d8ea84ec8ddb",
+        "v": 14.4242869601
+      },
+      "b": {
+        "energy": -7540.89162,
+        "fixmag": "",
+        "hull": 41.176950062,
+        "kind": "full",
+        "m": 3.07749535,
+        "n": 8,
+        "p": 4.199961334,
+        "phonon": "",
+        "sg": "I4/mmm",
+        "uid": "0654f0a6-8c66-4e30-b720-31a29db20989",
+        "v": 14.8553832739
+      },
+      "contrast": 1.1067834,
+      "formula": "Mn2TiSn",
+      "gap": 3.86872125,
+      "hull": 37.308228812,
+      "overlap": [
+        4.2058145,
+        4.3259602
+      ],
+      "robust": true,
+      "roots": {
+        "100": 4.2376985,
+        "150": 4.2473103,
+        "200": 4.2520922
+      }
+    },
+    {
+      "a": {
+        "energy": -7544.76034125,
+        "fixmag": "False",
+        "hull": 37.308228812,
+        "kind": "full",
+        "m": 1.97071195,
+        "n": 8,
+        "p": 4.3358912,
+        "phonon": "Yes",
+        "sg": "Fm-3m",
+        "uid": "d1dac882-60e9-419c-9da6-d8ea84ec8ddb",
+        "v": 14.4242869601
+      },
+      "b": {
+        "energy": -7540.86237,
+        "fixmag": "",
+        "hull": 41.206200062,
+        "kind": "full",
+        "m": 3.2044274,
+        "n": 8,
+        "p": 4.1792083015,
+        "phonon": "",
+        "sg": "I4/mmm",
+        "uid": "1655479a-cec3-4e43-a349-1540f71caf0c",
+        "v": 14.9145517755
+      },
+      "contrast": 1.23371545,
+      "formula": "Mn2TiSn",
+      "gap": 3.89797125,
+      "hull": 37.308228812,
+      "overlap": [
+        4.2058145,
+        4.3045846
+      ],
+      "robust": true,
+      "roots": {
+        "100": 4.2306215,
+        "150": 4.2389464,
+        "200": 4.2430909
+      }
+    },
+    {
+      "a": {
+        "energy": -6092.89595375,
+        "fixmag": "True",
+        "hull": 15.661519393,
+        "kind": "full",
+        "m": 1.36025055,
+        "n": 8,
+        "p": 3.9522078056,
+        "phonon": "Yes",
+        "sg": "I4/mmm",
+        "uid": "b01f27a7-1cd1-4297-920f-b7de2663df82",
+        "v": 16.4450212851
+      },
+      "b": {
+        "energy": -6089.86331875,
+        "fixmag": "",
+        "hull": 18.694154393,
+        "kind": "full",
+        "m": 5e-08,
+        "n": 8,
+        "p": 3.9453611311,
+        "phonon": "",
+        "sg": "I4/mmm",
+        "uid": "db5ef1c6-2e55-4ea5-86d8-fd8f17839a01",
+        "v": 16.3816435647
+      },
+      "contrast": 1.3602505,
+      "formula": "Ti2AuAl",
+      "gap": 3.032635,
+      "hull": 15.661519393,
+      "overlap": [
+        3.8336416,
+        4.063722
+      ],
+      "robust": false,
+      "roots": {}
+    },
+    {
+      "a": {
+        "energy": -5876.0910025,
+        "fixmag": "True",
+        "hull": 33.664111143,
+        "kind": "full",
+        "m": 1.0462723,
+        "n": 8,
+        "p": 4.0458197207,
+        "phonon": "Yes",
+        "sg": "I4/mmm",
+        "uid": "e9ceca69-f1e2-4d79-b197-55d87c43d4a6",
+        "v": 16.4403356855
+      },
+      "b": {
+        "energy": -5875.99679625,
+        "fixmag": "",
+        "hull": 33.758317393,
+        "kind": "full",
+        "m": 8.45e-06,
+        "n": 8,
+        "p": 4.0430503653,
+        "phonon": "",
+        "sg": "I4/mmm",
+        "uid": "5a9e4ac3-5ad3-4ecf-ae52-552329cc5d96",
+        "v": 16.3894097601
+      },
+      "contrast": 1.04626385,
+      "formula": "Ti2AuGa",
+      "gap": 0.09420625,
+      "hull": 33.664111143,
+      "overlap": [
+        3.9244451,
+        4.1643419
+      ],
+      "robust": false,
+      "roots": {
+        "100": 4.0175069,
+        "150": 4.0264333,
+        "200": 4.030915
+      }
+    },
+    {
+      "a": {
+        "energy": -5639.4355775,
+        "fixmag": "False",
+        "hull": 46.817051169,
+        "kind": "full",
+        "m": 1.6502376,
+        "n": 8,
+        "p": 4.1664118325,
+        "phonon": "Yes",
+        "sg": "I4/mmm",
+        "uid": "51e6db10-c23d-4fcd-ab6c-c842f0e58ccf",
+        "v": 18.1509579279
+      },
+      "b": {
+        "energy": -5633.7804475,
+        "fixmag": "",
+        "hull": 52.472181169,
+        "kind": "full",
+        "m": 0.0,
+        "n": 8,
+        "p": 4.1425775115,
+        "phonon": "",
+        "sg": "I4/mmm",
+        "uid": "e2e3bb6c-a5e9-4728-ae76-aeff7a792fa9",
+        "v": 18.0173040919
+      },
+      "contrast": 1.6502376,
+      "formula": "Ti2AuIn",
+      "gap": 5.65513,
+      "hull": 46.817051169,
+      "overlap": [
+        4.0414195,
+        4.2668548
+      ],
+      "robust": false,
+      "roots": {
+        "200": 4.0630622
+      }
+    }
+  ],
+  "panels": {
+    "all": {
+      "alternative_phonons": 33,
+      "by_hull": {
+        "0": {
+          "formulas": 4,
+          "pairs": 6
+        },
+        "100": {
+          "formulas": 30,
+          "pairs": 43
+        },
+        "25": {
+          "formulas": 7,
+          "pairs": 12
+        },
+        "50": {
+          "formulas": 11,
+          "pairs": 17
+        }
+      },
+      "formulas": 318,
+      "pairs": 460,
+      "same_size": {
+        "formulas": 284,
+        "pairs": 349
+      },
+      "sensitivity": {
+        "1/0.5": {
+          "formulas": 102,
+          "pairs": 115
+        },
+        "1/1": {
+          "formulas": 44,
+          "pairs": 49
+        },
+        "1/2": {
+          "formulas": 12,
+          "pairs": 12
+        },
+        "10/0.5": {
+          "formulas": 652,
+          "pairs": 936
+        },
+        "10/1": {
+          "formulas": 318,
+          "pairs": 460
+        },
+        "10/2": {
+          "formulas": 81,
+          "pairs": 121
+        },
+        "2/0.5": {
+          "formulas": 182,
+          "pairs": 221
+        },
+        "2/1": {
+          "formulas": 74,
+          "pairs": 85
+        },
+        "2/2": {
+          "formulas": 20,
+          "pairs": 23
+        },
+        "20/0.5": {
+          "formulas": 1017,
+          "pairs": 1694
+        },
+        "20/1": {
+          "formulas": 542,
+          "pairs": 899
+        },
+        "20/2": {
+          "formulas": 153,
+          "pairs": 257
+        },
+        "5/0.5": {
+          "formulas": 391,
+          "pairs": 520
+        },
+        "5/1": {
+          "formulas": 158,
+          "pairs": 208
+        },
+        "5/2": {
+          "formulas": 43,
+          "pairs": 55
+        }
+      }
+    },
+    "regular": {
+      "alternative_phonons": 0,
+      "by_hull": {
+        "0": {
+          "formulas": 0,
+          "pairs": 0
+        },
+        "100": {
+          "formulas": 4,
+          "pairs": 4
+        },
+        "25": {
+          "formulas": 0,
+          "pairs": 0
+        },
+        "50": {
+          "formulas": 0,
+          "pairs": 0
+        }
+      },
+      "formulas": 99,
+      "pairs": 137,
+      "same_size": {
+        "formulas": 70,
+        "pairs": 75
+      },
+      "sensitivity": {
+        "1/0.5": {
+          "formulas": 56,
+          "pairs": 61
+        },
+        "1/1": {
+          "formulas": 5,
+          "pairs": 6
+        },
+        "1/2": {
+          "formulas": 1,
+          "pairs": 1
+        },
+        "10/0.5": {
+          "formulas": 223,
+          "pairs": 284
+        },
+        "10/1": {
+          "formulas": 99,
+          "pairs": 137
+        },
+        "10/2": {
+          "formulas": 28,
+          "pairs": 40
+        },
+        "2/0.5": {
+          "formulas": 98,
+          "pairs": 109
+        },
+        "2/1": {
+          "formulas": 15,
+          "pairs": 16
+        },
+        "2/2": {
+          "formulas": 3,
+          "pairs": 3
+        },
+        "20/0.5": {
+          "formulas": 297,
+          "pairs": 377
+        },
+        "20/1": {
+          "formulas": 150,
+          "pairs": 201
+        },
+        "20/2": {
+          "formulas": 59,
+          "pairs": 81
+        },
+        "5/0.5": {
+          "formulas": 159,
+          "pairs": 192
+        },
+        "5/1": {
+          "formulas": 45,
+          "pairs": 61
+        },
+        "5/2": {
+          "formulas": 7,
+          "pairs": 8
+        }
+      }
+    }
+  },
+  "scope": "sampled",
+  "volume": {
+    "closest_agree": 90,
+    "exceptions": [
+      "Mn2FeAl",
+      "Fe2CrAs",
+      "V2FeGa",
+      "Fe2CrSb",
+      "Cr2FeSi",
+      "V2FeAl",
+      "Rh2MoIn",
+      "V2RuSi",
+      "Cd2TaGa"
+    ],
+    "pairs_agree": 126,
+    "scope": "sampled",
+    "seeds": [
+      "Fe2MnSb",
+      "Rh2NiSi"
+    ],
+    "status": "REFUTED",
+    "witness": {
+      "a": {
+        "energy": -7565.0130675,
+        "fixmag": "",
+        "hull": 58.168565431,
+        "kind": "full",
+        "m": 0.9352548,
+        "n": 4,
+        "p": 4.0526884287,
+        "phonon": "",
+        "sg": "Fm-3m",
+        "uid": "6310a394-9868-4c36-8e4d-2dbe23863c55",
+        "v": 11.7666994335
+      },
+      "b": {
+        "energy": -7563.63124,
+        "fixmag": "",
+        "hull": 59.550392931,
+        "kind": "full",
+        "m": 3.5290655,
+        "n": 4,
+        "p": 4.0352470884,
+        "phonon": "",
+        "sg": "Fm-3m",
+        "uid": "ff0445b2-a207-4cb9-8235-298db4902610",
+        "v": 11.6154331407
+      },
+      "formula": "Mn2FeAl",
+      "gap": 1.3818275,
+      "lowest": {
+        "energy": -7665.033875,
+        "fixmag": "False",
+        "hull": 0.0,
+        "kind": "inverse",
+        "m": 0.76027605,
+        "n": 8,
+        "p": 3.6950040638,
+        "phonon": "Yes",
+        "sg": "I-4m2",
+        "uid": "dc97b4de-b4c6-44d8-ad49-29e5a3b6dc5f",
+        "v": 12.2763790762
+      },
+      "penalty": 100.0208075
+    }
+  }
+}

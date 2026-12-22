@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Competing magnetic states · Lakatos magnetics</title>
+<style>
+:root{font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#122f47;background:#f2f6f7;--ink:#122f47;--muted:#496378;--a:#006f68;--b:#ad461a;--line:#d6e2e6;--pad:clamp(14px,2.2vw,24px)}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1200px;padding:clamp(12px,3vw,35px)}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(29px,4.2vw,47px);line-height:1.1;letter-spacing:-.045em;margin:16px 0 9px}
+h2{font-size:clamp(21px,2.4vw,28px);letter-spacing:-.035em;line-height:1.25}
+h3{font-size:16px;letter-spacing:-.015em}
+p,small,figcaption{color:var(--muted)}
+strong{color:var(--ink)}
+a{color:var(--a);text-underline-offset:3px}
+header,footer,.line,.picker,.tabs,.brand,.key{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+header,.tag{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--a)}
+.brand{gap:9px}
+.lead{max-width:92ch}
+.picker{margin:22px 0 12px}
+.tabs{justify-content:flex-start;gap:5px}
+button,select{background:white;color:var(--ink);font:600 14px/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums;border:1px solid #acc2cd;border-radius:8px;cursor:pointer;padding:9px 12px;min-height:41px;max-width:100%}
+button:hover,select:hover{background:#e3f3f0}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+:focus-visible{outline:3px solid #397ab7;outline-offset:3px}
+select{font-size:13px;flex:1;max-width:405px;min-width:295px}
+main,details{border:1px solid var(--line);background:white;border-radius:15px}
+main{overflow:hidden}
+.overview{padding:18px var(--pad);border-bottom:1px solid var(--line);gap:14px}
+#comparison{font-size:14px;margin-top:4px}
+.stats{display:flex;gap:clamp(15px,3.5vw,43px)}
+.stats b,.stats small{display:block;line-height:1.3}
+.stats b{font-weight:650;font-size:21px;letter-spacing:-.035em}
+.stats small,figcaption,.note,footer,details p{font-size:13px}
+.stats small{margin-top:4px}
+.workbench{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(324px,1fr)}
+section,aside{padding:var(--pad);min-width:0}
+aside{background:#f6fafb;border-left:1px solid var(--line)}
+.key{font-weight:700;font-size:13px;color:var(--muted);gap:6px 14px;justify-content:flex-start}
+.key>span{display:flex;align-items:center;gap:6px}
+.a{color:var(--a)}
+.b{color:var(--b)}
+.key i{height:0;width:23px;border-bottom:3px solid currentColor}
+.key .b i{border-bottom-style:dashed}
+.key .zone{height:11px;width:12px;border:1px solid #b4d4cd;background:#e1f2ee}
+figure{margin-top:13px}
+#plot{display:block;width:100%;height:clamp(240px,24vw,293px);touch-action:pan-y;cursor:crosshair}
+#plot.off{cursor:default}
+#axis{text-align:center;font-size:13px;margin:0 0 6px;color:var(--muted)}
+figcaption{margin:4px 0 17px}
+.sliders{display:grid;gap:10px}
+label{font-size:14px;font-weight:600}
+output{font-weight:750;letter-spacing:-.01em;color:var(--ink)}
+input[type=range]{display:block;width:100%;accent-color:var(--a);cursor:pointer;margin:3px 0 0;min-height:25px}
+input:disabled{cursor:default}
+.readout{border-bottom:1px solid var(--line);padding-bottom:13px}
+#preferred{display:block;font-size:23px;font-weight:700;letter-spacing:-.035em;line-height:1.25;margin:6px 0 4px}
+.card{background:white;border:1px solid var(--line);border-left:4px solid currentColor;padding:10px 13px 11px;border-radius:9px;margin-top:11px}
+.card .line{font-size:14px;gap:3px 8px}
+.card .line b{font-size:17px;letter-spacing:-.02em}
+.card p{font-size:13px;margin-top:4px}
+.card .model{color:var(--ink);font-weight:600}
+#roots{margin-top:16px}
+#cross{font-size:15px;font-weight:650;line-height:1.4;margin-bottom:5px}
+#robust{font-size:13px}
+#jumps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#jumps:empty{display:none}
+#jumps button{font-size:13px;min-height:36px;padding:6px 10px}
+#warning{background:#fff3e1;color:#7b3f0d;font-size:14px;padding:13px var(--pad);border-top:1px solid #efd7b3}
+#warning:empty{display:none}
+details{margin:14px 0;padding:15px var(--pad)}
+summary{cursor:pointer;font-weight:650;font-size:15px}
+details p{margin-top:9px;max-width:108ch}
+footer{color:var(--muted)}
+@media(max-width:910px){
+ .workbench{grid-template-columns:1fr}
+ aside{border-top:1px solid var(--line);border-left:0}
+ .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .overview{align-items:flex-start}
+ #plot{height:275px}
+ select{width:100%;max-width:none;min-width:0;flex:none}
+}
+@media(max-width:580px){
+ header{letter-spacing:.04em;font-size:10px}
+ .brand{gap:4px}
+ .tabs{display:grid;grid-template-columns:repeat(2,1fr);width:100%}
+ .tabs button{padding:7px}
+ .lead{font-size:15px}
+ select{font-size:12px;padding:8px 6px}
+ .overview{padding:15px var(--pad)}
+ .stats{width:100%;gap:7px;justify-content:space-between}
+ .stats small{font-size:11px;max-width:95px}
+ .stats b{font-size:18px}
+ .cards{display:block}
+ #plot{height:219px}
+ .key{gap:4px 10px;font-size:12px}
+ .key i{width:14px}
+ .key .zone{width:9px;height:9px}
+ label{font-size:13px}
+ #preferred{font-size:21px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <svg width="23" height="26" viewBox="0 0 24 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
+   <path d="M12 2 22 8 22 19 12 24 2 19 2 8Z M2 8 12 14 22 8 M12 14V24"/>
+   <g fill="currentColor"><circle cx="12" cy="2" r="1.6"/><circle cx="12" cy="14" r="2.5"/><circle cx="2" cy="19" r="1.6"/><circle cx="22" cy="19" r="1.6"/></g>
+  </svg>
+  Lakatos / Magnetics
+ </div>
+ <span>04 · Competing states</span>
+</header>
+<h1>Can strain change which state wins?</h1>
+<p class="lead">Explore <strong id="total"></strong> from published Heusler calculations. Move the in-plane period to compare two elastic energy estimates at the same film geometry. The magnetic moments come from the original relaxed states.</p>
+<div class="picker">
+ <div class="tabs" id="shortcuts" role="group" aria-label="Featured compounds"></div>
+ <select id="candidate" aria-label="All candidates ordered by formula and energy gap"></select>
+</div>
+<main>
+ <div class="line overview">
+  <div><h2 id="formula"></h2><p id="comparison"></p></div>
+  <div class="stats">
+   <div><b id="gap"></b><small>Gap · meV/atom</small></div>
+   <div><b id="contrast"></b><small>|ΔM| · μB/f.u.</small></div>
+   <div><b id="hull"></b><small>A above hull · meV/atom</small></div>
+  </div>
+ </div>
+ <div class="workbench">
+  <section>
+   <div class="key">
+    <span class="a"><i></i>State A</span>
+    <span class="b"><i></i>State B</span>
+    <span><i class="zone"></i>Common window</span>
+   </div>
+   <figure>
+    <svg id="plot" role="img" aria-label="Two estimated strain energy curves versus in-plane repeat distance" aria-describedby="caption"></svg>
+    <div id="axis">Square (001) in-plane period · Å</div>
+    <figcaption id="caption"></figcaption>
+   </figure>
+   <div class="sliders">
+    <div>
+     <label for="period" class="line">Imposed period <output id="distance" for="period"></output></label>
+     <input id="period" type="range" min="0" max="1000" value="500" step="1">
+    </div>
+    <div>
+     <label for="modulus" class="line">Assumed biaxial modulus <output id="stiffness" for="modulus">150 GPa</output></label>
+     <input id="modulus" type="range" min="100" max="200" step="5" value="150">
+     <div class="line note"><span>100 GPa</span><span>200 GPa</span></div>
+    </div>
+   </div>
+  </section>
+  <aside>
+   <div class="readout" aria-live="polite">
+    <div class="tag">Two-state estimate</div>
+    <span id="preferred"></span>
+    <p id="reading" class="note"></p>
+   </div>
+   <div class="cards">
+    <div class="card a">
+     <div class="line"><h3 id="aName"></h3><b id="aM"></b></div>
+     <p id="aModel" class="model"></p><p id="aInfo"></p>
+    </div>
+    <div class="card b">
+     <div class="line"><h3 id="bName"></h3><b id="bM"></b></div>
+     <p id="bModel" class="model"></p><p id="bInfo"></p>
+    </div>
+   </div>
+   <div id="roots">
+    <h3 id="cross"></h3><p id="robust"></p><div id="jumps"></div>
+   </div>
+  </aside>
+ </div>
+ <div id="warning"></div>
+</main>
+<details open>
+ <summary>How to read this screen</summary>
+ <p><strong>Selection.</strong> State A is the lowest reported energy at a given composition across regular and inverse cubic and tetragonal entries. A is within 50 meV/atom of the reported hull. B is at most 10 meV/atom higher and its moment magnitude differs by at least 1 μB per formula unit. Each entry compares two states. Other states can still be lower at the imposed period.</p>
+ <p><strong>Illustrative elastic model.</strong> For each state, E(p) = E₀ + 6.241509 × B × V × (p/p₀ − 1)² in meV/atom. E₀ is the relaxed energy relative to A. V is the volume per atom in Å³. The slider assumes both states have the same biaxial modulus B in GPa. The curves stop at ±3% from each state’s relaxed square period p₀. This cutoff is a modeling choice.</p>
+ <p><strong>Mn₂TiSn follow-up.</strong> A separate calculation compares all four regular entries. The lowest cubic-like and tetragonal-like curves cross once between 4.221 and 4.269 Å (rounded), allowing 100–200 GPa and ±1 meV/atom independently per state. The plot above shows only the selected pair. <a href="https://doi.org/10.1063/1.3672395">Kharel and colleagues</a> found a competing hexagonal phase in bulk samples.</p>
+ <p><strong>Evidence.</strong> The endpoint check varies the two moduli independently from 100 to 200 GPa and the energy gap by ±1 meV/atom. A crossing in this model suggests a constrained calculation to try. No strained DFT calculations were run here. Reversible switching, phase stability and the magnetic response of a grown film remain untested.</p>
+</details>
+<footer>
+ <span>Adapted from <a href="https://www.nims.go.jp/group/spintheory/database/">NIMS DXMag HeuslerDB</a> · 16 Sep 2026 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+ <a href="https://doi.org/10.1016/j.actamat.2025.121312">Xiao &amp; Tadano (2025)</a>
+</footer>
+<script>
+"use strict";
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const formula=f=>f.replace(/2/g,"₂");
+const signed=(v,n)=>(v<0?"−":v>0?"+":"")+Math.abs(v).toFixed(n);
+const kind=s=>s.kind==="full"?"regular":"inverse";
+const frame=s=>[.97*s.p,1.03*s.p];
+const energy=(s,p,b)=>6.24150907446*b*s.v*(p/s.p-1)**2;
+const pairs=[...data.pairs].sort((x,y)=>x.formula.localeCompare(y.formula)||x.gap-y.gap);
+const shortcuts=["Mn2TiSn","Mn2NiSi","Fe2MnGa","Ti2AuGa"];
+$("total").textContent=pairs.length+" pairs across "+new Set(pairs.map(p=>p.formula)).size+" compositions";
+for(const [i,d] of pairs.entries()){
+ const text=formula(d.formula)+" · "+d.a.sg+" → "+d.b.sg+" · "+d.gap.toFixed(3)+" meV/atom";
+ $("candidate").add(new Option(text,String(i)));
+}
+for(const f of shortcuts){
+ const i=pairs.findIndex(p=>p.formula===f);
+ if(i===-1)continue;
+ const btn=document.createElement("button");
+ btn.textContent=formula(f);
+ btn.value=String(i);
+ btn.onclick=()=>selectPair(i);
+ $("shortcuts").append(btn);
+}
+let d,lo,hi,p,modulus=150,roots=[],cursor;
+function gapAt(x){
+ return d.gap+energy(d.b,x,modulus)-energy(d.a,x,modulus);
+}
+// Fit the exact quadratic on a centered, unit-width domain to avoid cancellation.
+function intersections(){
+ if(hi<=lo)return [];
+ const c=gapAt((lo+hi)/2),l=gapAt(lo),r=gapAt(hi);
+ const a=(l+r)/2-c,b=(r-l)/2;
+ let zs=[];
+ if(Math.abs(a)<1e-10){
+  if(Math.abs(b)>1e-10)zs=[-c/b];
+ }else{
+  const discriminant=b*b-4*a*c;
+  if(discriminant<=0)return [];
+  const q=-.5*(b+(b>=0?1:-1)*Math.sqrt(discriminant));
+  zs=[q/a,c/q];
+ }
+ return zs.filter(z=>Math.abs(z)<=1).map(z=>(hi+lo+z*(hi-lo))/2).sort((x,y)=>x-y);
+}
+function draw(){
+ const svg=$("plot"),w=svg.clientWidth,h=svg.clientHeight;
+ if(!w||!h)return;
+ const ax=frame(d.a),bx=frame(d.b);
+ const left=Math.min(ax[0],bx[0]),right=Math.max(ax[1],bx[1]);
+ const x0=33,x1=w-20,y0=29,y1=h-25;
+ const peak=Math.max(energy(d.a,ax[0],modulus),d.gap+energy(d.b,bx[1],modulus));
+ const step=Math.max(1,Math.ceil(peak/4)),limit=step*4;
+ const x=q=>x0+(q-left)*(x1-x0)/(right-left);
+ const y=e=>y1-e*(y1-y0)/limit;
+ const pieces=['<g font-size="12" fill="#496378"><text x="0" y="13">Energy relative to relaxed A · meV/atom</text>'];
+ if(lo<hi){
+  pieces.push('<rect x="'+x(lo)+'" y="'+y0+'" width="'+(x(hi)-x(lo))+'" height="'+(y1-y0)+'" fill="#e1f2ee"/>');
+ }
+ for(let i=0;i<=4;i++){
+  const v=i*step;
+  pieces.push('<path d="M'+x0+' '+y(v)+' H'+x1+'" stroke="'+(i?"#d5e2e5":"#93a9b5")+'"/>',
+    '<text x="'+(x0-7)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>');
+ }
+ const nt=w<450?4:6;
+ for(let i=0;i<=nt;i++){
+  const v=left+i*(right-left)/nt;
+  pieces.push('<text text-anchor="middle" x="'+x(v)+'" y="'+(y1+18)+'">'+v.toFixed(2)+'</text>');
+ }
+ pieces.push("</g>");
+ function curve(s,base,color,dash){
+  const [u,v]=frame(s);
+  let path="";
+  for(let i=0;i<=120;i++){
+   const q=u+(v-u)*i/120;
+   path+=(i?" L":"M")+x(q)+" "+y(base+energy(s,q,modulus));
+  }
+  pieces.push('<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="2.7" stroke-dasharray="'+dash+'"/>');
+ }
+ curve(d.a,0,"#006f68","none");
+ curve(d.b,d.gap,"#ad461a","7 4");
+ for(const q of roots){
+  const a=x(q),b=y(energy(d.a,q,modulus));
+  pieces.push('<path d="M'+a+' '+(b-6)+' l6 6 -6 6 -6 -6 Z" stroke="#17354a" stroke-width="1.7" fill="white"/>');
+ }
+ if(p!==null){
+  pieces.push('<path stroke="#183b51" stroke-width="1.5" d="M'+x(p)+' '+y0+' V'+y1+'"/>');
+  for(const [q,base,ink] of [[d.a,0,"#006f68"],[d.b,d.gap,"#ad461a"]]){
+   pieces.push('<circle cx="'+x(p)+'" cy="'+y(base+energy(q,p,modulus))+'" r="4.3" stroke="white" stroke-width="1.7" fill="'+ink+'"/>');
+  }
+ }
+ svg.innerHTML=pieces.join("");
+ cursor=px=>left+(px-x0)*(right-left)/(x1-x0);
+}
+function update(){
+ $("distance").textContent=p===null?"No overlap":p.toFixed(5)+" Å";
+ $("period").setAttribute("aria-valuetext",$("distance").textContent);
+ const delta=p===null?0:gapAt(p);
+ const tied=Math.abs(delta)<.0005;
+ $("preferred").textContent=p===null?"No common period":tied?"Equal within 0.001 meV/atom":delta>0?"State A is lower":"State B is lower";
+ $("preferred").className=p===null||tied?"":delta>0?"a":"b";
+ $("reading").textContent=p===null?"The two ±3% windows do not overlap.":tied?"At this period the energy curves nearly coincide.":"Estimated margin of "+Math.abs(delta).toFixed(3)+" meV/atom at "+p.toFixed(4)+" Å.";
+ for(const k of ["a","b"]){
+  const s=d[k],base=k==="a"?0:d.gap;
+  $(k+"Model").textContent=p===null?"Outside shared model range":signed((p/s.p-1)*100,3)+"% strain · "+(base+energy(s,p,modulus)).toFixed(3)+" meV/atom";
+ }
+ draw();
+}
+function setPeriod(value){
+ if(lo>=hi)return;
+ p=Math.min(hi,Math.max(lo,value));
+ $("period").value=Math.round(1000*(p-lo)/(hi-lo));
+ update();
+}
+function refresh(){
+ modulus=Number($("modulus").value);
+ $("stiffness").textContent=modulus+" GPa";
+ $("modulus").setAttribute("aria-valuetext",modulus+" GPa");
+ roots=intersections();
+ $("cross").textContent=lo>=hi?"Geometry limits this comparison":roots.length===0?"No crossing at "+modulus+" GPa":"Crossing"+(roots.length>1?"s":"")+" at "+roots.map(q=>q.toFixed(4)).join(" and ")+" Å";
+ $("robust").textContent=lo>=hi?"A small relaxed energy gap alone does not guarantee that both branches fit one substrate.":d.robust?
+  "Opposite preferences at the two window edges persist across the tested modulus and gap bounds.":
+  "The endpoint check cannot guarantee a reversal across the tested modulus and gap bounds.";
+ $("jumps").replaceChildren();
+ for(const v of roots){
+  const btn=document.createElement("button");
+  btn.textContent=roots.length===1?"Inspect crossing":"Inspect "+v.toFixed(4)+" Å";
+  btn.onclick=()=>setPeriod(v);
+  $("jumps").append(btn);
+ }
+ update();
+}
+function selectPair(i){
+ d=pairs[i];
+ $("candidate").value=String(i);
+ for(const btn of $("shortcuts").children)btn.setAttribute("aria-pressed",Number(btn.value)===i);
+ lo=.97*Math.max(d.a.p,d.b.p);
+ hi=1.03*Math.min(d.a.p,d.b.p);
+ p=lo<hi?(lo+hi)/2:null;
+ $("period").disabled=p===null;
+ $("period").value=500;
+ $("plot").classList.toggle("off",p===null);
+ $("formula").textContent=formula(d.formula);
+ $("comparison").textContent=kind(d.a)+" "+d.a.sg+" → "+kind(d.b)+" "+d.b.sg;
+ $("gap").textContent=d.gap.toFixed(3);
+ $("contrast").textContent=d.contrast.toFixed(3);
+ $("hull").textContent=d.hull.toFixed(2);
+ for(const k of ["a","b"]){
+  const s=d[k];
+  $(k+"Name").textContent=k.toUpperCase()+" · "+s.sg;
+  $(k+"M").textContent=Math.abs(s.m).toFixed(3)+" μB/f.u.";
+  const phonon=s.phonon==="Yes"?"phonon screen passed":s.phonon==="No"?"phonon screen failed":"phonons unassessed";
+  $(k+"Info").textContent="Relaxed "+s.p.toFixed(4)+" Å · "+phonon;
+ }
+ $("caption").textContent=p===null?"Each curve ends at 3% strain. There is no overlap to compare.":"Common window "+lo.toFixed(4)+"–"+hi.toFixed(4)+" Å. Select a point on the graph or move the slider.";
+ const warnings=[];
+ if(d.formula==="Mn2TiSn")warnings.push("Phase check required. Bulk Mn₂₊δTiSn has been grown in a hexagonal structure outside this screen.");
+ if(d.a.kind!==d.b.kind)warnings.push("These states differ in chemical order. Moving between them requires atomic rearrangement.");
+ if([d.a,d.b].some(s=>s.phonon==="No"))warnings.push("At least one state failed the commensurate phonon screen. Check its structural instability first.");
+ if(d.gap<1)warnings.push("The relaxed gap is below 1 meV/atom. Recheck numerical convergence before assigning the lower state.");
+ $("warning").textContent=warnings.join(" ");
+ refresh();
+}
+$("candidate").onchange=e=>selectPair(Number(e.target.value));
+$("period").oninput=e=>setPeriod(lo+Number(e.target.value)*(hi-lo)/1000);
+$("modulus").oninput=refresh;
+function point(e){
+ if(p!==null&&cursor)setPeriod(cursor(e.clientX-$("plot").getBoundingClientRect().left));
+}
+$("plot").onpointerdown=point;
+$("plot").onpointermove=e=>{if(e.buttons===1)point(e)};
+window.addEventListener("resize",draw);
+selectPair(Math.max(0,pairs.findIndex(z=>z.formula==="Mn2TiSn")));
+</script>
+</body>
+</html>
