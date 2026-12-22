@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full-Heusler magnetic moments · Lakatos</title>
+<style>
+:root {font:16px/1.45 system-ui,sans-serif;color:#152e43;background:#f3f6f8;--teal:#007469;--rust:#b63e13;--line:#d4dfe4;--muted:#496175}
+* {box-sizing:border-box}
+body {max-width:1150px;margin:auto;padding:clamp(12px,3vw,36px);font-variant-numeric:tabular-nums}
+header,.bar,.key,.count,dt,label,footer {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header {font:bold 12px/1.4 ui-monospace,monospace;letter-spacing:.1em;color:var(--teal)}
+h1 {font-size:clamp(25px,3.2vw,37px);letter-spacing:-.035em;margin:14px 0 3px;line-height:1.2}
+p {margin:6px 0;color:var(--muted)}
+main {margin:20px 0 16px;background:white;border:1px solid var(--line);border-radius:14px}
+.controls,.plot {display:grid;align-items:start;gap:24px;padding:22px}
+.controls {grid-template-columns:1.3fr 1fr 1fr;border-bottom:1px solid var(--line);background:#fafcfd;border-radius:14px 14px 0 0}
+label,summary {font-size:14px;font-weight:650}
+output {color:var(--teal)}
+input,select {width:100%;min-width:0;accent-color:var(--teal);margin:6px 0 0;height:36px}
+select,button {font:inherit;font-size:14px;border-radius:6px;border:1px solid #9eb2bd;padding:5px 8px;background:white;color:inherit;cursor:pointer}
+button:hover {background:#dff4ef}
+button:focus-visible,select:focus-visible,input:focus-visible {outline:3px solid #008577}
+.plot {grid-template-columns:minmax(0,1fr) 248px}
+aside {border-left:1px solid var(--line);padding-left:22px;min-width:0}
+h2 {font-size:15px;margin:0 0 8px}
+.key {font-size:13px;justify-content:start;gap:14px}
+.good {color:var(--teal)}
+.miss {color:var(--rust)}
+#chart {display:block;width:100%;color:var(--muted);font-size:12px;touch-action:pan-y}
+#chart .point {cursor:pointer;stroke:white;stroke-width:.6;fill:currentColor;opacity:.82}
+#chart .point:hover {stroke:#152e43;stroke-width:2;opacity:1}
+small,.note,footer {font-size:13px;color:var(--muted)}
+.count {align-items:baseline;gap:4px}
+strong {font-size:27px;letter-spacing:-.03em}
+meter {display:block;width:100%;height:14px;margin:4px 0;accent-color:var(--teal)}
+#inspect {border-top:1px solid var(--line);margin-top:17px;padding-top:17px}
+dl {display:grid;grid-template-columns:1fr auto;gap:8px;font-size:14px;margin:13px 0}
+dt {color:var(--muted)}
+dd {margin:0;font-weight:600;text-align:right}
+#verdict {font-weight:650;font-size:14px}
+details {border-top:1px solid var(--line);padding:14px 22px}
+summary {cursor:pointer}
+.scroll {max-height:340px;overflow:auto;margin-top:10px}
+table {width:100%;text-align:right;font-size:14px;border-spacing:0}
+th,td {border-bottom:1px solid var(--line);padding:7px;white-space:nowrap}
+th {position:sticky;top:0;background:#edf3f5}
+th:first-child,td:first-child {text-align:left}
+a {color:#006b61}
+@media(max-width:830px){.plot,.controls{grid-template-columns:minmax(0,1fr);padding:15px;gap:12px}aside{padding:13px 0 0;border-left:0;border-top:1px solid var(--line)}input{margin:0;height:24px}.key{gap:8px}details{padding:12px 15px}}
+</style>
+<header><span>LAKATOS &nbsp;/&nbsp; MAGNETICS</span><span>DFT &nbsp;·&nbsp; RETROSPECTIVE PILOT</span></header>
+<h1>Magnetic moments in full Heuslers</h1>
+<p>Compare the fitted electron-count rule with calculated moment magnitudes in μ<sub>B</sub> per formula unit.</p>
+<main>
+<div class="controls">
+<div><label for="panel">Calculation set</label><select id="panel">
+<optgroup label="Matminer · external"><option value="fresh">New formulas</option><option value="overlap">Repeated formulas</option></optgroup>
+<optgroup label="Galanakis et al. · original paper"><option value="train">Training tables I and III</option><option value="challenge">Challenge tables IV and V</option></optgroup>
+</select></div>
+<div><label for="pol">Minimum polarization <output id="pval"></output></label><input type="range" id="pol" min="0" max="100" value="0"></div>
+<div><label for="tol">Error tolerance <output id="tval"></output></label><input type="range" id="tol" min="0" max="0.50" step="0.01" value="0.15"></div>
+</div>
+<div class="plot">
+<section>
+<div class="bar"><h2 id="rule"></h2><div class="key"><span class="good">● In band</span><span class="miss">◆ Outside</span></div></div>
+<svg id="chart" role="img" aria-label="Moment magnitude versus valence electron count. Values are available in the table below."></svg>
+<p class="note">Select a point to inspect it. Select again to cycle through nearby compounds. The shaded band uses your chosen tolerance.</p>
+</section>
+<aside>
+<div aria-live="polite"><h2>Within tolerance</h2><div class="count"><strong id="hits"></strong><b id="rate"></b></div>
+<meter id="meter" min="0" max="1" aria-label="Fraction in band"></meter><small id="coverage"></small></div>
+<div id="inspect"><label for="compound">Inspect a compound</label><select id="compound"></select>
+<dl><dt>Valence electrons</dt><dd id="electrons"></dd><dt>DFT moment</dt><dd id="mu"></dd>
+<dt>Prediction</dt><dd id="expected"></dd><dt>Absolute error</dt><dd id="error"></dd><dt>Polarization</dt><dd id="polar"></dd></dl>
+<div id="verdict"></div></div>
+</aside>
+</div>
+<details><summary>All visible compounds by absolute error</summary><div class="scroll"><table>
+<thead><tr><th>Formula</th><th>Electrons</th><th>DFT (μB)</th><th>Rule (μB)</th><th>|Error| (μB)</th><th>Polarization</th></tr></thead><tbody id="table"></tbody>
+</table></div></details>
+</main>
+<div class="bar"><b>How much does polarization matter?</b><div class="bar"><button id="failure">Inspect the 91% miss</button> <button id="high">Try 95%</button> <button id="reset">Reset</button></div></div>
+<p class="note">Polarization at the Fermi level comes from the same DFT calculations as the external moments. Filtering by it is a retrospective diagnostic. The composition-only fit never used it. Agreement alone cannot establish half-metallicity.</p>
+<details><summary>How well did a polarization cutoff transfer between elements?</summary>
+<p id="foldStats"></p>
+<p class="note">For each X in X₂YZ, the cutoff was fitted on the other seven X elements, then applied to X. The fitted rule and the 0.15 μB tolerance stayed fixed. This table is independent of the sliders above.</p>
+<div class="scroll"><table><thead><tr><th>X</th><th>Cutoff</th><th>Available</th><th>Selected</th><th>In band</th><th>Misses</th></tr></thead><tbody id="folds"></tbody></table></div>
+</details>
+<footer><span>Moment magnitudes are shown to reconcile sign conventions across sources.</span>
+<span><a href="https://arxiv.org/abs/cond-mat/0205129">Galanakis et al.</a> &nbsp;·&nbsp; <a href="https://hackingmaterials.lbl.gov/matminer/dataset_summary.html#heusler-magnetic">Matminer / Citrine</a></span></footer>
+<script>
+"use strict";
+const {model, rows, diagnostic} = __PILOT__;
+const el = id => document.getElementById(id), plot = el("chart"), select = el("compound");
+const [a,b,c] = model.weights, d = model.offset, line = a === 2*b && b === c;
+const xMin = Math.min(...rows.map(r=>r.nv))-1, xMax = Math.max(...rows.map(r=>r.nv))+1;
+const prediction = n => Math.abs(b*n + d);
+const yMax = Math.ceil(Math.max(...rows.map(r=>Math.max(r.expected,r.mu))) + .6);
+const error = r => Math.abs(r.mu-r.expected), passes = r => error(r) <= +el("tol").value + 1e-10;
+const pct = r => r.pol == null ? "—" : r.pol.toFixed(2)+"%";
+const text = (id,value) => {el(id).textContent=value};
+const byError = (p,q) => error(q)-error(p) || p.formula.localeCompare(q.formula);
+text("rule",line ? "Rule   |"+(b===1?"":b)+"Nᵥ "+(d<0?"− ":"+ ")+Math.abs(d)+"|" : "Site-valence model");
+let visible = [], coords = [];
+function draw(){
+  const w = Math.max(plot.clientWidth,230), h = Math.max(265,Math.min(415,w*.55));
+  const x = n => 34+(w-48)*(n-xMin)/(xMax-xMin), y = m => h-44-(h-75)*m/yMax;
+  plot.setAttribute("viewBox", "0 0 "+w+" "+h);
+  let svg = '<g fill="currentColor"><text x="4" y="14">|M| (μB / f.u.)</text>';
+  for(let i=0;i<=yMax;i+=2) svg += `<path stroke="#dce4e9" d="M34 ${y(i)}H${w-14}"/><text x="25" y="${y(i)+4}" text-anchor="end">${i}</text>`;
+  for(let i=xMin+1;i<xMax;i++) if(w>560 || i%2===0) svg += `<text x="${x(i)}" y="${h-25}" text-anchor="middle">${i}</text>`;
+  svg += `<text x="${w/2}" y="${h-3}" text-anchor="middle">Valence electrons per formula unit</text></g>`;
+  if(line){
+    const points = Array.from({length:1+(xMax-xMin-2)*100},(_,i)=>xMin+1+i/100);
+    const path = (samples,offset) => samples.map(n=>x(n).toFixed(2)+","+y(Math.max(0,prediction(n)+offset)).toFixed(2)).join(" ");
+    const t = +el("tol").value;
+    svg += `<polygon fill="#d0eae6" points="${path(points,t)} ${path([...points].reverse(),-t)}"/><polyline fill="none" stroke="#173848" stroke-width="1.5" stroke-dasharray="5 3" points="${path(points,0)}"/>`;
+  }
+  coords = visible.map(r=>({r,x:x(r.nv),y:y(r.mu)}));
+  for(const p of coords){
+    const shape = passes(p.r) ? '<circle class="point good" r="4"' : '<path class="point miss" d="M0 -5L5 0L0 5L-5 0Z"';
+    svg += shape + ` transform="translate(${p.x} ${p.y})"><title>${p.r.formula} · ${p.r.mu} μB</title></${passes(p.r)?"circle":"path"}>`;
+    if(p.r.formula === select.value) svg += `<circle cx="${p.x}" cy="${p.y}" r="8" fill="none" stroke="#122d42" stroke-width="2" pointer-events="none"/>`;
+  }
+  plot.innerHTML = svg;
+}
+function inspect(){
+  const r = visible.find(p=>p.formula===select.value);
+  el("inspect").hidden = !r;
+  if(r){
+    text("mu",r.mu.toFixed(4)); text("expected",r.expected.toFixed(4)); text("polar",pct(r));
+    text("electrons",r.nv); text("error",error(r).toFixed(4));
+    text("verdict",passes(r)?"● Within tolerance":"◆ Outside tolerance");
+    el("verdict").className=passes(r)?"good":"miss";
+  }
+  draw();
+}
+function refresh(){
+  const source = rows.filter(r=>r.panel===el("panel").value), available = source.some(r=>r.pol!=null);
+  const previous = select.value;
+  el("pol").disabled = !available;
+  text("pval",available ? el("pol").value+"%" : "Unavailable"); text("tval",(+el("tol").value).toFixed(2)+" μB");
+  visible = source.filter(r=>!available || r.pol>=+el("pol").value).sort(byError);
+  const n = visible.length, k = visible.filter(passes).length;
+  text("hits",k+" / "+n); text("rate",n ? (100*k/n).toFixed(1)+"%" : "—");
+  el("meter").value = n ? k/n : 0;
+  text("coverage",n+" of "+source.length+" formulas shown");
+  select.replaceChildren(...visible.map(r=>r.formula).sort().map(f=>new Option(f,f)));
+  select.value = visible.some(r=>r.formula===previous) ? previous : visible[0]?.formula || "";
+  el("table").innerHTML = visible.map(r=>`<tr><td>${r.formula}</td><td>${r.nv}</td><td>${r.mu.toFixed(4)}</td><td>${r.expected.toFixed(4)}</td><td class="${passes(r)?"good":"miss"}">${error(r).toFixed(4)}</td><td>${pct(r)}</td></tr>`).join("");
+  inspect();
+}
+plot.onclick = e => {
+  const point = new DOMPoint(e.clientX,e.clientY).matrixTransform(plot.getScreenCTM().inverse());
+  const nearby = coords.filter(p=>Math.hypot(point.x-p.x,point.y-p.y)<=8);
+  if(!nearby.length) return;
+  select.value = nearby[(nearby.findIndex(p=>p.r.formula===select.value)+1)%nearby.length].r.formula;
+  inspect();
+};
+select.onchange = inspect;
+for(const key of ["panel","tol","pol"]) el(key).oninput = refresh;
+function preset(p){el("panel").value="fresh";el("pol").value=p;el("tol").value=.15;select.value="";refresh()}
+const miss = diagnostic.folds.find(f=>f.failures.length);
+el("failure").hidden = !miss;
+if(miss){
+  text("failure", "Inspect the " + miss.cutoff_pct + "% miss");
+  el("failure").onclick=()=>{preset(miss.cutoff_pct);select.value=miss.failures[0].formula;inspect()};
+}
+text("foldStats", diagnostic.in_band + " of " + diagnostic.selected + " selected formulas were in band. The test covered " + diagnostic.selected + " of " + diagnostic.total + " new formulas.");
+el("folds").innerHTML = diagnostic.folds.map(f=>
+  "<tr><td>" + [f.x, f.cutoff_pct==null ? "None" : f.cutoff_pct+"%", f.total, f.selected, f.in_band,
+    f.failures.map(r=>r.formula).join(", ") || "—"].join("</td><td>") + "</td></tr>").join("");
+el("high").onclick=()=>preset(95);
+el("reset").onclick=()=>preset(0);
+refresh();
+new ResizeObserver(draw).observe(plot.parentElement);
+</script>
+</html>

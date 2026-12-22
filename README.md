@@ -4,6 +4,7 @@
 |---|---|
 | Install the library | Python 3.9+, `python -m pip install .` then `python -m lakatos` |
 | Try the domains | From this checkout on Python 3.11, run `python -m domains.cards` or `python -m domains.graphs` |
+| Empirical pilot | [Full-Heusler magnetics](experiments/magnetics/README.md) with `python -S -m domains.magnetics --check` |
 | Verify results | [Contributor guide](CONTRIBUTING.md) covers setup, jobs, ownership and frozen inputs |
 | Trace research | [Attribution](ATTRIBUTION.md), [experiments](experiments/), [paper](paper/README.md) and [formal proofs](formal/README.md) |
 
