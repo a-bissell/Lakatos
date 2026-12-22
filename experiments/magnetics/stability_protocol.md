@@ -62,6 +62,36 @@ A match can arise from the initialization or the optimizer. It cannot
 locate a physical spinodal or demonstrate a switching field, hysteresis
 or the absence of another solution.
 
+## Follow-up added during the run
+
+After the cutoff-only tests gave more than 11 kbar of residual stress,
+we added **three baseline relaxations**. Start each from its fixed-cell
+baseline result. Carry the site averages and fractional coordinates.
+For the initial height only, add σzz / K to c, capped at ±0.08 Å.
+The approximate K values of 250, 220 and 335 kbar/Å respectively use
+the local slopes from the pilot short 4.21, long A 4.21 and short 4.29
+trajectories. They are initialization aids. Let BFGS choose the heights
+and ions. Require the Task 5 acceptance tests. Allow up to two fresh
+stress corrections per relaxation, retaining every attempt. Report
+both 4.21 Å outcomes even if they coincide. Releasing just one 4.29 Å
+seed leaves the number of solutions at that end open.
+
+After the two fixed 6.50 Å starts agreed closely, we added a second
+midpoint check. Cross the same two DXMag spin initializations with the
+two relaxed pilot geometries obtained at 4.25 Å. Freeze each geometry
+and use pilot settings for all four fresh SCFs. Compare the effect
+of changing spin initialization at fixed geometry and the effect of
+changing geometry with each spin initialization held constant. The
+geometry includes the fractional sites as well as c. Two starts cannot
+exhaust possible solutions.
+
+Because the two pilot midpoint energies fell inside the ±1 meV/atom
+deadband, we then repeated two of those four frozen-geometry SCFs at
+baseline. Keep the high spin guess on the increasing-path structure
+and the low guess on the decreasing one. Test how sensitive their gap
+is to the settings change. This comparison does not release either
+geometry, and it does not cross both spin guesses at baseline.
+
 For pseudopotentials, sources, licenses, symmetry and solver conventions
 see the [endpoint protocol](endpoint_protocol.md). All comparisons are
 calculations on an ideal ordered, collinear film model.

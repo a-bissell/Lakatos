@@ -1,13 +1,21 @@
 # Lakatos magnetics
 
-**Through Task 5 · 22 December 2026.** In the coarse Mn₂TiSn DFT pilot,
-three starts produced two distinct moments at 4.21 Å and nearly identical
-results at 4.29 Å. The [endpoint study](endpoints.md) leaves the
-predicted energy crossover unresolved.
+**Through Task 6 · 22 December 2026.** Two Mn₂TiSn relaxations still
+give distinct moments at 4.21 Å on a denser grid. In the pilot strain
+scan the two paths differ at 4.25 Å and first agree at 4.27 Å.
+The [new study](stability.md) explains why the energy crossover
+remains unresolved.
+
+[How to use Lakatos on a materials question](walkthrough.md) takes
+you from a one-line counterexample test to the new calculations.
 
 ## Open the studies
 
-Download [magnetics-offline.zip](magnetics-offline.zip), extract the
+For **Task 6**, the last command below generates a standalone explorer.
+The [Task 6 raw archive](mn2tisn-stability.zip) contains the new inputs,
+logs, process records and XML.
+
+**Through Task 5**, download [magnetics-offline.zip](magnetics-offline.zip), extract the
 whole archive and open `index.html`. It contains six standalone explorers,
 the CSV of all eleven Quantum ESPRESSO runs and the expanded strain kit.
 The kit includes 27 VASP starting configurations, 597 comparisons and
@@ -22,6 +30,7 @@ for the pilot are in [mn2tisn-pilot.zip](mn2tisn-pilot.zip).
 | 3 | [Six frozen predictions against external DFT](challenge.md) | [JSON](challenge.json) |
 | 4 | [Competing magnetic states and a thin-film test](magnetic_states.md) | [JSON](magnetic_states.json) |
 | 5 | [Endpoint protocol](endpoint_protocol.md) and [Mn₂TiSn relaxations](endpoints.md) | [JSON](endpoints.json) |
+| 6 | [Strain paths and sampling controls](stability.md) and [protocol](stability_protocol.md) | [JSON](stability.json) |
 
 ## Replay the complete series
 
@@ -36,6 +45,7 @@ python -B -S -m domains.magnetics.composition_study --check
 python -B -S -m domains.magnetics.challenge --check
 python -B -S -m domains.magnetics.magnetic_states --check
 python -B -S -m domains.magnetics.endpoints --check
+python -B -S -m domains.magnetics.stability --check --html Mn2TiSn-stability.html
 ~~~
 
 The offline bundle captures the outputs at

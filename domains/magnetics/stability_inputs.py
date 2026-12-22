@@ -72,5 +72,23 @@ def next_seed(result, period):
     return dict(row, **{"local magnetization": json.dumps(spins)})
 
 
+def crossed_jobs(direction, result):
+    """Cross two initial spin guesses with each relaxed midpoint geometry."""
+    if result["period"] != 4.25 or not result["converged"]:
+        raise ValueError("expected a relaxed midpoint")
+    for label, i in (("low", 0), ("high", 1)):
+        row = dict(result, seed=origins()[i]["seed"])
+        seed = source_seed(row, row["c"])
+        data = make_input(seed, row["period"], PROFILES["pilot"], scf=True)
+        yield f"{direction}-{label}", seed, data
+
+
+def release_seed(key, result):
+    """Guess height using pilot stress slopes, then free height and ions."""
+    slopes = {"short421": 250, "long421": 220, "short429": 335}
+    delta = max(-.08, min(.08, result["stress_zz_kbar"]/slopes[key]))
+    return next_seed(dict(result, c=result["c"]+delta), result["period"])
+
+
 PATHS = {"up": (1, [4.23, 4.25, 4.27, 4.29]),
          "down": (3, [4.27, 4.25, 4.23, 4.21])}

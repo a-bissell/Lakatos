@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mn₂TiSn under strain · Lakatos magnetics</title>
+<style>
+:root {
+  --ink:#142f44; --muted:#4a6474; --teal:#016b6b; --rule:#d3e0e2;
+  --up:#ae4416; --down:#006b84; --wash:#eef4f4;
+  --pad:clamp(16px,2.3vw,26px);
+  font:16px/1.5 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+  background:var(--wash);
+  color:var(--ink);
+}
+* {box-sizing:border-box}
+body {max-width:1170px; margin:auto; padding:clamp(10px,2.8vw,32px)}
+header {padding:0 3px}
+h1,h2,h3,p,figure,dl,dd {margin:0}
+h1,h2,h3 {letter-spacing:-.035em; line-height:1.2}
+h1 {font-size:clamp(31px,4vw,47px); margin:12px 0 6px}
+h2 {font-size:clamp(21px,2.2vw,26px)}
+h3 {font-size:18px}
+p,figcaption,footer {color:var(--muted)}
+small,figcaption,footer {font-size:13px}
+p {font-size:15px}
+strong {color:var(--ink)}
+svg {display:block}
+:focus-visible {outline:3px solid #3478d6; outline-offset:3px}
+.bar,.brand,.legend,.heading,.reading {display:flex; flex-wrap:wrap; align-items:center; gap:8px 15px}
+.bar,.heading,.reading {justify-content:space-between}
+.eyebrow,.bar {font:700 12px/1.5 ui-monospace,monospace; letter-spacing:.085em; text-transform:uppercase; color:var(--teal)}
+.brand {gap:9px}
+.bar {padding:0 0 10px; border-bottom:1px solid #b7cbcf}
+.panel,details {margin-top:18px; border:1px solid var(--rule); border-radius:16px; background:white; overflow:hidden}
+.paths {display:grid; grid-template-columns:minmax(0,1.85fr) minmax(320px,1fr)}
+figure,aside,.checks,.control {padding:var(--pad); min-width:0}
+.heading {margin:4px 0 14px}
+.legend {font-size:13px; font-weight:650; gap:5px 18px}
+.legend span {display:inline-flex; gap:7px; align-items:center}
+.increasing {color:var(--up)}
+.decreasing {color:var(--down)}
+.increasing:before,.decreasing:before {content:""; display:inline-block; width:9px; height:9px; flex-shrink:0}
+.increasing:before {border-radius:50%; border:2px solid}
+.decreasing:before {transform:rotate(45deg); background:currentColor; margin:0 2px}
+[role=radiogroup] {display:grid; text-align:center; gap:4px; font-weight:650; font-size:14px}
+label {position:relative; cursor:pointer}
+label input {position:absolute; width:100%; height:100%; margin:0; left:0; top:0; opacity:0; cursor:pointer}
+label span {display:block; border-radius:7px; padding:9px 2px; background:var(--wash)}
+label:hover span {background:#dceced}
+input:checked + span {background:var(--ink); color:white}
+input:focus-visible + span {outline:3px solid #3478d6; outline-offset:2px}
+#measure {grid-template-columns:1fr 1fr; font-size:13px}
+#measure span {padding:7px 11px}
+#axis {font-size:13px; margin:14px 0 0; font-weight:600}
+#plot {display:block; width:100%; height:clamp(185px,19vw,225px); cursor:pointer; touch-action:pan-y}
+#periods {grid-template-columns:repeat(5,minmax(0,1fr)); margin-left:44px}
+#xLabel {text-align:center; margin:5px 0 0 44px; font-size:13px}
+figcaption {margin-top:14px; padding-top:11px; border-top:1px solid var(--rule)}
+aside {background:var(--ink); color:white; display:flex; flex-direction:column; justify-content:center}
+aside .eyebrow {color:#93dfd4}
+aside h3 {font-size:33px; margin-top:4px}
+aside p,aside small,aside th {color:#c9dde6}
+aside p {font-size:13px}
+table {width:100%; border-collapse:collapse; font-size:14px; text-align:right}
+th {font-weight:600}
+th:first-child,th[scope=row] {text-align:left}
+aside table {margin:12px 0 17px}
+aside td,aside th {padding:7px 0; border-bottom:1px solid #365267}
+aside th {font-size:13px}
+aside th small {font-size:12px; font-weight:400}
+aside td {font-weight:600}
+#upTitle {color:#ffb887}
+#downTitle {color:#8bdfee}
+#delta {font-weight:700; font-size:26px}
+.reading {align-items:baseline; gap:2px 8px}
+#status {margin-top:14px; color:white; font-weight:600; font-size:14px}
+#status + p {margin-top:4px}
+.checks h2,.control h3 {margin:4px 0 7px}
+#profiles {margin:17px 0 10px}
+.profile {display:grid; grid-template-columns:minmax(220px,1fr) 1fr minmax(92px,.4fr) 88px; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid var(--rule)}
+.profile b {font-size:14px}
+.profile span,.control small {display:block; font-size:13px; color:var(--muted)}
+.profile .barvalue {font-size:17px; text-align:right}
+.profile .stress {text-align:right}
+.profile.head {font-size:13px; font-weight:650; color:var(--muted); padding:0 0 8px}
+.head .energyLabel {grid-column:2/4; text-align:center}
+.track {display:flex; align-items:center; position:relative; height:24px; background:linear-gradient(90deg,#f8efea 0 50%,#ebf4f5 50% 100%)}
+.track:before {content:""; position:absolute; width:1px; height:100%; left:50%; background:#77929c}
+.track i {position:absolute; height:12px; background:var(--up)}
+.track .positive {background:var(--down)}
+.profile .mobile {display:none}
+.controls {display:grid; grid-template-columns:1.2fr 1fr; background:#f6f9f9; border-top:1px solid var(--rule)}
+.control + .control {border-left:1px solid var(--rule)}
+.control p {font-size:14px}
+.control b {color:var(--ink)}
+.control small {margin-top:7px}
+summary {cursor:pointer; padding:14px var(--pad); font-weight:650}
+summary:hover {color:var(--teal)}
+summary:focus-visible {outline-offset:-4px}
+#tables,.trace {padding:3px var(--pad) var(--pad)}
+.trace p {font-size:14px}
+.trace .scroll {max-height:340px}
+.trace thead {position:sticky;top:0}
+.trace td {font-variant-numeric:tabular-nums}
+.spark {display:inline-block;background:#e9f2f3;width:86px;margin-left:10px}
+.spark i {display:block;height:9px;background:var(--up)}
+.scroll {overflow-x:auto; margin-bottom:15px}
+.scroll table {white-space:nowrap; font-size:13px}
+.scroll caption {text-align:left; font-size:16px; font-weight:650; margin:4px 0}
+.scroll td,.scroll th {padding:7px 9px; border-bottom:1px solid var(--rule)}
+.scroll thead {background:var(--wash)}
+#tables p {font-size:14px}
+footer {margin:18px 5px 0}
+@media(max-width:860px){
+  .paths,.controls {grid-template-columns:1fr}
+  .control + .control {border-left:none; border-top:1px solid var(--rule)}
+  #plot {height:205px}
+  .profile {grid-template-columns:minmax(215px,1fr) 1fr 88px 80px}
+}
+@media(max-width:625px){
+  .profile {grid-template-columns:1fr auto; gap:7px 11px}
+  .profile.head {display:block}
+  .head :first-child,.head .stress {display:none}
+  .head .energyLabel {text-align:left}
+  .profile .stress {grid-column:2; grid-row:1; font-weight:600}
+  .profile .mobile {display:block; font-size:12px; font-weight:400}
+  .profile span {font-size:12px}
+  #periods,#xLabel {margin-left:37px}
+  #periods {font-size:13px}
+}
+@media(max-width:390px){
+  .bar,.eyebrow {font-size:11px}
+  #periods {gap:2px; font-size:12px}
+  .legend {font-size:12px; gap:4px 10px}
+  aside th,aside td {font-size:12px}
+  aside th small {display:block}
+}
+@media print{
+  * {print-color-adjust:exact}
+  body {padding:0}
+  .panel,.control,.profile {break-inside:avoid}
+  .scroll {overflow:visible}
+  .scroll td,.scroll th {font-size:10px; padding:4px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <span class="brand">
+      <svg aria-hidden="true" viewBox="0 0 30 26" width="30" height="26" fill="currentColor">
+        <path d="M5 6H19L25 20H11ZM5 6L25 20M19 6L11 20" stroke="currentColor" stroke-width="1.4" fill="none"/>
+        <circle cx="5" cy="6" r="4"/><circle cx="25" cy="20" r="4"/>
+        <g fill="white" stroke="currentColor" stroke-width="2"><circle cx="11" cy="20" r="3.5"/><circle cx="19" cy="6" r="3.5"/></g>
+      </svg>
+      Lakatos · Magnetics
+    </span>
+    Task 06 · (001) film
+  </div>
+  <h1>Mn₂TiSn under strain</h1>
+  <p id="finding"></p>
+</header>
+<noscript>Enable JavaScript to explore these locally stored calculations.</noscript>
+<main>
+  <section class="panel paths" aria-labelledby="pathTitle">
+    <figure>
+      <div class="eyebrow">01 &nbsp; Pilot relaxations</div>
+      <div class="heading">
+        <h2 id="pathTitle">Approach from both ends</h2>
+        <div id="measure" role="radiogroup" aria-label="Plot quantity">
+          <label><input type="radio" value="moment" name="quantity" checked><span>Moment</span></label>
+          <label><input type="radio" value="c" name="quantity"><span>Height</span></label>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="increasing">From 4.21 Å →</span>
+        <span class="decreasing">← From 4.29 Å</span>
+      </div>
+      <p id="axis"></p>
+      <svg id="plot" role="img" aria-labelledby="axis" aria-describedby="pathSummary"></svg>
+      <div id="periods" role="radiogroup" aria-labelledby="xLabel"></div>
+      <p id="xLabel">Select an in-plane period <i>p</i> (Å)</p>
+      <figcaption><strong id="pathSummary"></strong> Lines connect sampled points. Each new relaxation starts from the preceding result with an adjusted height and a fresh charge density. A numerical match cannot establish when a magnetic state disappears.</figcaption>
+    </figure>
+    <aside aria-live="polite" aria-atomic="true">
+      <div class="eyebrow">Selected period</div>
+      <h3 id="choice"></h3>
+      <table aria-label="Results at selected period">
+        <thead><tr><th scope="col">Path</th><th scope="col" id="upTitle">Increasing →</th><th scope="col" id="downTitle">← Decreasing</th></tr></thead>
+        <tbody id="readings"></tbody>
+      </table>
+      <p>Energy gap · increasing minus decreasing</p>
+      <div class="reading"><span id="delta"></span><small>meV/atom</small></div>
+      <p id="status"></p><p id="ordering"></p>
+      <p>Offsets must all fall within 0.05 μB per formula unit, 0.01 Å and 0.5 meV/atom to count as a match.</p>
+    </aside>
+  </section>
+  <details id="refuter">
+    <summary id="result">How Lakatos tests the claim</summary>
+    <div class="trace">
+      <p id="why"></p>
+      <div id="proofTable"></div>
+      <p id="historyNote"></p>
+      <div id="history"></div>
+      <small>These are trial geometries from a numerical optimizer, in calculation order.
+      They do not show a physical trajectory or a switching barrier. Intermediate moments
+      use the rounded text logs. The chart above uses the final XML after basis refresh.</small>
+    </div>
+  </details>
+  <section class="panel checks" aria-labelledby="midTitle">
+    <div class="eyebrow">02 &nbsp; The midpoint · 4.25 Å</div>
+    <h2 id="midTitle">Which matters more, geometry or the initial spin?</h2>
+    <p>Freeze each relaxed structure and try both spin guesses. Compare the resulting moment magnitudes in μB per formula unit. The denser grid repeats one guess for each structure.</p>
+    <div id="spinTable"></div>
+    <p id="midpointNote"></p>
+    <small>Gaps within ±1 meV/atom leave the energy ordering unresolved.</small>
+  </section>
+  <section class="panel" aria-labelledby="fixedTitle">
+    <div class="checks">
+      <div class="eyebrow">03 &nbsp; Fixed geometries · 4.21 Å</div>
+      <h2 id="fixedTitle">How sensitive is the energy gap?</h2>
+      <p id="geometries"></p>
+      <div id="profiles">
+        <div class="profile head">
+          <div>Grid · cutoffs · smearing</div>
+          <div class="energyLabel">Energy gap · taller minus shorter (meV/atom)</div>
+          <div class="stress">Max |σ<sub>zz</sub>|<br>kbar</div>
+        </div>
+      </div>
+      <p><small><strong>Negative</strong> favors the taller cell. <strong>Positive</strong> favors the shorter cell. Bars share a zero line and scale. Moments are listed shorter / taller. Residual stress above 0.5 kbar in magnitude exceeds the pilot relaxation limit.</small></p>
+    </div>
+    <div class="controls">
+      <section class="control">
+        <div class="eyebrow">4.25 Å · Final settings</div>
+        <h3>Same cell, different spin guesses</h3>
+        <p id="matched"></p>
+        <small>Only initial spin amplitudes differ. Total moment is free to change.</small>
+      </section>
+      <section class="control">
+        <div class="eyebrow">4.29 Å · Final settings</div>
+        <h3>Recheck the short-start result</h3>
+        <p id="endpoint"></p>
+        <small>One fixed geometry tests the reported moment. Other solutions may exist.</small>
+      </section>
+    </div>
+  </section>
+  <section class="panel checks" aria-labelledby="releaseTitle">
+    <div class="eyebrow">04 &nbsp; Relaxed again · 8×8×6 grid</div>
+    <h2 id="releaseTitle">What changes when the height is free?</h2>
+    <p id="releaseNote"></p>
+    <div id="releaseTable"></div>
+    <small>Each starting cell was first held fixed at 70/700 Ry with 0.015 Ry cold smearing.
+    We then adjusted the initial height from its stress and let the height and ions relax.
+    Only one 4.29 Å seed was re-relaxed at these settings.</small>
+  </section>
+  <details>
+    <summary>Inspect all final values and calculation settings</summary>
+    <div id="tables"></div>
+  </details>
+</main>
+<footer>
+  Quantum ESPRESSO · Collinear PBE with PAW potentials · Two Mn₂TiSn formula units per cell. These calculations alone cannot establish equilibrium phase boundaries, switching barriers or hysteresis in a real film.
+</footer>
+<script>
+"use strict";
+const study = __DATA__;
+const id = key => document.getElementById(key);
+const {up, down} = study.paths;
+const fixed = study.fixed;
+const pairs = up.map(a => [a, down.find(b => b.period === a.period)]);
+const moment = row => Math.abs(row.moment);
+const match = (a, b) => Math.abs(moment(a)-moment(b)) <= 0.05 &&
+  Math.abs(a.c-b.c) <= 0.01 && Math.abs(a.energy-b.energy) <= 0.5;
+const signed = (value, digits=3) => {
+  const abs = Math.abs(value).toFixed(digits);
+  return (Number(abs) === 0 ? "" : value < 0 ? "−" : "+") + abs;
+};
+const gapText = value => Math.abs(value) < 0.0005 ? "≈0.000" : signed(value);
+const matches = pairs.filter(([a,b]) => match(a,b)).map(([a]) => a.period.toFixed(2));
+id("pathSummary").textContent = matches.length
+  ? `Both paths agree within the pilot tolerances at ${matches.join(" and ")} Å.`
+  : "The paths differ beyond the pilot tolerances at every sampled period.";
+
+const test = study.track;
+const witness = test.witness;
+id("finding").textContent =
+  (study.relaxed_pair.delta_abs_moment_muB_fu > 0.05
+   ? "Two moments survive denser relaxation at 4.21 Å. " : "The denser moments at 4.21 Å agree within tolerance. ") +
+  (test.first_match_A ? "The pilot paths first agree at "+test.first_match_A.toFixed(2)+" Å. "
+                      : "The pilot paths differ at every sampled period. ") +
+  "These calculations leave the proposed energy crossover unresolved.";
+id("result").textContent = "How Lakatos tested persistence" + (witness ? " · Counterexample at "+witness.period.toFixed(2)+" Å" : "");
+id("why").innerHTML = `<b>Claim.</b> The increasing and decreasing pilot paths give distinguishable
+results at each sampled period through 4.27 Å. The test starts at 4.21 Å and stops at the first match.
+It checked ${test.cases} pairs. The table also includes the separate 4.29 Å endpoint.`;
+id("proofTable").innerHTML = `<div class="scroll" tabindex="0" role="region" aria-label="Pairwise differences">
+ <table><caption>Differences in magnitude</caption><thead><tr><th>p (Å)</th><th>Δ|M| (μB/f.u.)</th>
+ <th>Δc (Å)</th><th>|ΔE| (meV/atom)</th><th>All in band?</th></tr></thead><tbody>
+ ${test.pairs.map(r=>`<tr><th scope="row">${r.period.toFixed(2)}</th><td>${r.delta_abs_moment_muB_fu.toFixed(5)}</td>
+ <td>${r.delta_c_A.toFixed(5)}</td><td>${r.delta_energy_meV_atom.toFixed(5)}</td><td>${r.match?"Yes":"No"}</td></tr>`).join("")}
+ </tbody></table></div>`;
+const watched = up.find(r=>r.period===(witness?.period ?? 4.27));
+const passes = [...(watched.prior||[]),watched];
+id("historyNote").innerHTML = `<b>Inside the ${watched.period.toFixed(2)} Å relaxation.</b> Follow the increasing path as the solver adjusts height and sites. Bars show moment magnitude on a shared scale starting at zero.`;
+const maxM = Math.max(...passes.flatMap(r=>r.trajectory.map(moment)),0.01);
+id("history").innerHTML = `<div class="scroll" tabindex="0" role="region" aria-label="Relaxation steps">
+ <table><thead><tr><th>Pass · trial</th><th>Height (Å)</th><th>|M| (μB/f.u.)</th><th>σ<sub>zz</sub> (kbar)</th></tr></thead><tbody>
+ ${passes.map((r,i)=>r.trajectory.map((t,j)=>`<tr><th scope="row">${i+1} · ${j+1}</th><td>${t.c.toFixed(4)}</td>
+ <td>${moment(t).toFixed(3)}<span class="spark"><i style="width:${100*moment(t)/maxM}%"></i></span></td><td>${signed(t.stress_zz_kbar,2)}</td></tr>`).join("")).join("")}
+ </tbody></table></div>`;
+
+const periods = id("periods");
+const plot = id("plot");
+periods.innerHTML = up.map((row,i) =>
+  `<label><input type="radio" name="period" value="${i}" ${row.period===4.25 ? "checked" : ""}>
+   <span>${row.period.toFixed(2)}</span></label>`).join("");
+
+function inspect() {
+  const [a,b] = pairs[Number(periods.querySelector(":checked").value)];
+  id("choice").textContent = a.period.toFixed(2) + " Å";
+  const fields = [
+    ["|M|", "μB/f.u.", r => moment(r).toFixed(4)],
+    ["Height", "Å", r => r.c.toFixed(4)],
+    ["σ<sub>zz</sub>", "kbar", r => signed(r.stress_zz_kbar, 2)]
+  ];
+  id("readings").innerHTML = fields.map(([label,unit,fmt]) =>
+    `<tr><th scope="row">${label} <small>${unit}</small></th><td>${fmt(a)}</td><td>${fmt(b)}</td></tr>`).join("");
+  id("delta").textContent = gapText(a.energy-b.energy);
+  id("status").textContent = match(a,b)
+    ? "All three observables match within tolerance."
+    : "At least one observable differs beyond tolerance.";
+  id("ordering").textContent = match(a,b)
+    ? "No energy ranking between distinct outcomes here."
+    : Math.abs(a.energy-b.energy)<=1
+      ? "The gap lies inside ±1 meV/atom. Energy ordering is unresolved."
+      : "The " + (a.energy < b.energy ? "increasing" : "decreasing") + " path has lower energy on this grid.";
+  draw();
+}
+
+function scale(values) {
+  const lo = Math.min(...values), hi = Math.max(...values);
+  const raw = Math.max(hi-lo, 0.08)/4;
+  const unit = 10 ** Math.floor(Math.log10(raw));
+  const step = unit * [1,2,2.5,5,10].find(v => v*unit >= raw);
+  const first = Math.floor((lo-0.05*step)/step);
+  const last = Math.ceil((hi+0.05*step)/step);
+  const ticks = Array.from({length:last-first+1}, (_,i) => (first+i)*step);
+  return {ticks, first:first*step, last:last*step, precision:step < 0.05 ? 3 : 2};
+}
+
+function draw() {
+  const indexed = Number(periods.querySelector(":checked").value);
+  const isMoment = id("measure").querySelector(":checked").value === "moment";
+  const value = isMoment ? moment : row => row.c;
+  id("axis").textContent = isMoment ? "Moment magnitude |M| (μB per formula unit)" : "Relaxed cell height c (Å)";
+  const {ticks,first,last,precision} = scale([...up,...down].map(value));
+  const bounds = plot.getBoundingClientRect();
+  const x = Array.from(periods.children, label => {
+    const box = label.getBoundingClientRect();
+    return box.left + box.width/2 - bounds.left;
+  });
+  const y = v => 15+(last-v)*(bounds.height-30)/(last-first);
+  const left = periods.getBoundingClientRect().left - bounds.left;
+  const right = bounds.width;
+  const points = j => pairs.map((pair,i) => `${x[i]},${y(value(pair[j]))}`).join(" ");
+  const w = Math.min(44, (x[1]-x[0])*0.8);
+  plot.innerHTML = `
+    <rect x="${x[indexed]-w/2}" width="${w}" height="100%" rx="7" fill="#e9f2f3"/>
+    ${ticks.map(t => `
+      <line x1="${left}" x2="${right}" y1="${y(t)}" y2="${y(t)}" stroke="#cfdee1"/>
+      <text x="${left-5}" y="${y(t)+4}" font-size="12" fill="#4a6474" text-anchor="end">${t.toFixed(precision)}</text>`).join("")}
+    <line x1="${x[indexed]}" x2="${x[indexed]}" y1="4" y2="100%" stroke="#93aaae" stroke-dasharray="3 4"/>
+    <polyline points="${points(0)}" stroke="var(--up)" stroke-width="2.6" fill="none"/>
+    <polyline points="${points(1)}" stroke="var(--down)" stroke-width="2.6" fill="none" stroke-dasharray="7 4"/>
+    ${pairs.map(([a,b],i) => `
+      <circle cx="${x[i]}" cy="${y(value(a))}" r="${i===indexed ? 8 : 6}" fill="white" stroke="var(--up)" stroke-width="2.5"/>
+      <rect transform="translate(${x[i]} ${y(value(b))}) rotate(45)" x="-4" y="-4" width="8" height="8"
+            stroke="white" stroke-width="1" fill="var(--down)"/>
+      <rect x="${x[i]-(x[1]-x[0])/2}" width="${x[1]-x[0]}" height="100%" fill="transparent">
+        <title>${a.period.toFixed(2)} Å · Increasing ${value(a).toFixed(4)} · Decreasing ${value(b).toFixed(4)}</title>
+      </rect>`).join("")}`;
+}
+
+plot.addEventListener("click", event => {
+  const radios = Array.from(periods.querySelectorAll("input"));
+  const distance = radio => {
+    const box = radio.getBoundingClientRect();
+    return Math.abs(box.left + box.width/2 - event.clientX);
+  };
+  radios.reduce((a,b) => distance(a) <= distance(b) ? a : b).click();
+});
+periods.addEventListener("change", inspect);
+id("measure").addEventListener("change", draw);
+new ResizeObserver(draw).observe(plot);
+inspect();
+const settings = [
+  ["reference", "Pilot settings", "4×4×4", "55/600", "0.020"],
+  ["cutoffs", "Higher cutoffs", "4×4×4", "70/700", "0.020"],
+  ["mesh", "Denser grid", "8×8×6", "70/700", "0.020"],
+  ["baseline", "Narrower smearing", "8×8×6", "70/700", "0.015"]
+];
+const gap = key => fixed[key].long421.energy - fixed[key].short421.energy;
+const span = Math.max(0.001,...settings.map(([key]) => Math.abs(gap(key))));
+const {long421,short421,short429} = fixed.baseline;
+id("geometries").innerHTML = `Hold each pilot geometry fixed at its own height
+  (<i>c</i> = ${short421.c.toFixed(4)} or ${long421.c.toFixed(4)} Å).
+  Change one setting at a time and recompute both electronic solutions.`;
+for (const [key,label,grid,cutoffs,width] of settings) {
+  const delta = gap(key);
+  const size = Math.abs(delta)/span*49;
+  const {short421:s, long421:t} = fixed[key];
+  const stress = Math.max(Math.abs(s.stress_zz_kbar), Math.abs(t.stress_zz_kbar));
+  id("profiles").insertAdjacentHTML("beforeend", `
+    <div class="profile">
+      <div><b>${label}</b>
+        <span>${grid} · ${cutoffs} Ry · ${width} Ry</span>
+        <span>|M| ${moment(s).toFixed(3)} / ${moment(t).toFixed(3)} μB/f.u.</span></div>
+      <div class="track" aria-hidden="true"><i class="${delta>0 ? "positive" : ""}"
+           style="left:${delta<0 ? 50-size : 50}%;width:${size}%"></i></div>
+      <b class="barvalue">${gapText(delta)}</b>
+      <div class="stress"><span class="mobile">Max |σ<sub>zz</sub>|</span>${stress.toFixed(2)}<span class="mobile">kbar</span></div>
+    </div>`);
+}
+const {low,high} = fixed.matched;
+id("matched").innerHTML = `At <i>c</i> = ${low.c.toFixed(2)} Å, the lower and higher starting
+  polarizations give |M| of <b>${moment(low).toFixed(4)}</b> and <b>${moment(high).toFixed(4)} μB/f.u.</b>
+  The energy gap is <b>${gapText(high.energy-low.energy)} meV/atom</b> (high start minus low).`;
+id("endpoint").innerHTML = `At <i>c</i> = ${short429.c.toFixed(4)} Å, |M| goes from
+  <b>${moment(down[0]).toFixed(4)}</b> to <b>${moment(short429).toFixed(4)} μB/f.u.</b>
+  Final σ<sub>zz</sub> is <b>${signed(short429.stress_zz_kbar,2)} kbar</b>.`;
+
+function table(caption,rows) {
+  return `<div class="scroll" tabindex="0" role="region" aria-label="${caption}">
+    <table><caption>${caption}</caption>
+      <thead><tr><th scope="col">Run</th><th scope="col">p (Å)</th><th scope="col">c (Å)</th>
+      <th scope="col">M (μB/f.u.)</th><th scope="col">E (eV/atom)</th>
+      <th scope="col">σ<sub>zz</sub> (kbar)</th><th scope="col">Max |F| (Ry/Bohr)</th></tr></thead>
+      <tbody>${rows.map(([label,r]) =>
+        `<tr><th scope="row">${label}</th><td>${r.period.toFixed(2)}</td><td>${r.c.toFixed(6)}</td>
+         <td>${signed(r.moment,6)}</td><td>${(r.energy/1000).toFixed(7)}</td>
+         <td>${signed(r.stress_zz_kbar,4)}</td><td>${r.max_force.toExponential(3)}</td></tr>`).join("")}
+      </tbody>
+    </table>
+  </div>`;
+}
+const {crossed,midpoint} = study;
+const midRows = [["up", "high"], ["down", "low"]];
+const midGap = midpoint["up-high"].energy-midpoint["down-low"].energy;
+const pilotGap = crossed["up-high"].energy-crossed["down-low"].energy;
+id("spinTable").innerHTML = `<div class="scroll" role="region" aria-label="Moment by geometry and spin guess" tabindex="0">
+  <table><thead><tr><th scope="col">Fixed geometry</th><th scope="col">Pilot · low guess</th>
+  <th scope="col">Pilot · high guess</th><th scope="col">Denser grid · one guess</th></tr></thead>
+  <tbody>${midRows.map(([key,spin]) => {
+    const a=crossed[key+"-low"], b=crossed[key+"-high"], dense=midpoint[key+"-"+spin];
+    return `<tr><th scope="row">${key==="up"?"Increasing":"Decreasing"} · ${a.c.toFixed(4)} Å</th>
+      <td>${moment(a).toFixed(5)}</td><td>${moment(b).toFixed(5)}</td>
+      <td>${moment(dense).toFixed(5)} (${spin})</td></tr>`;
+  }).join("")}</tbody></table></div>`;
+id("midpointNote").innerHTML = `The fixed-geometry gap changes from <strong>${gapText(pilotGap)}</strong>
+  to <strong>${gapText(midGap)} meV/atom</strong> with the denser settings (increasing path with high guess minus decreasing path with low guess).
+  The denser runs still hold the ions and height fixed. Their largest |σ<sub>zz</sub>| is ${Math.max(...Object.values(midpoint).map(r=>Math.abs(r.stress_zz_kbar))).toFixed(2)} kbar.`;
+const released = study.released;
+const revised = [["short421","4.21 · Short"],["long421","4.21 · Long A"],["short429","4.29 · Short"]];
+const relaxedGap = released.long421.energy - released.short421.energy;
+id("releaseNote").innerHTML = `At 4.21 Å the relaxed moment magnitudes differ by
+  <strong>${Math.abs(moment(released.long421)-moment(released.short421)).toFixed(3)} μB/f.u.</strong>
+  The energy gap is <strong>${gapText(relaxedGap)} meV/atom</strong> (long A start minus short start).`;
+id("releaseTable").innerHTML = `<div class="scroll" tabindex="0" role="region" aria-label="Dense relaxation results">
+  <table><caption>From fixed to relaxed geometry</caption>
+  <thead><tr><th scope="col">p (Å) · Start</th><th scope="col">Height (Å)</th><th scope="col">|M| (μB/f.u.)</th>
+  <th scope="col">σ<sub>zz</sub> (kbar)</th></tr></thead>
+  <tbody>${revised.map(([key,label]) => {
+    const a = fixed.baseline[key], b = released[key];
+    return `<tr><th scope="row">${label}</th><td>${a.c.toFixed(4)} → ${b.c.toFixed(4)}</td>
+    <td>${moment(a).toFixed(3)} → ${moment(b).toFixed(3)}</td><td>${signed(a.stress_zz_kbar,2)} → ${signed(b.stress_zz_kbar,2)}</td></tr>`;
+  }).join("")}</tbody></table></div>`;
+const relaxedRows = [
+  ...up.map((r,i) => [i===0 ? "Increasing · Task 5" : "Increasing", r]),
+  ...down.map((r,i) => [i===0 ? "Decreasing · Task 5" : "Decreasing", r])
+];
+const fixedRows = settings.flatMap(([key,label]) => [
+  [label+" · shorter", fixed[key].short421], [label+" · taller", fixed[key].long421]
+]);
+fixedRows.push(["Final · low start",low], ["Final · high start",high], ["Final · short start",short429]);
+id("tables").innerHTML = table("Pilot relaxations in traversal order", relaxedRows)
+  + table("Fixed-geometry calculations", fixedRows)
+  + table("Midpoint · pilot geometry and spin controls", Object.entries(crossed))
+  + table("Midpoint · denser fixed checks", Object.entries(midpoint))
+  + table("Denser relaxations", revised.map(([key,label]) => [label,released[key]]))
+  + `<p>The tables give signed moment per formula unit, total energy per atom, out-of-plane stress and the largest absolute Cartesian force component. The plots use moment magnitudes. Each energy difference uses unrounded results at the same period and settings. Printed digits show numerical detail, with no implication of physical accuracy.</p>
+     <p>All grids use half-step shifts. Cutoffs refer to wavefunctions and charge density, in that order. The pilot uses a 4×4×4 grid, 55/600 Ry and 0.020 Ry cold smearing. The final fixed-geometry checks use 8×8×6, 70/700 Ry and 0.015 Ry. The paths reuse one Task 5 starting result each. No wavefunctions are carried between periods.</p>
+     <p>All accepted relaxations pass the force and stress limits. Quantum ESPRESSO flags electronic corrections comparable to the small forces on many runs. Use the CSV for these warnings. Avoid interpreting tiny force differences.</p>`;
+</script>
+</body>
+</html>

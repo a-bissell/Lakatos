@@ -77,3 +77,40 @@ def test_never_execute_or_extract_unknown_files(tmp_path):
         z.writestr("../unwanted", "bad")
     with pytest.raises(ValueError, match="archive members"):
         replay(f)
+
+
+def test_archived_campaign():
+    import csv
+    from io import StringIO
+
+    from domains.magnetics.qe_run import encode
+    from domains.magnetics.stability import REPORT, analyze, explorer, table
+    from domains.magnetics.stability_jobs import members
+
+    study = analyze(replay())
+    assert study["same_solver_as_pilot"]
+    assert study["track"]["status"] == "REFUTED"
+    assert study["track"]["first_match_A"] == study["track"]["witness"]["period"] == 4.27
+    assert all(r["match"] for r in study["spin_effect"].values())
+    assert all(not r["match"] for r in study["geometry_effect"].values())
+    assert all(r["converged"] for r in study["released"].values())
+    assert all(s["order"] == "long_A_lower" for s in study["sensitivity"]["steps"])
+    assert encode(study) == REPORT.read_bytes().replace(b"\r\n", b"\n")
+    # Two inherited observations. Each new job contributes exactly four files.
+    rows = list(csv.DictReader(StringIO(table(study))))
+    assert len(rows) == len(list(members(study)))//4 + 2
+    assert sum(row["source"] == "task5_origin" for row in rows) == 2
+    assert "__DATA__" not in explorer(study)
+
+
+def test_frozen_midpoint_and_stress_predictor():
+    from domains.magnetics.stability_inputs import crossed_jobs, release_seed
+
+    a = origins()[0]
+    with pytest.raises(ValueError):
+        list(crossed_jobs("up", a))
+    first, second = crossed_jobs("up", dict(a, period=4.25))
+    assert changes(first[2], second[2]) == [f"starting_magnetization({i})" for i in (1, 2, 3)]
+    for stress, delta in [(5., .02), (-100., -.08), (100., .08)]:
+        seed = release_seed("short421", dict(a, stress_zz_kbar=stress))
+        assert json.loads(seed["cell"])[2][2] == pytest.approx(a["c"]+delta)
