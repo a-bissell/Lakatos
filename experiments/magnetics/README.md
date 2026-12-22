@@ -6,7 +6,8 @@ sample follow it failed. A second, narrower claim based on composition
 also failed. The next question is whether a descriptor available before
 a calculation can predict where the relation applies.
 
-[Follow-up study of multiple offsets and their predictive limits](branches.md)
+[Task 1 · Multiple offsets and their predictive limits](branches.md) ·
+[Task 2 · Elemental prediction and matched substitutions](composition.md)
 
 ## Reproduce
 

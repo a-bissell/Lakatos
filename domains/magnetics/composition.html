@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swapping the X site · Lakatos magnetics</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#142f45;background:#f3f7f8;--down:#006e65;--flat:#51687a;--up:#a9421d;--line:#d5e1e5}
+*{box-sizing:border-box}
+body{max-width:1050px;margin:auto;padding:clamp(12px,3vw,34px);font-variant-numeric:tabular-nums}
+header,.controls,.shelf,.inspect,.buttons,.order{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+header,.label,footer{font:700 12px/1.4 ui-monospace,monospace;color:var(--down);text-transform:uppercase;letter-spacing:.09em}
+h1{font-size:clamp(29px,4vw,43px);line-height:1.12;letter-spacing:-.04em;margin:19px 0 10px}
+h2{font-size:21px;line-height:1.25;margin:0 0 7px;letter-spacing:-.02em}
+p{margin:4px 0;color:#435d71}
+.controls{margin:23px 0 11px}
+.buttons{gap:5px}
+button,select{font:600 14px/1.4 system-ui,sans-serif;cursor:pointer;color:inherit;border-radius:7px;border:1px solid #a8bec9;background:white;padding:8px 12px;min-height:39px}
+button:disabled{opacity:.5;cursor:default}
+button:hover,select:hover{background:#e4f0ef}
+button[aria-pressed=true]{background:#14364d;border-color:#14364d;color:white}
+:focus-visible{outline:3px solid #237ec4;outline-offset:2px}
+main,section{border-radius:15px;border:1px solid var(--line);background:white;overflow:hidden}
+section,.chart,.details{padding:clamp(15px,2.3vw,25px)}
+#summary{font-weight:650;font-size:clamp(17px,2.2vw,22px);letter-spacing:-.02em;line-height:1.35;margin-bottom:14px}
+.key{display:flex;gap:5px 23px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:14px;font-weight:550}
+.key b{font-size:19px}
+.key i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;background:currentColor}
+.drop{color:var(--down)}.same{color:var(--flat)}.rise{color:var(--up)}
+.order{font-size:13px;color:var(--flat);margin-top:14px;gap:3px}
+.order strong{color:#19394c}
+svg{width:100%;height:245px;display:block;touch-action:pan-y;cursor:crosshair;margin:7px 0}
+.hint{font-size:13px}
+.details{background:#f6fafa;border-top:1px solid var(--line)}
+.inspect{margin-top:14px;gap:8px}
+.inspect>div{flex:1}
+.big{font-size:clamp(20px,2.6vw,29px);font-weight:650;letter-spacing:-.025em}
+#case{max-width:100%;font-size:15px}
+#previous,#next{font-size:18px;padding:4px;width:42px}
+.jump{display:flex;align-items:center;gap:6px}
+section{margin-top:19px}
+table{width:100%;text-align:right;border-collapse:collapse;font-size:15px;margin:15px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px}
+th:first-child{text-align:left;padding-left:0}
+thead{color:#4a6376;font-size:13px}
+td:last-child{font-weight:700;color:var(--down)}
+footer{margin:19px 0;color:var(--flat)}
+@media(max-width:640px){
+  header,footer,.label{font-size:11px}
+  .controls{margin-top:16px}
+  .controls .buttons{width:100%}
+  .controls button{padding:6px 4px;font-size:13px;flex:auto}
+  #sources button{flex:1 0 29%}
+  .key{gap:2px 12px;font-size:13px}
+  .key b{font-size:16px}
+  .shelf .jump{width:100%}
+  #case{flex:auto;font-size:13px;min-width:0;padding:7px 3px}
+  .inspect{gap:4px}
+  .inspect>div:last-child{flex-basis:100%;border-top:1px solid var(--line);padding-top:7px;margin-top:6px}
+  .inspect>div:last-child .big{display:inline-block;margin-left:8px}
+  th,td{padding:7px 2px}
+  table,thead{font-size:12px}
+  th{overflow-wrap:anywhere}
+  svg{height:210px}
+}
+</style>
+<header><span>Lakatos &nbsp; / &nbsp; Magnetics</span><span>02 &nbsp; · &nbsp; Composition</span></header>
+<h1>Same valence, different moment?</h1>
+<p>Replace Fe with Ru or Co with Rh on the X site, then try Ni with Pd as a check. Each pair keeps Y, Z and the electron count fixed. Compare the resulting spin moment magnitudes from published DFT calculations.</p>
+<div class="controls">
+  <div class="buttons" id="sources" role="group" aria-label="Source and structure">
+    <button value="L21">Regular L2₁</button>
+    <button value="restored">Restored pairs</button>
+    <button value="paper">Galanakis</button>
+    <button value="faleev">Faleev</button>
+    <button value="C1b">Half C1b</button>
+    <button value="boundary">Ni → Pd</button>
+  </div>
+  <div class="buttons" id="swaps" role="group" aria-label="Substitution">
+    <button value="">All pairs</button>
+    <button value="Fe">Fe → Ru</button>
+    <button value="Co">Co → Rh</button>
+  </div>
+</div>
+<main>
+  <div class="chart">
+    <div id="summary" aria-live="polite"></div>
+    <div class="key">
+      <span class="drop"><i></i><b id="drops"></b> drops &gt; 0.30</span>
+      <span class="same"><i></i><b id="close"></b> within ±0.30</span>
+      <span class="rise"><i></i><b id="rises"></b> rises &gt; 0.30</span>
+    </div>
+    <div class="order"><strong>Change in magnitude (μB per formula unit)</strong><span>Pairs ordered by change →</span></div>
+    <svg id="plot" role="img" aria-labelledby="summary" aria-describedby="help"></svg>
+    <p class="hint" id="help">Select a mark or use the arrows below. The shaded band spans ±0.30 μB. Beyond it, a single prediction cannot land within ±0.15 μB of both values.</p>
+  </div>
+  <div class="details">
+    <div class="shelf">
+      <span class="label" id="position"></span>
+      <div class="jump">
+        <button id="previous" aria-label="Previous pair">←</button>
+        <select id="case" aria-label="Choose a pair"></select>
+        <button id="next" aria-label="Next pair">→</button>
+      </div>
+    </div>
+    <div class="inspect" aria-live="polite">
+      <div><strong id="first"></strong><div id="before" class="big"></div></div>
+      <div><strong id="last"></strong><div id="after" class="big"></div></div>
+      <div><strong>Change</strong><div id="difference" class="big"></div></div>
+    </div>
+    <p id="prediction"></p>
+    <p class="hint" id="source"></p>
+  </div>
+</main>
+<div class="shelf" style="margin-top:15px">
+  <p class="hint">Restoring the 27 excluded formulas adds 13 pairs. One rises by more than 2 μB.</p>
+  <button id="witness" style="color:var(--up)">Inspect Fe₂MnAl → Ru₂MnAl</button>
+</div>
+<section>
+  <h2>Which substitutions give a large drop?</h2>
+  <p>For regular Fe → Ru and Co → Rh pairs, flag a drop greater than 0.30 μB when <strong>Nv &lt; 24 or Y contributes at least 8 electrons</strong>. The readout above applies this rule fitted on all 47 original pairs.</p>
+  <p class="hint" id="dropStats"></p>
+  <p class="hint">We chose this rule family after seeing the archive. A missed drop and a large increase count differently here. The classifier only answers whether the moment drops by more than 0.30 μB.</p>
+</section>
+<section>
+  <h2>Can we predict the magnitude?</h2>
+  <p>For the regular L2₁ archive, each cell counts predictions within ±0.15 μB. Each row shows how we grouped the compounds for testing. We left out one entire group at a time and scored each formula once per row.</p>
+  <table>
+    <thead><tr><th scope="col">Held out</th><th scope="col">Total</th><th scope="col">Fixed<br>|Nv − 24|</th><th scope="col">Valence<br>only</th><th scope="col">Elemental<br>features</th></tr></thead>
+    <tbody id="scores"></tbody>
+  </table>
+  <p><strong>Four more hits across 313 formulas.</strong> With valence series held out, all ten gains came from near-zero moments. Six earlier hits were lost. Holding out X or Y elements erased the advantage.</p>
+  <p class="hint">The two fitted models may replace the fixed prediction with a constant under up to two conditions. The last model may also use one elemental descriptor. This table stays fixed as you explore pairs.</p>
+</section>
+<footer>Retrospective DFT study &nbsp; · &nbsp; Calculated moments &nbsp; · &nbsp; No experimental validation</footer>
+<script>
+"use strict";
+const data=__DATA__;
+const el=id=>document.getElementById(id);
+const unit=10000, band=3000;
+const shift=r=>Math.round(unit*r.to)-Math.round(unit*r.from);
+const formula=s=>s.replace(/2/g,"₂");
+const signed=x=>(x<0?"−":x>0?"+":"")+Math.abs(x/unit).toFixed(4);
+const tone=x=>x < -band?"drop":x > band?"rise":"same";
+const sources={
+  L21:"Regular X₂YZ · University of Alabama / Citrine archive via matminer. The pilot paper’s formulas are excluded.",
+  restored:"Regular X₂YZ · Additional pairs in the same archive after restoring formulas shared with the pilot paper.",
+  faleev:"Regular X₂YZ · Faleev et al. (2017), Table I, regular moments. Some formulas recur across sources.",
+  boundary:"Regular X₂YZ · Faleev et al. (2017), Table I. Ni → Pd tests the wider claim on a different X family.",
+  C1b:"Half-Heusler XYZ · University of Alabama / Citrine archive via matminer. Only one X atom changes here.",
+  paper:"Regular X₂YZ · Galanakis et al. (2002), Tables I, III–V. These calculations include constrained magnetic configurations."
+};
+let source="L21", swap="", rows=[], index=0;
+function inspect(i){
+  index=(i+rows.length)%rows.length;
+  const r=rows[index], delta=shift(r);
+  el("case").selectedIndex=index;
+  el("position").textContent="Pair "+(index+1)+" / "+rows.length+"   ·   Nv = "+r.nv;
+  el("first").textContent=formula(r.a);
+  el("last").textContent=formula(r.b);
+  el("before").textContent=r.from.toFixed(4)+" μB";
+  el("after").textContent=r.to.toFixed(4)+" μB";
+  el("difference").textContent=signed(delta)+" μB";
+  const [low,high]=data.drop.fitted;
+  const expect=r.nv<low||r.vy>=high;
+  el("prediction").textContent=["boundary","C1b"].includes(source)
+    ?"Outside the Fe → Ru and Co → Rh regular-Heusler screen."
+    :"Exploratory rule · Y valence "+r.vy+" · "+(expect?"Predicts a drop > 0.30 μB":"No drop flagged")+" · "+
+      (expect===(delta < -band)?"Correct for this pair":"Miss for this pair");
+  el("difference").className="big "+tone(delta);
+  plot();
+}
+function plot(){
+  const svg=el("plot"), w=svg.clientWidth, h=svg.clientHeight, gap=(w-42)/rows.length;
+  const values=rows.map(shift), hi=Math.max(1,Math.ceil(Math.max(...values)/unit));
+  const lo=Math.min(-1,Math.floor(Math.min(...values)/unit));
+  const x=i=>38+gap*(i+.5), y=v=>12+(h-24)*(hi-v/unit)/(hi-lo);
+  const color=v=>({drop:"#00766b",rise:"#b24b25",same:"#667f91"})[tone(v)];
+  const parts=['<rect x="38" y="'+y(band)+'" width="'+(w-42)+'" height="'+(y(-band)-y(band))+'" fill="#e8eef2"/>'];
+  for(let t=lo;t<=hi;t++){
+    const at=y(t*unit);
+    parts.push('<path d="M38 '+at+' H'+(w-4)+'" stroke="'+(t?"#e6edef":"#829aa8")+'"/>',
+      '<text x="28" y="'+(at+4)+'" text-anchor="end" font-size="12" fill="#496477">'+(t>0?"+":"")+t+'</text>');
+  }
+  const size=Math.min(4,gap*.34);
+  values.forEach((v,i)=>{
+    const at=x(i), top=y(v), ink=color(v);
+    parts.push('<path d="M'+at+' '+y(0)+' V'+top+'" stroke="'+ink+'" stroke-width="'+Math.min(4,gap*.55)+'"/>',
+      '<circle cx="'+at+'" cy="'+top+'" r="'+size+'" fill="'+ink+'"/>');
+  });
+  const focus=x(index), top=y(values[index]);
+  parts.push('<path d="M'+focus+' 2 V'+(h-2)+'" stroke="#153a52" stroke-dasharray="3 4"/>',
+    '<circle cx="'+focus+'" cy="'+top+'" r="6.5" fill="white" stroke="#153a52" stroke-width="2"/>',
+    '<circle cx="'+focus+'" cy="'+top+'" r="3.5" fill="'+color(values[index])+'"/>');
+  svg.innerHTML=parts.join("");
+}
+function refresh(){
+  if(!data.panels[source].some(r=>r.a.startsWith(swap)))swap="";
+  el("swaps").style.display=source==="boundary"?"none":"flex";
+  for(const [id,value] of [["sources",source],["swaps",swap]]){
+    for(const btn of el(id).children){
+      btn.setAttribute("aria-pressed",btn.value===value);
+      if(id==="swaps")btn.disabled=!data.panels[source].some(r=>r.a.startsWith(btn.value));
+    }
+  }
+  rows=data.panels[source].filter(r=>r.a.startsWith(swap)).sort((a,b)=>shift(a)-shift(b));
+  const drops=rows.filter(r=>shift(r)<-band).length, rises=rows.filter(r=>shift(r)>band).length;
+  el("drops").textContent=drops;
+  el("rises").textContent=rises;
+  el("close").textContent=rows.length-drops-rises;
+  el("summary").textContent=source==="restored"&&rises?"The pattern breaks when the excluded formulas return.":drops+rises===0
+    ?"No change exceeds 0.30 μB in this sample."
+    :rises===0?(drops===1?"The only change beyond the band goes down.":"All "+drops+" changes beyond the band go down in this sample.")
+    :rises+" of "+(rises+drops)+" changes beyond the band "+(rises===1?"goes":"go")+" up in this sample.";
+  el("case").replaceChildren(...rows.map(r=>new Option(formula(r.a)+" → "+formula(r.b))));
+  el("source").textContent=sources[source];
+  inspect(rises?rows.length-1:0);
+}
+for(const id of ["sources","swaps"]){
+  el(id).onclick=e=>{
+    if(e.target.tagName!=="BUTTON")return;
+    if(id==="sources")source=e.target.value;
+    else swap=e.target.value;
+    refresh();
+  };
+}
+function selectMark(e){
+  const box=el("plot").getBoundingClientRect();
+  const i=Math.floor((e.clientX-box.left-38)*rows.length/(box.width-42));
+  if(i!==index&&i>=0&&i<rows.length)inspect(i);
+}
+el("witness").onclick=()=>{
+  source="restored";
+  swap="";
+  refresh();
+  inspect(rows.findIndex(r=>r.a==="Fe2MnAl"));
+  el("plot").scrollIntoView({block:"center"});
+};
+el("plot").onpointerdown=selectMark;
+el("plot").onpointermove=e=>{if(e.buttons===1)selectMark(e)};
+el("previous").onclick=()=>inspect(index-1);
+el("next").onclick=()=>inspect(index+1);
+el("case").onchange=e=>inspect(e.target.selectedIndex);
+const d=data.drop;
+const fraction=x=>x.correct+"/"+x.n;
+el("dropStats").textContent="Refitting with each X–Y series held out gave "+fraction(d.series)+" correct decisions. Holding out Y elements gave "+fraction(d.Y)+". The fixed screen scored "+fraction(d.locked.faleev)+" on Faleev pairs and "+fraction(d.locked.paper)+" on Galanakis pairs.";
+for(const r of data.scores){
+  const tr=el("scores").insertRow();
+  const th=document.createElement("th");
+  th.scope="row";
+  th.textContent=r.split;
+  tr.appendChild(th);
+  for(const key of ["n","baseline","valence","enriched"])tr.insertCell().textContent=r[key];
+}
+refresh();
+window.addEventListener("resize",plot);
+</script>
+</html>

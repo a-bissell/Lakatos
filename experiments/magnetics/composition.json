@@ -1,0 +1,2684 @@
+{
+  "band": 0.15,
+  "fitted": {
+    "chi": "vX-Y > 3 & chiX > 1.88 => 0",
+    "enriched": "vX-Y > 3 & chiX > 1.88 => 0",
+    "mass": "vX > 9 => 0",
+    "orbital": "vX > 9 => 0",
+    "period": "vX > 9 => 0",
+    "radius": "Nv > 26 & abs_radiusX-Y > 14 => 0.15",
+    "valence": "vX > 9 => 0"
+  },
+  "inputs_lf_sha256": {
+    "controls.csv": "1c588213ad8bfd90e2ab644565f605bee7e2deb85fb95f3257c5fa6fe51fb74f",
+    "elements.csv": "1d740f9bad0db9de796d90e6b90cd737122f0832ee15c682afda63e825ee04b2",
+    "faleev.csv": "ef9f617b6866eae32f1f8c6e5007cb98d737c02a716c10a6e094f4881c13acc9",
+    "galanakis.csv": "e41376cf8cd3054f9e211fa9afef39ec929f9e12e29ce94e64710fa654723790",
+    "l21.csv": "632a2edaa8d93f231324f0f3f0ec06d014b43c0769cbb591ec0407a6e319477e",
+    "xie.csv": "724d36b0b91d3e7b79cc5c013580629545ea47d40047af05511dfd566a7e4282"
+  },
+  "ledger_sha256": "4d1746e69b2addc8eb6affe42a0f2b5431832f638d3e1620a6ce4979281b3773",
+  "limits": {
+    "chiX": {
+      "ceiling": 276,
+      "signatures": 141
+    },
+    "periodX": {
+      "ceiling": 276,
+      "signatures": 141
+    },
+    "periodX+periodZ": {
+      "ceiling": 313,
+      "signatures": 313
+    },
+    "periodX-Z": {
+      "ceiling": 296,
+      "signatures": 283
+    },
+    "periodZ": {
+      "ceiling": 286,
+      "signatures": 266
+    },
+    "radiusX-Z": {
+      "ceiling": 313,
+      "signatures": 313
+    },
+    "valence": {
+      "ceiling": 254,
+      "signatures": 117
+    }
+  },
+  "scope": "sampled",
+  "sources": {
+    "faleev": {
+      "baseline": {
+        "above_band_hits": 13,
+        "hits": 13,
+        "mae": 0.9875,
+        "median": 0.285
+      },
+      "chi": {
+        "above_band_hits": 13,
+        "hits": 13,
+        "mae": 0.9875,
+        "median": 0.285
+      },
+      "enriched": {
+        "above_band_hits": 13,
+        "hits": 13,
+        "mae": 0.9875,
+        "median": 0.285
+      },
+      "gains": [],
+      "knn_period": {
+        "above_band_hits": 7,
+        "hits": 7,
+        "mae": 0.79053,
+        "median": 0.7589
+      },
+      "knn_valence": {
+        "above_band_hits": 3,
+        "hits": 3,
+        "mae": 1.10372,
+        "median": 0.982375
+      },
+      "losses": [],
+      "mass": {
+        "above_band_hits": 13,
+        "hits": 13,
+        "mae": 0.9875,
+        "median": 0.285
+      },
+      "n": 32,
+      "orbital": {
+        "above_band_hits": 13,
+        "hits": 13,
+        "mae": 0.9875,
+        "median": 0.285
+      },
+      "period": {
+        "above_band_hits": 13,
+        "hits": 13,
+        "mae": 0.9875,
+        "median": 0.285
+      },
+      "radius": {
+        "above_band_hits": 13,
+        "hits": 13,
+        "mae": 0.92563,
+        "median": 0.285
+      },
+      "rules": [
+        "vX > 9 => 0",
+        "vX-Y > 3 & chiX > 1.88 => 0"
+      ],
+      "training": 278,
+      "valence": {
+        "above_band_hits": 13,
+        "hits": 13,
+        "mae": 0.9875,
+        "median": 0.285
+      }
+    },
+    "galanakis": {
+      "baseline": {
+        "above_band_hits": 19,
+        "hits": 19,
+        "mae": 0.23373,
+        "median": 0.0595
+      },
+      "chi": {
+        "above_band_hits": 13,
+        "hits": 13,
+        "mae": 1.6158,
+        "median": 0.299
+      },
+      "enriched": {
+        "above_band_hits": 13,
+        "hits": 13,
+        "mae": 1.6158,
+        "median": 0.299
+      },
+      "gains": [
+        "Co2MnAl",
+        "Co2MnGa",
+        "Co2MnSi",
+        "Co2MnGe",
+        "Co2MnSn",
+        "Co2VAl",
+        "Co2CrAl",
+        "Co2FeAl",
+        "Fe2MnAl"
+      ],
+      "knn_period": {
+        "above_band_hits": 4,
+        "hits": 5,
+        "mae": 0.91845,
+        "median": 0.960525
+      },
+      "knn_valence": {
+        "above_band_hits": 1,
+        "hits": 2,
+        "mae": 1.00937,
+        "median": 0.9513
+      },
+      "losses": [
+        "Ru2MnSi",
+        "Ru2MnGe",
+        "Ru2MnSn",
+        "Ru2MnSb"
+      ],
+      "mass": {
+        "above_band_hits": 9,
+        "hits": 10,
+        "mae": 2.43953,
+        "median": 3.3625
+      },
+      "n": 30,
+      "orbital": {
+        "above_band_hits": 9,
+        "hits": 10,
+        "mae": 2.43953,
+        "median": 3.3625
+      },
+      "period": {
+        "above_band_hits": 8,
+        "hits": 8,
+        "mae": 2.52947,
+        "median": 3.3625
+      },
+      "radius": {
+        "above_band_hits": 19,
+        "hits": 19,
+        "mae": 0.2936,
+        "median": 0.0595
+      },
+      "rules": [
+        "Nv > 25 & vX-Z > 4 => 0.1",
+        "chiX > 1.88 => 0.15"
+      ],
+      "training": 251,
+      "valence": {
+        "above_band_hits": 8,
+        "hits": 8,
+        "mae": 2.52947,
+        "median": 3.3625
+      }
+    },
+    "xie": {
+      "baseline": {
+        "above_band_hits": 1,
+        "hits": 1,
+        "mae": 1.937,
+        "median": 1.757
+      },
+      "chi": {
+        "above_band_hits": 1,
+        "hits": 1,
+        "mae": 1.937,
+        "median": 1.757
+      },
+      "enriched": {
+        "above_band_hits": 1,
+        "hits": 1,
+        "mae": 1.937,
+        "median": 1.757
+      },
+      "gains": [],
+      "knn_period": {
+        "above_band_hits": 0,
+        "hits": 0,
+        "mae": 1.61634,
+        "median": 0.9768
+      },
+      "knn_valence": {
+        "above_band_hits": 0,
+        "hits": 0,
+        "mae": 1.81226,
+        "median": 0.9357
+      },
+      "losses": [],
+      "mass": {
+        "above_band_hits": 1,
+        "hits": 1,
+        "mae": 1.937,
+        "median": 1.757
+      },
+      "n": 5,
+      "orbital": {
+        "above_band_hits": 1,
+        "hits": 1,
+        "mae": 1.937,
+        "median": 1.757
+      },
+      "period": {
+        "above_band_hits": 1,
+        "hits": 1,
+        "mae": 1.937,
+        "median": 1.757
+      },
+      "radius": {
+        "above_band_hits": 1,
+        "hits": 1,
+        "mae": 1.937,
+        "median": 1.757
+      },
+      "rules": [
+        "vX > 9 => 0",
+        "vX-Y > 3 & chiX > 1.88 => 0"
+      ],
+      "training": 302,
+      "valence": {
+        "above_band_hits": 1,
+        "hits": 1,
+        "mae": 1.937,
+        "median": 1.757
+      }
+    }
+  },
+  "substitutions": {
+    "drop": {
+      "X": {
+        "correct": 37,
+        "fn": 10,
+        "fp": 0,
+        "majority": 27,
+        "misses": [
+          "Fe2ScAl",
+          "Fe2ScGa",
+          "Fe2ScIn",
+          "Fe2ScSi",
+          "Fe2ScGe",
+          "Fe2ScSn",
+          "Fe2TiAl",
+          "Fe2TiGa",
+          "Fe2TiIn",
+          "Fe2VSn"
+        ],
+        "n": 47,
+        "tn": 20,
+        "tp": 17
+      },
+      "Y": {
+        "correct": 36,
+        "fn": 11,
+        "fp": 0,
+        "majority": 10,
+        "misses": [
+          "Fe2FeAl",
+          "Fe2FeSi",
+          "Fe2FeGe",
+          "Fe2FeSn",
+          "Fe2FeP",
+          "Fe2FeAs",
+          "Fe2FeSb",
+          "Co2FeGa",
+          "Co2FeIn",
+          "Co2FeGe",
+          "Fe2VSn"
+        ],
+        "n": 47,
+        "tn": 20,
+        "tp": 16
+      },
+      "Z": {
+        "correct": 46,
+        "fn": 1,
+        "fp": 0,
+        "majority": 27,
+        "misses": [
+          "Fe2VSn"
+        ],
+        "n": 47,
+        "tn": 20,
+        "tp": 26
+      },
+      "fitted": [
+        24,
+        8
+      ],
+      "locked": {
+        "L21": {
+          "correct": 46,
+          "fn": 1,
+          "fp": 0,
+          "misses": [
+            "Fe2VSn"
+          ],
+          "n": 47,
+          "tn": 20,
+          "tp": 26
+        },
+        "faleev": {
+          "correct": 14,
+          "fn": 2,
+          "fp": 0,
+          "misses": [
+            "Fe2MnSn",
+            "Co2MnSb"
+          ],
+          "n": 16,
+          "tn": 6,
+          "tp": 8
+        },
+        "paper": {
+          "correct": 3,
+          "fn": 2,
+          "fp": 0,
+          "misses": [
+            "Co2MnGe",
+            "Co2MnSn"
+          ],
+          "n": 5,
+          "tn": 3,
+          "tp": 0
+        },
+        "restored": {
+          "correct": 10,
+          "fn": 3,
+          "fp": 0,
+          "misses": [
+            "Fe2MnSn",
+            "Co2MnSi",
+            "Co2MnSb"
+          ],
+          "n": 13,
+          "tn": 9,
+          "tp": 1
+        }
+      },
+      "series": {
+        "correct": 46,
+        "fn": 1,
+        "fp": 0,
+        "majority": 20,
+        "misses": [
+          "Fe2VSn"
+        ],
+        "n": 47,
+        "tn": 20,
+        "tp": 26
+      }
+    },
+    "full_archive": {
+      "down": 31,
+      "inside": 28,
+      "n": 60,
+      "up": 1
+    },
+    "pairs": {
+      "C1b": [
+        {
+          "a": "FeTiAl",
+          "b": "RuTiAl",
+          "from": 0.373,
+          "nv": 15,
+          "to": 0.2434,
+          "vy": 4
+        },
+        {
+          "a": "FeTiGa",
+          "b": "RuTiGa",
+          "from": 0.0065,
+          "nv": 15,
+          "to": 0.0087,
+          "vy": 4
+        },
+        {
+          "a": "FeTiIn",
+          "b": "RuTiIn",
+          "from": 0.4602,
+          "nv": 15,
+          "to": 0.0144,
+          "vy": 4
+        },
+        {
+          "a": "FeTiSi",
+          "b": "RuTiSi",
+          "from": 1.0161,
+          "nv": 16,
+          "to": 0.0004,
+          "vy": 4
+        },
+        {
+          "a": "FeTiGe",
+          "b": "RuTiGe",
+          "from": 1.4445,
+          "nv": 16,
+          "to": 0.0257,
+          "vy": 4
+        },
+        {
+          "a": "FeTiSn",
+          "b": "RuTiSn",
+          "from": 1.5985,
+          "nv": 16,
+          "to": 0.0002,
+          "vy": 4
+        },
+        {
+          "a": "FeTiP",
+          "b": "RuTiP",
+          "from": 0.8837,
+          "nv": 17,
+          "to": 0.0,
+          "vy": 4
+        },
+        {
+          "a": "FeTiAs",
+          "b": "RuTiAs",
+          "from": 0.9896,
+          "nv": 17,
+          "to": 0.0,
+          "vy": 4
+        },
+        {
+          "a": "FeTiSb",
+          "b": "RuTiSb",
+          "from": 0.955,
+          "nv": 17,
+          "to": 0.0003,
+          "vy": 4
+        },
+        {
+          "a": "FeVAl",
+          "b": "RuVAl",
+          "from": 0.8768,
+          "nv": 16,
+          "to": 1.6167,
+          "vy": 5
+        },
+        {
+          "a": "FeVGa",
+          "b": "RuVGa",
+          "from": 0.6117,
+          "nv": 16,
+          "to": 1.5522,
+          "vy": 5
+        },
+        {
+          "a": "FeVIn",
+          "b": "RuVIn",
+          "from": 0.075,
+          "nv": 16,
+          "to": 1.7241,
+          "vy": 5
+        },
+        {
+          "a": "FeVSi",
+          "b": "RuVSi",
+          "from": 0.745,
+          "nv": 17,
+          "to": 0.6134,
+          "vy": 5
+        },
+        {
+          "a": "FeVGe",
+          "b": "RuVGe",
+          "from": 1.0,
+          "nv": 17,
+          "to": 0.6805,
+          "vy": 5
+        },
+        {
+          "a": "FeVSn",
+          "b": "RuVSn",
+          "from": 0.9593,
+          "nv": 17,
+          "to": 0.942,
+          "vy": 5
+        },
+        {
+          "a": "FeVP",
+          "b": "RuVP",
+          "from": 0.0,
+          "nv": 18,
+          "to": 0.0,
+          "vy": 5
+        },
+        {
+          "a": "FeVAs",
+          "b": "RuVAs",
+          "from": 0.0,
+          "nv": 18,
+          "to": 0.0,
+          "vy": 5
+        },
+        {
+          "a": "FeVSb",
+          "b": "RuVSb",
+          "from": 0.0,
+          "nv": 18,
+          "to": 0.0,
+          "vy": 5
+        },
+        {
+          "a": "FeCrAl",
+          "b": "RuCrAl",
+          "from": 0.6708,
+          "nv": 17,
+          "to": 0.6995,
+          "vy": 6
+        },
+        {
+          "a": "FeCrGa",
+          "b": "RuCrGa",
+          "from": 0.8115,
+          "nv": 17,
+          "to": 0.6785,
+          "vy": 6
+        },
+        {
+          "a": "FeCrIn",
+          "b": "RuCrIn",
+          "from": 0.9999,
+          "nv": 17,
+          "to": 2.6998,
+          "vy": 6
+        },
+        {
+          "a": "FeCrSi",
+          "b": "RuCrSi",
+          "from": 0.0,
+          "nv": 18,
+          "to": 0.0,
+          "vy": 6
+        },
+        {
+          "a": "FeCrGe",
+          "b": "RuCrGe",
+          "from": 0.0,
+          "nv": 18,
+          "to": 0.0,
+          "vy": 6
+        },
+        {
+          "a": "FeCrSn",
+          "b": "RuCrSn",
+          "from": 0.0,
+          "nv": 18,
+          "to": 0.0,
+          "vy": 6
+        },
+        {
+          "a": "FeCrP",
+          "b": "RuCrP",
+          "from": 0.9732,
+          "nv": 19,
+          "to": 0.9958,
+          "vy": 6
+        },
+        {
+          "a": "FeCrAs",
+          "b": "RuCrAs",
+          "from": 1.0,
+          "nv": 19,
+          "to": 1.0,
+          "vy": 6
+        },
+        {
+          "a": "FeCrSb",
+          "b": "RuCrSb",
+          "from": 1.0001,
+          "nv": 19,
+          "to": 1.0,
+          "vy": 6
+        },
+        {
+          "a": "FeMnAl",
+          "b": "RuMnAl",
+          "from": 0.0001,
+          "nv": 18,
+          "to": 0.0004,
+          "vy": 7
+        },
+        {
+          "a": "FeMnGa",
+          "b": "RuMnGa",
+          "from": 0.0115,
+          "nv": 18,
+          "to": 0.1057,
+          "vy": 7
+        },
+        {
+          "a": "FeMnIn",
+          "b": "RuMnIn",
+          "from": 0.5455,
+          "nv": 18,
+          "to": 4.0,
+          "vy": 7
+        },
+        {
+          "a": "FeMnSi",
+          "b": "RuMnSi",
+          "from": 0.9718,
+          "nv": 19,
+          "to": 0.9897,
+          "vy": 7
+        },
+        {
+          "a": "FeMnGe",
+          "b": "RuMnGe",
+          "from": 1.0,
+          "nv": 19,
+          "to": 1.0109,
+          "vy": 7
+        },
+        {
+          "a": "FeMnSn",
+          "b": "RuMnSn",
+          "from": 1.0,
+          "nv": 19,
+          "to": 3.8907,
+          "vy": 7
+        },
+        {
+          "a": "FeMnP",
+          "b": "RuMnP",
+          "from": 2.0,
+          "nv": 20,
+          "to": 2.0,
+          "vy": 7
+        },
+        {
+          "a": "FeMnAs",
+          "b": "RuMnAs",
+          "from": 2.0,
+          "nv": 20,
+          "to": 2.0,
+          "vy": 7
+        },
+        {
+          "a": "FeMnSb",
+          "b": "RuMnSb",
+          "from": 2.0,
+          "nv": 20,
+          "to": 3.0196,
+          "vy": 7
+        },
+        {
+          "a": "FeFeAl",
+          "b": "RuFeAl",
+          "from": 2.9999,
+          "nv": 19,
+          "to": 3.0007,
+          "vy": 8
+        },
+        {
+          "a": "FeFeGa",
+          "b": "RuFeGa",
+          "from": 3.1997,
+          "nv": 19,
+          "to": 2.9927,
+          "vy": 8
+        },
+        {
+          "a": "FeFeIn",
+          "b": "RuFeIn",
+          "from": 4.5674,
+          "nv": 19,
+          "to": 3.4353,
+          "vy": 8
+        },
+        {
+          "a": "FeFeSi",
+          "b": "RuFeSi",
+          "from": 1.9993,
+          "nv": 20,
+          "to": 2.1657,
+          "vy": 8
+        },
+        {
+          "a": "FeFeGe",
+          "b": "RuFeGe",
+          "from": 2.0647,
+          "nv": 20,
+          "to": 2.3091,
+          "vy": 8
+        },
+        {
+          "a": "FeFeSn",
+          "b": "RuFeSn",
+          "from": 4.0232,
+          "nv": 20,
+          "to": 2.8276,
+          "vy": 8
+        },
+        {
+          "a": "FeFeP",
+          "b": "RuFeP",
+          "from": 2.9346,
+          "nv": 21,
+          "to": 2.6572,
+          "vy": 8
+        },
+        {
+          "a": "FeFeAs",
+          "b": "RuFeAs",
+          "from": 2.999,
+          "nv": 21,
+          "to": 2.8648,
+          "vy": 8
+        },
+        {
+          "a": "FeFeSb",
+          "b": "RuFeSb",
+          "from": 3.0,
+          "nv": 21,
+          "to": 3.0002,
+          "vy": 8
+        },
+        {
+          "a": "FeNiAl",
+          "b": "RuNiAl",
+          "from": 2.7029,
+          "nv": 21,
+          "to": 1.4444,
+          "vy": 10
+        },
+        {
+          "a": "FeNiGa",
+          "b": "RuNiGa",
+          "from": 2.7949,
+          "nv": 21,
+          "to": 1.1107,
+          "vy": 10
+        },
+        {
+          "a": "FeNiIn",
+          "b": "RuNiIn",
+          "from": 2.9071,
+          "nv": 21,
+          "to": 1.6147,
+          "vy": 10
+        },
+        {
+          "a": "FeNiSi",
+          "b": "RuNiSi",
+          "from": 1.9655,
+          "nv": 22,
+          "to": 0.803,
+          "vy": 10
+        },
+        {
+          "a": "FeNiGe",
+          "b": "RuNiGe",
+          "from": 2.4891,
+          "nv": 22,
+          "to": 0.7273,
+          "vy": 10
+        },
+        {
+          "a": "FeNiSn",
+          "b": "RuNiSn",
+          "from": 2.7495,
+          "nv": 22,
+          "to": 0.7544,
+          "vy": 10
+        },
+        {
+          "a": "FeNiP",
+          "b": "RuNiP",
+          "from": 0.1164,
+          "nv": 23,
+          "to": 0.0,
+          "vy": 10
+        },
+        {
+          "a": "FeNiAs",
+          "b": "RuNiAs",
+          "from": 2.2393,
+          "nv": 23,
+          "to": 0.0,
+          "vy": 10
+        },
+        {
+          "a": "FeNiSb",
+          "b": "RuNiSb",
+          "from": 2.5198,
+          "nv": 23,
+          "to": 0.0,
+          "vy": 10
+        },
+        {
+          "a": "CoTiAl",
+          "b": "RhTiAl",
+          "from": 1.048,
+          "nv": 16,
+          "to": 1.2431,
+          "vy": 4
+        },
+        {
+          "a": "CoTiGa",
+          "b": "RhTiGa",
+          "from": 1.0926,
+          "nv": 16,
+          "to": 1.178,
+          "vy": 4
+        },
+        {
+          "a": "CoTiIn",
+          "b": "RhTiIn",
+          "from": 1.33,
+          "nv": 16,
+          "to": 1.3605,
+          "vy": 4
+        },
+        {
+          "a": "CoTiSi",
+          "b": "RhTiSi",
+          "from": 0.9998,
+          "nv": 17,
+          "to": 0.0015,
+          "vy": 4
+        },
+        {
+          "a": "CoTiGe",
+          "b": "RhTiGe",
+          "from": 0.9734,
+          "nv": 17,
+          "to": 0.0679,
+          "vy": 4
+        },
+        {
+          "a": "CoTiSn",
+          "b": "RhTiSn",
+          "from": 0.9647,
+          "nv": 17,
+          "to": 0.0001,
+          "vy": 4
+        },
+        {
+          "a": "CoTiP",
+          "b": "RhTiP",
+          "from": 0.0,
+          "nv": 18,
+          "to": 0.0,
+          "vy": 4
+        },
+        {
+          "a": "CoTiAs",
+          "b": "RhTiAs",
+          "from": 0.0,
+          "nv": 18,
+          "to": 0.0,
+          "vy": 4
+        },
+        {
+          "a": "CoTiSb",
+          "b": "RhTiSb",
+          "from": 0.0,
+          "nv": 18,
+          "to": 0.0,
+          "vy": 4
+        },
+        {
+          "a": "CoVAl",
+          "b": "RhVAl",
+          "from": 0.6878,
+          "nv": 17,
+          "to": 0.8014,
+          "vy": 5
+        },
+        {
+          "a": "CoVGa",
+          "b": "RhVGa",
+          "from": 0.8593,
+          "nv": 17,
+          "to": 0.8873,
+          "vy": 5
+        },
+        {
+          "a": "CoVIn",
+          "b": "RhVIn",
+          "from": 0.967,
+          "nv": 17,
+          "to": 0.9487,
+          "vy": 5
+        },
+        {
+          "a": "CoVSi",
+          "b": "RhVSi",
+          "from": 0.0,
+          "nv": 18,
+          "to": 0.0,
+          "vy": 5
+        },
+        {
+          "a": "CoVGe",
+          "b": "RhVGe",
+          "from": 0.0,
+          "nv": 18,
+          "to": 0.0,
+          "vy": 5
+        },
+        {
+          "a": "CoVSn",
+          "b": "RhVSn",
+          "from": 0.0,
+          "nv": 18,
+          "to": 0.0,
+          "vy": 5
+        },
+        {
+          "a": "CoVP",
+          "b": "RhVP",
+          "from": 0.9949,
+          "nv": 19,
+          "to": 0.9998,
+          "vy": 5
+        },
+        {
+          "a": "CoVAs",
+          "b": "RhVAs",
+          "from": 1.0,
+          "nv": 19,
+          "to": 1.0,
+          "vy": 5
+        },
+        {
+          "a": "CoVSb",
+          "b": "RhVSb",
+          "from": 1.0,
+          "nv": 19,
+          "to": 1.0,
+          "vy": 5
+        },
+        {
+          "a": "CoCrAl",
+          "b": "RhCrAl",
+          "from": 0.0,
+          "nv": 18,
+          "to": 0.0,
+          "vy": 6
+        },
+        {
+          "a": "CoCrGa",
+          "b": "RhCrGa",
+          "from": 0.0,
+          "nv": 18,
+          "to": 0.0,
+          "vy": 6
+        },
+        {
+          "a": "CoCrIn",
+          "b": "RhCrIn",
+          "from": 0.0,
+          "nv": 18,
+          "to": 3.7036,
+          "vy": 6
+        },
+        {
+          "a": "CoCrSi",
+          "b": "RhCrSi",
+          "from": 1.0,
+          "nv": 19,
+          "to": 1.0,
+          "vy": 6
+        },
+        {
+          "a": "CoCrGe",
+          "b": "RhCrGe",
+          "from": 1.0,
+          "nv": 19,
+          "to": 1.0,
+          "vy": 6
+        },
+        {
+          "a": "CoCrSn",
+          "b": "RhCrSn",
+          "from": 1.0,
+          "nv": 19,
+          "to": 0.9999,
+          "vy": 6
+        },
+        {
+          "a": "CoCrP",
+          "b": "RhCrP",
+          "from": 2.0,
+          "nv": 20,
+          "to": 2.0,
+          "vy": 6
+        },
+        {
+          "a": "CoCrAs",
+          "b": "RhCrAs",
+          "from": 2.0,
+          "nv": 20,
+          "to": 2.0,
+          "vy": 6
+        },
+        {
+          "a": "CoCrSb",
+          "b": "RhCrSb",
+          "from": 2.0,
+          "nv": 20,
+          "to": 2.374,
+          "vy": 6
+        },
+        {
+          "a": "CoMnAl",
+          "b": "RhMnAl",
+          "from": 1.0396,
+          "nv": 19,
+          "to": 4.0227,
+          "vy": 7
+        },
+        {
+          "a": "CoMnGa",
+          "b": "RhMnGa",
+          "from": 1.0028,
+          "nv": 19,
+          "to": 4.0108,
+          "vy": 7
+        },
+        {
+          "a": "CoMnIn",
+          "b": "RhMnIn",
+          "from": 4.3243,
+          "nv": 19,
+          "to": 4.2613,
+          "vy": 7
+        },
+        {
+          "a": "CoMnSi",
+          "b": "RhMnSi",
+          "from": 2.0,
+          "nv": 20,
+          "to": 2.8382,
+          "vy": 7
+        },
+        {
+          "a": "CoMnGe",
+          "b": "RhMnGe",
+          "from": 2.0,
+          "nv": 20,
+          "to": 3.1638,
+          "vy": 7
+        },
+        {
+          "a": "CoMnSn",
+          "b": "RhMnSn",
+          "from": 2.9147,
+          "nv": 20,
+          "to": 3.7188,
+          "vy": 7
+        },
+        {
+          "a": "CoMnP",
+          "b": "RhMnP",
+          "from": 3.0,
+          "nv": 21,
+          "to": 3.0,
+          "vy": 7
+        },
+        {
+          "a": "CoMnAs",
+          "b": "RhMnAs",
+          "from": 3.0,
+          "nv": 21,
+          "to": 3.0289,
+          "vy": 7
+        },
+        {
+          "a": "CoMnSb",
+          "b": "RhMnSb",
+          "from": 3.0,
+          "nv": 21,
+          "to": 3.3184,
+          "vy": 7
+        },
+        {
+          "a": "CoFeAl",
+          "b": "RhFeAl",
+          "from": 2.6218,
+          "nv": 20,
+          "to": 2.8322,
+          "vy": 8
+        },
+        {
+          "a": "CoFeGa",
+          "b": "RhFeGa",
+          "from": 2.679,
+          "nv": 20,
+          "to": 2.8206,
+          "vy": 8
+        },
+        {
+          "a": "CoFeIn",
+          "b": "RhFeIn",
+          "from": 3.3909,
+          "nv": 20,
+          "to": 3.0844,
+          "vy": 8
+        },
+        {
+          "a": "CoFeSi",
+          "b": "RhFeSi",
+          "from": 2.9966,
+          "nv": 21,
+          "to": 2.9903,
+          "vy": 8
+        },
+        {
+          "a": "CoFeGe",
+          "b": "RhFeGe",
+          "from": 3.0,
+          "nv": 21,
+          "to": 3.0,
+          "vy": 8
+        },
+        {
+          "a": "CoFeSn",
+          "b": "RhFeSn",
+          "from": 3.0,
+          "nv": 21,
+          "to": 3.0,
+          "vy": 8
+        },
+        {
+          "a": "CoFeP",
+          "b": "RhFeP",
+          "from": 3.8481,
+          "nv": 22,
+          "to": 3.3912,
+          "vy": 8
+        },
+        {
+          "a": "CoFeAs",
+          "b": "RhFeAs",
+          "from": 3.9795,
+          "nv": 22,
+          "to": 3.5772,
+          "vy": 8
+        },
+        {
+          "a": "CoFeSb",
+          "b": "RhFeSb",
+          "from": 3.9793,
+          "nv": 22,
+          "to": 3.5768,
+          "vy": 8
+        },
+        {
+          "a": "CoNiAl",
+          "b": "RhNiAl",
+          "from": 1.0288,
+          "nv": 22,
+          "to": 0.5473,
+          "vy": 10
+        },
+        {
+          "a": "CoNiGa",
+          "b": "RhNiGa",
+          "from": 1.1276,
+          "nv": 22,
+          "to": 0.0011,
+          "vy": 10
+        },
+        {
+          "a": "CoNiIn",
+          "b": "RhNiIn",
+          "from": 1.4494,
+          "nv": 22,
+          "to": 0.4739,
+          "vy": 10
+        },
+        {
+          "a": "CoNiSi",
+          "b": "RhNiSi",
+          "from": 0.0,
+          "nv": 23,
+          "to": 0.0,
+          "vy": 10
+        },
+        {
+          "a": "CoNiGe",
+          "b": "RhNiGe",
+          "from": 0.0002,
+          "nv": 23,
+          "to": 0.0,
+          "vy": 10
+        },
+        {
+          "a": "CoNiSn",
+          "b": "RhNiSn",
+          "from": 0.0002,
+          "nv": 23,
+          "to": 0.0,
+          "vy": 10
+        },
+        {
+          "a": "CoNiP",
+          "b": "RhNiP",
+          "from": 0.2689,
+          "nv": 24,
+          "to": 0.0,
+          "vy": 10
+        },
+        {
+          "a": "CoNiAs",
+          "b": "RhNiAs",
+          "from": 0.4672,
+          "nv": 24,
+          "to": 0.0001,
+          "vy": 10
+        },
+        {
+          "a": "CoNiSb",
+          "b": "RhNiSb",
+          "from": 0.395,
+          "nv": 24,
+          "to": 0.0,
+          "vy": 10
+        }
+      ],
+      "L21": [
+        {
+          "a": "Fe2ScAl",
+          "b": "Ru2ScAl",
+          "from": 1.9221,
+          "nv": 22,
+          "to": 0.0,
+          "vy": 3
+        },
+        {
+          "a": "Fe2ScGa",
+          "b": "Ru2ScGa",
+          "from": 1.9142,
+          "nv": 22,
+          "to": 0.0002,
+          "vy": 3
+        },
+        {
+          "a": "Fe2ScIn",
+          "b": "Ru2ScIn",
+          "from": 3.8266,
+          "nv": 22,
+          "to": 0.0002,
+          "vy": 3
+        },
+        {
+          "a": "Fe2ScSi",
+          "b": "Ru2ScSi",
+          "from": 0.9336,
+          "nv": 23,
+          "to": 0.0,
+          "vy": 3
+        },
+        {
+          "a": "Fe2ScGe",
+          "b": "Ru2ScGe",
+          "from": 0.9044,
+          "nv": 23,
+          "to": 0.0,
+          "vy": 3
+        },
+        {
+          "a": "Fe2ScSn",
+          "b": "Ru2ScSn",
+          "from": 0.8989,
+          "nv": 23,
+          "to": 0.0004,
+          "vy": 3
+        },
+        {
+          "a": "Fe2ScP",
+          "b": "Ru2ScP",
+          "from": 0.0,
+          "nv": 24,
+          "to": 0.0,
+          "vy": 3
+        },
+        {
+          "a": "Fe2ScAs",
+          "b": "Ru2ScAs",
+          "from": 0.0,
+          "nv": 24,
+          "to": 0.0,
+          "vy": 3
+        },
+        {
+          "a": "Fe2ScSb",
+          "b": "Ru2ScSb",
+          "from": 0.0002,
+          "nv": 24,
+          "to": 0.0,
+          "vy": 3
+        },
+        {
+          "a": "Fe2TiAl",
+          "b": "Ru2TiAl",
+          "from": 0.9442,
+          "nv": 23,
+          "to": 0.0,
+          "vy": 4
+        },
+        {
+          "a": "Fe2TiGa",
+          "b": "Ru2TiGa",
+          "from": 0.9086,
+          "nv": 23,
+          "to": 0.0,
+          "vy": 4
+        },
+        {
+          "a": "Fe2TiIn",
+          "b": "Ru2TiIn",
+          "from": 0.9466,
+          "nv": 23,
+          "to": 0.0001,
+          "vy": 4
+        },
+        {
+          "a": "Fe2TiSi",
+          "b": "Ru2TiSi",
+          "from": 0.0,
+          "nv": 24,
+          "to": 0.0,
+          "vy": 4
+        },
+        {
+          "a": "Fe2TiGe",
+          "b": "Ru2TiGe",
+          "from": 0.0,
+          "nv": 24,
+          "to": 0.0,
+          "vy": 4
+        },
+        {
+          "a": "Fe2TiSn",
+          "b": "Ru2TiSn",
+          "from": 0.0007,
+          "nv": 24,
+          "to": 0.0,
+          "vy": 4
+        },
+        {
+          "a": "Fe2VAl",
+          "b": "Ru2VAl",
+          "from": 0.0,
+          "nv": 24,
+          "to": 0.0,
+          "vy": 5
+        },
+        {
+          "a": "Fe2VGa",
+          "b": "Ru2VGa",
+          "from": 0.0,
+          "nv": 24,
+          "to": 0.0,
+          "vy": 5
+        },
+        {
+          "a": "Fe2VIn",
+          "b": "Ru2VIn",
+          "from": 0.0,
+          "nv": 24,
+          "to": 0.0,
+          "vy": 5
+        },
+        {
+          "a": "Fe2VSi",
+          "b": "Ru2VSi",
+          "from": 0.8056,
+          "nv": 25,
+          "to": 0.9479,
+          "vy": 5
+        },
+        {
+          "a": "Fe2VSn",
+          "b": "Ru2VSn",
+          "from": 0.882,
+          "nv": 25,
+          "to": 0.0036,
+          "vy": 5
+        },
+        {
+          "a": "Fe2CrGa",
+          "b": "Ru2CrGa",
+          "from": 1.0013,
+          "nv": 25,
+          "to": 1.1539,
+          "vy": 6
+        },
+        {
+          "a": "Fe2CrSn",
+          "b": "Ru2CrSn",
+          "from": 2.0011,
+          "nv": 26,
+          "to": 2.0577,
+          "vy": 6
+        },
+        {
+          "a": "Fe2MnGa",
+          "b": "Ru2MnGa",
+          "from": 2.0329,
+          "nv": 26,
+          "to": 2.1457,
+          "vy": 7
+        },
+        {
+          "a": "Fe2MnP",
+          "b": "Ru2MnP",
+          "from": 4.0,
+          "nv": 28,
+          "to": 3.9618,
+          "vy": 7
+        },
+        {
+          "a": "Fe2MnAs",
+          "b": "Ru2MnAs",
+          "from": 4.006,
+          "nv": 28,
+          "to": 3.9508,
+          "vy": 7
+        },
+        {
+          "a": "Fe2FeAl",
+          "b": "Ru2FeAl",
+          "from": 5.9605,
+          "nv": 27,
+          "to": 3.1046,
+          "vy": 8
+        },
+        {
+          "a": "Fe2FeSi",
+          "b": "Ru2FeSi",
+          "from": 5.0667,
+          "nv": 28,
+          "to": 3.9022,
+          "vy": 8
+        },
+        {
+          "a": "Fe2FeGe",
+          "b": "Ru2FeGe",
+          "from": 5.2807,
+          "nv": 28,
+          "to": 4.0354,
+          "vy": 8
+        },
+        {
+          "a": "Fe2FeSn",
+          "b": "Ru2FeSn",
+          "from": 6.5086,
+          "nv": 28,
+          "to": 4.147,
+          "vy": 8
+        },
+        {
+          "a": "Fe2FeP",
+          "b": "Ru2FeP",
+          "from": 5.0315,
+          "nv": 29,
+          "to": 4.1472,
+          "vy": 8
+        },
+        {
+          "a": "Fe2FeAs",
+          "b": "Ru2FeAs",
+          "from": 5.764,
+          "nv": 29,
+          "to": 4.2502,
+          "vy": 8
+        },
+        {
+          "a": "Fe2FeSb",
+          "b": "Ru2FeSb",
+          "from": 6.0872,
+          "nv": 29,
+          "to": 4.388,
+          "vy": 8
+        },
+        {
+          "a": "Fe2CoGa",
+          "b": "Ru2CoGa",
+          "from": 6.0409,
+          "nv": 28,
+          "to": 1.6152,
+          "vy": 9
+        },
+        {
+          "a": "Fe2CoIn",
+          "b": "Ru2CoIn",
+          "from": 6.5959,
+          "nv": 28,
+          "to": 0.2047,
+          "vy": 9
+        },
+        {
+          "a": "Fe2CoSi",
+          "b": "Ru2CoSi",
+          "from": 4.3846,
+          "nv": 29,
+          "to": 1.9178,
+          "vy": 9
+        },
+        {
+          "a": "Fe2CoAs",
+          "b": "Ru2CoAs",
+          "from": 4.848,
+          "nv": 30,
+          "to": 2.5327,
+          "vy": 9
+        },
+        {
+          "a": "Co2ScAl",
+          "b": "Rh2ScAl",
+          "from": 0.0001,
+          "nv": 24,
+          "to": 0.0,
+          "vy": 3
+        },
+        {
+          "a": "Co2ScGa",
+          "b": "Rh2ScGa",
+          "from": 0.0001,
+          "nv": 24,
+          "to": 0.0,
+          "vy": 3
+        },
+        {
+          "a": "Co2ScIn",
+          "b": "Rh2ScIn",
+          "from": 0.0,
+          "nv": 24,
+          "to": 0.0,
+          "vy": 3
+        },
+        {
+          "a": "Co2CrGa",
+          "b": "Rh2CrGa",
+          "from": 3.0259,
+          "nv": 27,
+          "to": 3.0382,
+          "vy": 6
+        },
+        {
+          "a": "Co2CrIn",
+          "b": "Rh2CrIn",
+          "from": 3.165,
+          "nv": 27,
+          "to": 3.129,
+          "vy": 6
+        },
+        {
+          "a": "Co2FeGa",
+          "b": "Rh2FeGa",
+          "from": 5.0109,
+          "nv": 29,
+          "to": 4.2503,
+          "vy": 8
+        },
+        {
+          "a": "Co2FeIn",
+          "b": "Rh2FeIn",
+          "from": 5.1132,
+          "nv": 29,
+          "to": 4.2259,
+          "vy": 8
+        },
+        {
+          "a": "Co2FeGe",
+          "b": "Rh2FeGe",
+          "from": 5.6579,
+          "nv": 30,
+          "to": 3.5169,
+          "vy": 8
+        },
+        {
+          "a": "Co2CoAl",
+          "b": "Rh2CoAl",
+          "from": 4.0336,
+          "nv": 30,
+          "to": 3.0222,
+          "vy": 9
+        },
+        {
+          "a": "Co2CoGa",
+          "b": "Rh2CoGa",
+          "from": 4.0989,
+          "nv": 30,
+          "to": 2.9963,
+          "vy": 9
+        },
+        {
+          "a": "Co2CoIn",
+          "b": "Rh2CoIn",
+          "from": 4.3081,
+          "nv": 30,
+          "to": 2.9963,
+          "vy": 9
+        }
+      ],
+      "boundary": [
+        {
+          "a": "Ni2MnGa",
+          "b": "Pd2MnGa",
+          "from": 4.01,
+          "nv": 30,
+          "to": 4.08,
+          "vy": 7
+        },
+        {
+          "a": "Ni2MnGe",
+          "b": "Pd2MnGe",
+          "from": 3.93,
+          "nv": 31,
+          "to": 4.11,
+          "vy": 7
+        },
+        {
+          "a": "Ni2MnSn",
+          "b": "Pd2MnSn",
+          "from": 4.06,
+          "nv": 31,
+          "to": 4.14,
+          "vy": 7
+        },
+        {
+          "a": "Ni2MnSb",
+          "b": "Pd2MnSb",
+          "from": 4.0,
+          "nv": 32,
+          "to": 4.3,
+          "vy": 7
+        },
+        {
+          "a": "Ni2FeGa",
+          "b": "Pd2FeGa",
+          "from": 3.23,
+          "nv": 31,
+          "to": 3.13,
+          "vy": 8
+        },
+        {
+          "a": "Ni2FeGe",
+          "b": "Pd2FeGe",
+          "from": 3.24,
+          "nv": 32,
+          "to": 3.24,
+          "vy": 8
+        },
+        {
+          "a": "Ni2FeSn",
+          "b": "Pd2FeSn",
+          "from": 3.25,
+          "nv": 32,
+          "to": 3.21,
+          "vy": 8
+        },
+        {
+          "a": "Ni2FeSb",
+          "b": "Pd2FeSb",
+          "from": 3.34,
+          "nv": 33,
+          "to": 3.4,
+          "vy": 8
+        },
+        {
+          "a": "Ni2CoGa",
+          "b": "Pd2CoGa",
+          "from": 1.67,
+          "nv": 32,
+          "to": 1.67,
+          "vy": 9
+        },
+        {
+          "a": "Ni2CoGe",
+          "b": "Pd2CoGe",
+          "from": 1.32,
+          "nv": 33,
+          "to": 1.64,
+          "vy": 9
+        },
+        {
+          "a": "Ni2CoSn",
+          "b": "Pd2CoSn",
+          "from": 1.39,
+          "nv": 33,
+          "to": 1.65,
+          "vy": 9
+        },
+        {
+          "a": "Ni2CoSb",
+          "b": "Pd2CoSb",
+          "from": 1.36,
+          "nv": 34,
+          "to": 1.81,
+          "vy": 9
+        }
+      ],
+      "faleev": [
+        {
+          "a": "Fe2MnGa",
+          "b": "Ru2MnGa",
+          "from": 2.02,
+          "nv": 26,
+          "to": 2.13,
+          "vy": 7
+        },
+        {
+          "a": "Fe2MnGe",
+          "b": "Ru2MnGe",
+          "from": 3.0,
+          "nv": 27,
+          "to": 3.03,
+          "vy": 7
+        },
+        {
+          "a": "Fe2MnSn",
+          "b": "Ru2MnSn",
+          "from": 5.82,
+          "nv": 27,
+          "to": 3.07,
+          "vy": 7
+        },
+        {
+          "a": "Fe2MnSb",
+          "b": "Ru2MnSb",
+          "from": 4.05,
+          "nv": 28,
+          "to": 4.01,
+          "vy": 7
+        },
+        {
+          "a": "Fe2CoGa",
+          "b": "Ru2CoGa",
+          "from": 5.97,
+          "nv": 28,
+          "to": 1.48,
+          "vy": 9
+        },
+        {
+          "a": "Fe2CoGe",
+          "b": "Ru2CoGe",
+          "from": 5.22,
+          "nv": 29,
+          "to": 1.96,
+          "vy": 9
+        },
+        {
+          "a": "Fe2CoSn",
+          "b": "Ru2CoSn",
+          "from": 6.0,
+          "nv": 29,
+          "to": 3.05,
+          "vy": 9
+        },
+        {
+          "a": "Fe2CoSb",
+          "b": "Ru2CoSb",
+          "from": 5.22,
+          "nv": 30,
+          "to": 2.82,
+          "vy": 9
+        },
+        {
+          "a": "Co2MnGa",
+          "b": "Rh2MnGa",
+          "from": 4.08,
+          "nv": 28,
+          "to": 4.09,
+          "vy": 7
+        },
+        {
+          "a": "Co2MnGe",
+          "b": "Rh2MnGe",
+          "from": 5.0,
+          "nv": 29,
+          "to": 4.73,
+          "vy": 7
+        },
+        {
+          "a": "Co2MnSn",
+          "b": "Rh2MnSn",
+          "from": 5.01,
+          "nv": 29,
+          "to": 4.76,
+          "vy": 7
+        },
+        {
+          "a": "Co2MnSb",
+          "b": "Rh2MnSb",
+          "from": 6.0,
+          "nv": 30,
+          "to": 4.67,
+          "vy": 7
+        },
+        {
+          "a": "Co2FeGa",
+          "b": "Rh2FeGa",
+          "from": 5.0,
+          "nv": 29,
+          "to": 4.27,
+          "vy": 8
+        },
+        {
+          "a": "Co2FeGe",
+          "b": "Rh2FeGe",
+          "from": 5.63,
+          "nv": 30,
+          "to": 3.54,
+          "vy": 8
+        },
+        {
+          "a": "Co2FeSn",
+          "b": "Rh2FeSn",
+          "from": 5.7,
+          "nv": 30,
+          "to": 3.54,
+          "vy": 8
+        },
+        {
+          "a": "Co2FeSb",
+          "b": "Rh2FeSb",
+          "from": 5.35,
+          "nv": 31,
+          "to": 3.18,
+          "vy": 8
+        }
+      ],
+      "paper": [
+        {
+          "a": "Co2MnAl",
+          "b": "Rh2MnAl",
+          "from": 3.97,
+          "nv": 28,
+          "to": 4.004,
+          "vy": 7
+        },
+        {
+          "a": "Co2MnGa",
+          "b": "Rh2MnGa",
+          "from": 4.058,
+          "nv": 28,
+          "to": 4.052,
+          "vy": 7
+        },
+        {
+          "a": "Co2MnGe",
+          "b": "Rh2MnGe",
+          "from": 4.941,
+          "nv": 29,
+          "to": 4.525,
+          "vy": 7
+        },
+        {
+          "a": "Co2MnSn",
+          "b": "Rh2MnSn",
+          "from": 4.984,
+          "nv": 29,
+          "to": 4.607,
+          "vy": 7
+        },
+        {
+          "a": "Fe2MnSi",
+          "b": "Ru2MnSi",
+          "from": 2.943,
+          "nv": 27,
+          "to": 2.948,
+          "vy": 7
+        }
+      ],
+      "restored": [
+        {
+          "a": "Fe2CrAl",
+          "b": "Ru2CrAl",
+          "from": 0.9978,
+          "nv": 25,
+          "to": 1.071,
+          "vy": 6
+        },
+        {
+          "a": "Fe2MnAl",
+          "b": "Ru2MnAl",
+          "from": 0.0001,
+          "nv": 26,
+          "to": 2.1106,
+          "vy": 7
+        },
+        {
+          "a": "Fe2MnSi",
+          "b": "Ru2MnSi",
+          "from": 3.0,
+          "nv": 27,
+          "to": 3.011,
+          "vy": 7
+        },
+        {
+          "a": "Fe2MnSn",
+          "b": "Ru2MnSn",
+          "from": 5.597,
+          "nv": 27,
+          "to": 3.0859,
+          "vy": 7
+        },
+        {
+          "a": "Fe2MnSb",
+          "b": "Ru2MnSb",
+          "from": 4.0661,
+          "nv": 28,
+          "to": 4.0241,
+          "vy": 7
+        },
+        {
+          "a": "Co2CrAl",
+          "b": "Rh2CrAl",
+          "from": 3.0,
+          "nv": 27,
+          "to": 3.014,
+          "vy": 6
+        },
+        {
+          "a": "Co2MnAl",
+          "b": "Rh2MnAl",
+          "from": 4.0235,
+          "nv": 28,
+          "to": 4.0755,
+          "vy": 7
+        },
+        {
+          "a": "Co2MnGa",
+          "b": "Rh2MnGa",
+          "from": 4.0987,
+          "nv": 28,
+          "to": 4.1263,
+          "vy": 7
+        },
+        {
+          "a": "Co2MnIn",
+          "b": "Rh2MnIn",
+          "from": 4.4315,
+          "nv": 28,
+          "to": 4.3626,
+          "vy": 7
+        },
+        {
+          "a": "Co2MnSi",
+          "b": "Rh2MnSi",
+          "from": 5.0,
+          "nv": 29,
+          "to": 4.6918,
+          "vy": 7
+        },
+        {
+          "a": "Co2MnSn",
+          "b": "Rh2MnSn",
+          "from": 5.0283,
+          "nv": 29,
+          "to": 4.7673,
+          "vy": 7
+        },
+        {
+          "a": "Co2MnSb",
+          "b": "Rh2MnSb",
+          "from": 6.0,
+          "nv": 30,
+          "to": 4.7785,
+          "vy": 7
+        },
+        {
+          "a": "Co2FeAl",
+          "b": "Rh2FeAl",
+          "from": 4.991,
+          "nv": 29,
+          "to": 4.2859,
+          "vy": 8
+        }
+      ]
+    },
+    "refutations": {
+      "C1b": {
+        "scope": "sampled",
+        "status": "REFUTED",
+        "witness": {
+          "a": "FeVAl",
+          "b": "RuVAl",
+          "change": 0.7399,
+          "from": 0.8768,
+          "nv": 16,
+          "to": 1.6167,
+          "vy": 5
+        }
+      },
+      "boundary": {
+        "scope": "sampled",
+        "status": "REFUTED",
+        "witness": {
+          "a": "Ni2CoGe",
+          "b": "Pd2CoGe",
+          "change": 0.32,
+          "from": 1.32,
+          "nv": 33,
+          "to": 1.64,
+          "vy": 9
+        }
+      },
+      "restored": {
+        "scope": "sampled",
+        "status": "REFUTED",
+        "witness": {
+          "a": "Fe2MnAl",
+          "b": "Ru2MnAl",
+          "change": 2.1105,
+          "from": 0.0001,
+          "nv": 26,
+          "to": 2.1106,
+          "vy": 7
+        }
+      }
+    },
+    "summaries": {
+      "C1b": {
+        "above_half": {
+          "down": 21,
+          "inside": 74,
+          "n": 108,
+          "up": 13
+        },
+        "down": 30,
+        "endpoint_overlap_with_313": [
+          108,
+          0,
+          0
+        ],
+        "inside": 63,
+        "n": 108,
+        "up": 15
+      },
+      "L21": {
+        "above_half": {
+          "down": 27,
+          "inside": 20,
+          "n": 47,
+          "up": 0
+        },
+        "down": 27,
+        "endpoint_overlap_with_313": [
+          0,
+          0,
+          47
+        ],
+        "inside": 20,
+        "n": 47,
+        "up": 0
+      },
+      "boundary": {
+        "above_half": {
+          "down": 0,
+          "inside": 12,
+          "n": 12,
+          "up": 0
+        },
+        "down": 0,
+        "endpoint_overlap_with_313": [
+          7,
+          5,
+          0
+        ],
+        "inside": 10,
+        "n": 12,
+        "up": 2
+      },
+      "faleev": {
+        "above_half": {
+          "down": 10,
+          "inside": 6,
+          "n": 16,
+          "up": 0
+        },
+        "down": 10,
+        "endpoint_overlap_with_313": [
+          5,
+          7,
+          4
+        ],
+        "inside": 6,
+        "n": 16,
+        "up": 0
+      },
+      "paper": {
+        "above_half": {
+          "down": 0,
+          "inside": 5,
+          "n": 5,
+          "up": 0
+        },
+        "down": 2,
+        "endpoint_overlap_with_313": [
+          5,
+          0,
+          0
+        ],
+        "inside": 3,
+        "n": 5,
+        "up": 0
+      },
+      "restored": {
+        "above_half": {
+          "down": 3,
+          "inside": 9,
+          "n": 13,
+          "up": 1
+        },
+        "down": 4,
+        "endpoint_overlap_with_313": [
+          4,
+          9,
+          0
+        ],
+        "inside": 8,
+        "n": 13,
+        "up": 1
+      }
+    },
+    "unseen_in_pilot_or_primary": [
+      {
+        "a": "Co2FeSb",
+        "b": "Rh2FeSb",
+        "from": 5.35,
+        "nv": 31,
+        "to": 3.18,
+        "vy": 8
+      }
+    ],
+    "z_swaps": {
+      "C1b": {
+        "down": 17,
+        "inside": 267,
+        "n": 366,
+        "up": 82
+      },
+      "L21": {
+        "down": 14,
+        "inside": 185,
+        "n": 245,
+        "up": 46
+      },
+      "Xa": {
+        "down": 12,
+        "inside": 52,
+        "n": 79,
+        "up": 15
+      }
+    }
+  },
+  "unit": "mu_B/f.u.",
+  "unscored_drop_predictions": [
+    {
+      "a": "Co2FeAs",
+      "b": "Rh2FeAs",
+      "nv": 31
+    },
+    {
+      "a": "Co2FeP",
+      "b": "Rh2FeP",
+      "nv": 31
+    },
+    {
+      "a": "Co2NiAs",
+      "b": "Rh2NiAs",
+      "nv": 33
+    },
+    {
+      "a": "Co2NiIn",
+      "b": "Rh2NiIn",
+      "nv": 31
+    },
+    {
+      "a": "Co2NiP",
+      "b": "Rh2NiP",
+      "nv": 33
+    },
+    {
+      "a": "Co2NiSb",
+      "b": "Rh2NiSb",
+      "nv": 33
+    }
+  ],
+  "validation": {
+    "X": {
+      "baseline": {
+        "above_band_hits": 115,
+        "hits": 146,
+        "mae": 1.48074,
+        "median": 0.2152
+      },
+      "chi": {
+        "above_band_hits": 102,
+        "hits": 133,
+        "mae": 1.56182,
+        "median": 0.612
+      },
+      "enriched": {
+        "above_band_hits": 102,
+        "hits": 133,
+        "mae": 1.56182,
+        "median": 0.612
+      },
+      "folds": 8,
+      "gains": [],
+      "knn_period": {
+        "above_band_hits": 29,
+        "hits": 37,
+        "mae": 1.31627,
+        "median": 1.0143
+      },
+      "knn_valence": {
+        "above_band_hits": 21,
+        "hits": 33,
+        "mae": 1.52101,
+        "median": 1.0577
+      },
+      "losses": [
+        "Co2VGa",
+        "Co2VIn",
+        "Co2VSn"
+      ],
+      "mass": {
+        "above_band_hits": 102,
+        "hits": 133,
+        "mae": 1.56182,
+        "median": 0.612
+      },
+      "n": 313,
+      "orbital": {
+        "above_band_hits": 102,
+        "hits": 133,
+        "mae": 1.56182,
+        "median": 0.612
+      },
+      "period": {
+        "above_band_hits": 105,
+        "hits": 136,
+        "mae": 1.52865,
+        "median": 0.397
+      },
+      "radius": {
+        "above_band_hits": 107,
+        "hits": 139,
+        "mae": 1.46156,
+        "median": 0.3082
+      },
+      "rules": {
+        "enriched": {
+          "Nv <= 23 & radiusX > 139 => 0": 1,
+          "vX > 9 => 0": 1,
+          "vX-Y > 3 & chiX > 1.83 => 0": 1,
+          "vX-Y > 3 & chiX > 1.88 => 0": 5
+        },
+        "valence": {
+          "vX > 9 => 0": 6,
+          "vX-Y > 4 => 0": 1,
+          "vY > 8 => 0.15": 1
+        }
+      },
+      "valence": {
+        "above_band_hits": 105,
+        "hits": 136,
+        "mae": 1.52865,
+        "median": 0.397
+      }
+    },
+    "XY": {
+      "baseline": {
+        "above_band_hits": 115,
+        "hits": 146,
+        "mae": 1.48074,
+        "median": 0.2152
+      },
+      "chi": {
+        "above_band_hits": 112,
+        "hits": 166,
+        "mae": 1.33434,
+        "median": 0.1132
+      },
+      "enriched": {
+        "above_band_hits": 112,
+        "hits": 166,
+        "mae": 1.33434,
+        "median": 0.1132
+      },
+      "folds": 57,
+      "gains": [
+        "Ru2ScAl",
+        "Ru2ScGa",
+        "Ru2ScIn",
+        "Ru2ScSi",
+        "Ru2ScGe",
+        "Ru2ScSn",
+        "Ru2TiAl",
+        "Ru2TiGa",
+        "Ru2TiIn",
+        "Ru2VSn"
+      ],
+      "knn_period": {
+        "above_band_hits": 33,
+        "hits": 52,
+        "mae": 0.97552,
+        "median": 0.9044
+      },
+      "knn_valence": {
+        "above_band_hits": 25,
+        "hits": 41,
+        "mae": 1.08706,
+        "median": 0.994
+      },
+      "losses": [
+        "Ru2VSi",
+        "Ru2VGe",
+        "Ru2VAs",
+        "Ni2VAl",
+        "Ni2VGa",
+        "Ni2VIn"
+      ],
+      "mass": {
+        "above_band_hits": 109,
+        "hits": 156,
+        "mae": 1.35363,
+        "median": 0.1509
+      },
+      "n": 313,
+      "orbital": {
+        "above_band_hits": 109,
+        "hits": 156,
+        "mae": 1.35363,
+        "median": 0.1509
+      },
+      "period": {
+        "above_band_hits": 115,
+        "hits": 162,
+        "mae": 1.3249,
+        "median": 0.129
+      },
+      "radius": {
+        "above_band_hits": 111,
+        "hits": 156,
+        "mae": 1.36408,
+        "median": 0.1509
+      },
+      "rules": {
+        "enriched": {
+          "vX-Y > 3 & chiX > 1.88 => 0": 55,
+          "vY <= 4 & chiX > 1.88 => 0": 1,
+          "vY <= 5 & chiX > 1.88 => 0": 1
+        },
+        "valence": {
+          "vX > 9 => 0": 57
+        }
+      },
+      "valence": {
+        "above_band_hits": 115,
+        "hits": 162,
+        "mae": 1.3249,
+        "median": 0.129
+      }
+    },
+    "Y": {
+      "baseline": {
+        "above_band_hits": 115,
+        "hits": 146,
+        "mae": 1.48074,
+        "median": 0.2152
+      },
+      "chi": {
+        "above_band_hits": 115,
+        "hits": 168,
+        "mae": 1.32553,
+        "median": 0.1046
+      },
+      "enriched": {
+        "above_band_hits": 115,
+        "hits": 159,
+        "mae": 1.37536,
+        "median": 0.15
+      },
+      "folds": 8,
+      "gains": [
+        "Ru2TiAl",
+        "Ru2TiGa",
+        "Ru2TiIn"
+      ],
+      "knn_period": {
+        "above_band_hits": 34,
+        "hits": 58,
+        "mae": 0.93861,
+        "median": 0.938
+      },
+      "knn_valence": {
+        "above_band_hits": 22,
+        "hits": 43,
+        "mae": 1.12235,
+        "median": 0.9507
+      },
+      "losses": [
+        "Ni2ScAl",
+        "Ni2ScGa",
+        "Ni2ScIn",
+        "Ni2VAl",
+        "Ni2VGa",
+        "Ni2VIn"
+      ],
+      "mass": {
+        "above_band_hits": 115,
+        "hits": 162,
+        "mae": 1.3249,
+        "median": 0.129
+      },
+      "n": 313,
+      "orbital": {
+        "above_band_hits": 115,
+        "hits": 162,
+        "mae": 1.3249,
+        "median": 0.129
+      },
+      "period": {
+        "above_band_hits": 115,
+        "hits": 162,
+        "mae": 1.3249,
+        "median": 0.129
+      },
+      "radius": {
+        "above_band_hits": 111,
+        "hits": 155,
+        "mae": 1.44271,
+        "median": 0.1539
+      },
+      "rules": {
+        "enriched": {
+          "Nv > 26 & abs_radiusX-Y > 14 => 0.15": 1,
+          "vX-Y > 3 & chiX > 1.88 => 0": 6,
+          "vY <= 4 & chiX > 1.88 => 0": 1
+        },
+        "valence": {
+          "vX > 9 => 0": 8
+        }
+      },
+      "valence": {
+        "above_band_hits": 115,
+        "hits": 162,
+        "mae": 1.3249,
+        "median": 0.129
+      }
+    },
+    "Z": {
+      "baseline": {
+        "above_band_hits": 115,
+        "hits": 146,
+        "mae": 1.48074,
+        "median": 0.2152
+      },
+      "chi": {
+        "above_band_hits": 115,
+        "hits": 171,
+        "mae": 1.27649,
+        "median": 0.1011
+      },
+      "enriched": {
+        "above_band_hits": 115,
+        "hits": 171,
+        "mae": 1.27649,
+        "median": 0.1011
+      },
+      "folds": 9,
+      "gains": [
+        "Ru2ScAl",
+        "Ru2ScGa",
+        "Ru2ScIn",
+        "Ru2ScSi",
+        "Ru2ScGe",
+        "Ru2ScSn",
+        "Ru2TiAl",
+        "Ru2TiGa",
+        "Ru2TiIn"
+      ],
+      "knn_period": {
+        "above_band_hits": 71,
+        "hits": 105,
+        "mae": 0.61469,
+        "median": 0.4634
+      },
+      "knn_valence": {
+        "above_band_hits": 50,
+        "hits": 80,
+        "mae": 0.7622,
+        "median": 0.79005
+      },
+      "losses": [],
+      "mass": {
+        "above_band_hits": 115,
+        "hits": 162,
+        "mae": 1.3249,
+        "median": 0.129
+      },
+      "n": 313,
+      "orbital": {
+        "above_band_hits": 115,
+        "hits": 162,
+        "mae": 1.3249,
+        "median": 0.129
+      },
+      "period": {
+        "above_band_hits": 115,
+        "hits": 162,
+        "mae": 1.3249,
+        "median": 0.129
+      },
+      "radius": {
+        "above_band_hits": 115,
+        "hits": 164,
+        "mae": 1.12486,
+        "median": 0.15
+      },
+      "rules": {
+        "enriched": {
+          "vX-Y > 3 & chiX > 1.88 => 0": 9
+        },
+        "valence": {
+          "vX > 9 => 0": 9
+        }
+      },
+      "valence": {
+        "above_band_hits": 115,
+        "hits": 162,
+        "mae": 1.3249,
+        "median": 0.129
+      }
+    },
+    "series": {
+      "baseline": {
+        "above_band_hits": 115,
+        "hits": 146,
+        "mae": 1.48074,
+        "median": 0.2152
+      },
+      "chi": {
+        "above_band_hits": 112,
+        "hits": 166,
+        "mae": 1.33434,
+        "median": 0.1132
+      },
+      "enriched": {
+        "above_band_hits": 112,
+        "hits": 166,
+        "mae": 1.33434,
+        "median": 0.1132
+      },
+      "folds": 45,
+      "gains": [
+        "Ru2ScAl",
+        "Ru2ScGa",
+        "Ru2ScIn",
+        "Ru2ScSi",
+        "Ru2ScGe",
+        "Ru2ScSn",
+        "Ru2TiAl",
+        "Ru2TiGa",
+        "Ru2TiIn",
+        "Ru2VSn"
+      ],
+      "knn_period": {
+        "above_band_hits": 32,
+        "hits": 52,
+        "mae": 1.03193,
+        "median": 0.97645
+      },
+      "knn_valence": {
+        "above_band_hits": 21,
+        "hits": 40,
+        "mae": 1.09615,
+        "median": 1.0
+      },
+      "losses": [
+        "Ru2VSi",
+        "Ru2VGe",
+        "Ru2VAs",
+        "Ni2VAl",
+        "Ni2VGa",
+        "Ni2VIn"
+      ],
+      "mass": {
+        "above_band_hits": 109,
+        "hits": 156,
+        "mae": 1.35363,
+        "median": 0.1509
+      },
+      "n": 313,
+      "orbital": {
+        "above_band_hits": 109,
+        "hits": 156,
+        "mae": 1.35363,
+        "median": 0.1509
+      },
+      "period": {
+        "above_band_hits": 115,
+        "hits": 162,
+        "mae": 1.3249,
+        "median": 0.129
+      },
+      "radius": {
+        "above_band_hits": 111,
+        "hits": 156,
+        "mae": 1.36408,
+        "median": 0.1509
+      },
+      "rules": {
+        "enriched": {
+          "vX-Y > 3 & chiX > 1.88 => 0": 43,
+          "vY <= 4 & chiX > 1.88 => 0": 1,
+          "vY <= 5 & chiX > 1.88 => 0": 1
+        },
+        "valence": {
+          "vX > 9 => 0": 45
+        }
+      },
+      "valence": {
+        "above_band_hits": 115,
+        "hits": 162,
+        "mae": 1.3249,
+        "median": 0.129
+      }
+    }
+  }
+}
