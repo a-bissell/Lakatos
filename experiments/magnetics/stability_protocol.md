@@ -1,0 +1,67 @@
+# Do the two Mn₂TiSn solutions persist?
+
+**Task 6 · 22 December 2026 · Exploratory protocol.** We chose the paths
+and comparisons as the first calculations ran. These tests follow up
+the [coarse endpoint study](endpoints.md). Keep its original reversal
+criterion and numerical tolerances [unchanged](endpoint_protocol.md).
+Treat the two questions separately.
+
+## 1. Does the electronic contrast survive a change of settings?
+
+Fix the final cell and sites from each of three Task 5 runs. Use the
+short start and long A start at p = 4.21 Å, and the short start at
+4.29 Å. These labels specify ancestry. At 4.21 Å the first two had
+different final *geometries*. Restart each electronic calculation from
+atomic densities with its original DXMag spin guess. Leave total spin
+free. Compare the magnitude of the signed total moment divided by two
+and the signed long A minus short energy difference **within** a setting
+at 4.21 Å. Use the baseline on all three geometries.
+
+| Step | Half-shifted grid | Wavefunction / density (Ry) | Cold smearing (Ry) |
+|---|---|---|---|
+| Fixed pilot reference | 4 × 4 × 4 | 55 / 600 | 0.020 |
+| Increase cutoffs | 4 × 4 × 4 | 70 / 700 | 0.020 |
+| Densify grid | 8 × 8 × 6 | 70 / 700 | 0.020 |
+| Narrow smearing (baseline) | 8 × 8 × 6 | 70 / 700 | 0.015 |
+
+Report the signed gap and change from each preceding row. A change above
+0.5 meV/atom or 0.05 μB/f.u. flags sensitivity on the Task 5 scale.
+Treat ±1 meV/atom as unresolved for ordering. This sequence tests
+conditional effects in one order. It cannot separate interactions.
+Check stress and forces even for successful electronic solutions. A
+fixed cell does not establish a minimum at the new settings.
+
+At p = 4.25 Å, c = 6.50 Å, use the same fractional sites from the
+4.21 Å short-start result twice at baseline. Change only the three
+starting spin amplitudes (short vs long A). Ask if these two starts
+alone give distinct final moments in this one frozen structure.
+
+## 2. Does the relaxation retain a memory of its starting end?
+
+Use identical pilot settings along both paths. Increase the imposed
+period p from the 4.21 Å long A solution in 0.02 Å steps through 4.29 Å.
+Decrease p from the 4.29 Å short-start solution through 4.21 Å. Include
+the two Task 5 origins in the comparisons. For each step, take the
+previous fractional coordinates and species-mean site moments, guess
+c′ = c − 2(p′ − p), and relax z height and ions. Start from fresh atomic
+densities each time. No charge density or wavefunction is transported.
+
+Require the [same electronic, ionic, force and refreshed stress
+checks](endpoint_protocol.md) at every step. Retain any failed pressure
+check and use the same stress-based height correction before a fresh
+relaxation. Never propagate a failed result.
+
+Test whether the outputs remain distinguishable throughout the three
+interior periods. At each common p, compare height, moment magnitude
+and energy. Mark a match only when all differences are ≤0.01 Å,
+≤0.05 μB/f.u. and ≤0.5 meV/atom. Also report the maximum fractional
+coordinate difference modulo one and the largest site-moment discrepancy
+allowing overall spin reversal. Report the first sampled match in
+increasing p and all subsequent results, even if they separate again.
+A match can arise from the initialization or the optimizer. It cannot
+locate a physical spinodal or demonstrate a switching field, hysteresis
+or the absence of another solution.
+
+For pseudopotentials, sources, licenses, symmetry and solver conventions
+see the [endpoint protocol](endpoint_protocol.md). All comparisons are
+calculations on an ideal ordered, collinear film model.

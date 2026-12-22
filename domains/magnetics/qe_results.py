@@ -39,7 +39,7 @@ def _flag(node, path):
     return value in ("true", "1")
 
 
-def _read_xml(path):
+def _read_qexsd(path, calculation):
     try:
         root = ET.parse(path).getroot()
     except (ET.ParseError, OSError) as exc:
@@ -55,8 +55,14 @@ def _read_xml(path):
     version = creator.get("VERSION", "").strip()
     if creator.get("NAME") != "PWSCF" or not version:
         raise ValueError("missing PWSCF version")
-    if root.findtext("input/control_variables/calculation", "").strip() != "vc-relax":
-        raise ValueError("expected vc-relax")
+    control = _one(_one(root, "input"), "control_variables")
+    if (_one(control, "calculation").text or "").strip() != calculation:
+        raise ValueError(f"expected {calculation}")
+    return root, version
+
+
+def _read_xml(path):
+    root, version = _read_qexsd(path, "vc-relax")
     return _one(root, "output"), version
 
 

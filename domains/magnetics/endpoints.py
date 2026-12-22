@@ -83,13 +83,18 @@ def trajectory(directory, row, period, profile):
     return trials
 
 
-def one_job(directory, seed, period, profile, data, config):
+def verify_job(directory, data):
     job = json.loads((directory / "run.json").read_bytes())
     if (type(job["exit_code"]) is not int or job["exit_code"] != 0
             or not re.fullmatch("[0-9a-f]{64}", job["exe_sha256"])
             or job["input_sha256"] != digest(data) or (directory / "pw.in").read_bytes() != data
             or job["output_sha256"] != digest((directory / "pw.out").read_bytes())):
         raise ValueError(f"failed job or inconsistent fingerprints for {directory.name}")
+    return job
+
+
+def one_job(directory, seed, period, profile, data, config):
+    job = verify_job(directory, data)
     result = read_result(directory, period)
     fingerprint = digest(encode([config, job["exe_sha256"], result["version"], job["threads"]]))
     return dict(period=period, seed=seed["UUID"][:8], settings=fingerprint,

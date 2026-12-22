@@ -47,7 +47,12 @@ def potentials(folder, fetch=False):
 
 
 def deck(row, period, profile):
-    cutoff, rho, width, grid = PROFILES[profile]
+    return make_input(row, period, PROFILES[profile])
+
+
+def make_input(row, period, settings, *, scf=False):
+    """Render identical atom, species and electronic cards for either job type."""
+    cutoff, rho, width, grid = settings
     cell = json.loads(row["cell"])
     pos = json.loads(row["positions"])
     spins = json.loads(row["local magnetization"])
@@ -63,19 +68,24 @@ def deck(row, period, profile):
     species = [f"{x} {mass} {name}" for x, mass, _, name, _ in POTENTIALS]
     positions = [x + " " + " ".join(f"{v:.14f}" for v in xyz) for x, xyz in zip(labels, pos)]
     d = period/sqrt(2)
+    relax = [
+        "&IONS", " ion_dynamics = 'bfgs'", "/",
+        "&CELL", " cell_dynamics = 'bfgs'", " cell_dofree = 'z'",
+        " press = 0.0", " press_conv_thr = 0.25", "/",
+    ]
+    calculation = "scf" if scf else "vc-relax"
     return "\n".join([
-        "&CONTROL", " calculation = 'vc-relax'", " restart_mode = 'from_scratch'",
+        "&CONTROL", f" calculation = '{calculation}'", " restart_mode = 'from_scratch'",
         " prefix = 'mn2tisn'", " outdir = './scratch/'", " pseudo_dir = '../../pseudo/'",
-        " tstress = .true.", " tprnfor = .true.", " disk_io = 'low'", " nstep = 60",
+        " tstress = .true.", " tprnfor = .true.", " disk_io = 'low'",
+        *([] if scf else [" nstep = 60"]),
         " etot_conv_thr = 1.0d-5", " forc_conv_thr = 2.0d-4", "/",
         "&SYSTEM", " ibrav = 0", " nat = 8", " ntyp = 3", " nspin = 2",
         *start, f" ecutwfc = {cutoff}", f" ecutrho = {rho}",
         " occupations = 'smearing'", " smearing = 'mv'", f" degauss = {width}", "/",
         "&ELECTRONS", " conv_thr = 1.0d-8", " mixing_beta = 0.35",
         " electron_maxstep = 160", "/",
-        "&IONS", " ion_dynamics = 'bfgs'", "/",
-        "&CELL", " cell_dynamics = 'bfgs'", " cell_dofree = 'z'",
-        " press = 0.0", " press_conv_thr = 0.25", "/",
+        *([] if scf else relax),
         "ATOMIC_SPECIES", *species, "CELL_PARAMETERS angstrom",
         f"{d:.14f} {d:.14f} 0", f"{-d:.14f} {d:.14f} 0", f"0 0 {cell[2][2]:.8f}",
         "ATOMIC_POSITIONS crystal", *positions,
